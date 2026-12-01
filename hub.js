@@ -365,6 +365,7 @@ const Hub = (()=>{
   const grid=$('tonight-grid');grid.replaceChildren();const pool=new Map((typeof RewindMedia!=='undefined'?RewindMedia.collection():watchlist).map(m=>[m.id,m]));for(const m of hubState.taste.filter(m=>m.owned))pool.set(m.id,{...pool.get(m.id),...m});
   const seeds=[...HubModel.evidence(hubState.taste).filter(m=>typeof RewindMedia==='undefined'||!RewindMedia.isTV(m)),...(typeof RewindMedia!=='undefined'?RewindMedia.evidence():[])],seedFeatures=new Map(seeds.map(seed=>[seed,HubModel.features(seed)])),eligible=[];
   for(const movie of pool.values()){
+   if(suggestionPaused(movie))continue;
    if(typeof RewindMedia!=='undefined'&&(!RewindMedia.accepts(movie)||!RewindMedia.playable(movie)))continue;
    const own=hubState.taste.find(m=>m.id===movie.id&&m.owned),saved=movie.availabilitySnapshot;
    const fresh=saved&&!saved.stale&&Date.now()-(saved.checkedAt||0)<24*3600000;
@@ -384,7 +385,7 @@ const Hub = (()=>{
   for(const {movie,cost,reason,fit,slot} of chosen){
    const saved=watchlist.find(m=>m.id===movie.id),owned=hubState.taste.find(m=>m.id===movie.id&&m.owned),snapshot=movie.availabilitySnapshot||{};
    const status={...snapshot,offers:[...(owned?HubModel.shelfStatus(owned).offers:[]),...(!snapshot.stale?snapshot.offers||[]:[])],stale:false};
-   const card=renderCard(movie,{context:saved?'watchlist':owned?'physical':'picker',status,collectionCost:cost});card.classList.add('tonight-card');
+   const card=renderCard(movie,{context:saved?'watchlist':owned?'physical':'picker',suggestionControl:true,status,collectionCost:cost});card.classList.add('tonight-card');
    card.setAttribute('aria-label',slot+': '+movie.title);
    const note=node('p',WatchlistModel.actionable(movie,snapshot,hubState.changeReceipts,rentalBudget)?.text||FilmOracle.reading({...movie,meta:movie.meta||movie.detailsSnapshot||movie},fit).heading,'tonight-reason');card.querySelector('.film-details-trigger').before(note);balanceCardUpdates(card);grid.appendChild(card);
   }

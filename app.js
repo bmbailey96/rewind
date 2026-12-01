@@ -653,6 +653,7 @@ function renderCard(movie, opts = {}) {
     if(!actions.children.length)footer.classList.add('no-primary-action');
     footer.append(actions,details);card.appendChild(footer);
   }else{if(actions.children.length)card.appendChild(actions);card.appendChild(details);}
+  if(opts.suggestionControl)addSuggestionControl(card,movie);
   balanceCardUpdates(card);
   if(!status&&context==='search')observeCardOffers(card,async()=>{
    try{const found=await deriveStatus(movie);if(!card.isConnected)return;current=found;if(movie.releaseFile)card.querySelector('.release-file')?.replaceWith(renderReleaseFile(movie,found,true));costInfo=ReleaseModel.cost(found.offers,rentalBudget,found.stale);card.querySelector('.cost-block')?.remove();actions.before(renderCostHeadline(costInfo));
@@ -858,7 +859,7 @@ function queueAutoAvailabilityCheck(delay=16000){
  // Navigating the site must not repeatedly postpone the next scan.
  if(availabilityAutoTimer||availabilityAutoInFlight||!canAutoCheckAvailability())return;
  if(!availabilityQueue().length){
-  showAvailabilityProgress('Saved-film checks are up to date for this visit. Some titles may still have no verified viewing offer.');
+  showAvailabilityProgress('');
   return;
  }
  const wait=Math.max(delay,availabilityRetryAt-Date.now());
@@ -881,9 +882,9 @@ function queueAutoAvailabilityCheck(delay=16000){
 async function checkAutomaticAvailabilityBatch(){
  const targets=availabilityQueue();
  if(!targets.length)return;
- let checked=0,failed=0,receiptsDirty=false;
+ let failed=0,receiptsDirty=false;
  const attempted=new Set();
- showAvailabilityProgress('Checking saved-film availability automatically · 0 of '+targets.length+' this batch.');
+ showAvailabilityProgress('Checking for availability changes…');
  await mapLimited(targets,2,async original=>{
   // Only mark the title attempted once its request actually starts.
   if(!canAutoCheckAvailability())return;
@@ -929,10 +930,9 @@ async function checkAutomaticAvailabilityBatch(){
    if(changed)current.lastChange={at:Date.now(),from:current.lastStatusLabel,to:status.label};
    current.lastStatusCode=status.code;current.lastStatusLabel=status.label;current.lastAvailabilityKey=fingerprint;
   }
-  checked++;
-  showAvailabilityProgress('Checking saved-film availability automatically · '+checked+' of '+targets.length+' this batch.');
+
  });
- if(!attempted.size)return;
+ if(!attempted.size){showAvailabilityProgress('');return;}
  if(failed>=Math.max(3,Math.ceil(attempted.size/2)))availabilitySourceFailures++;
  else availabilitySourceFailures=0;
  if(receiptsDirty)persistHubState();
@@ -943,11 +943,8 @@ async function checkAutomaticAvailabilityBatch(){
   const entry=lookup.get(String(row.entry.id));if(!entry||!attempted.has(entry.id))return row;
   return {...row,entry,status:{...entry.availabilitySnapshot,stale:!WatchlistModel.freshSnapshot(entry)},changed:false};
  });
- const number=updateAvailabilityCountWithoutRepaint();
- const left=WatchlistModel.refreshCandidates(watchlist,watchlistBackgroundChecked,watchlist.length).length;
- showAvailabilityProgress((number===null?'':number+' titles not yet verified · ')+
-   (failed?'Some provider checks failed · ':'')+
-   (left?left+' still queued this visit.':'This visit\'s checks are complete.'));
+ updateAvailabilityCountWithoutRepaint();
+ showAvailabilityProgress(failed?'Some viewing options could not be checked.':'');
  window.dispatchEvent(new Event('rewind:watchlist-ready'));
  if(document.querySelector('#tab-watchlist.active')){
   const draw=()=>renderWatchlist(false,true,true).catch(()=>{});
@@ -1080,7 +1077,7 @@ async function renderWatchlist(force = false, reuse = false, background = false)
   if(!quiet)repaintWatchlist(); // Background passes leave the current cards in place.
   if(!batch.length){
     loading.textContent='';
-    statusEl.textContent='Saved results · no films in this view.';
+    statusEl.textContent='';
     window.dispatchEvent(new Event('rewind:watchlist-ready'));
     return;
   }
@@ -1102,7 +1099,7 @@ async function renderWatchlist(force = false, reuse = false, background = false)
     return;
   }
   loading.textContent=(force?'Checking saved films':'Updating a few saved films')+' · 0 of '+targets.length;
-  statusEl.textContent=force?'Checking '+targets.length+' saved titles now…':'Checking availability automatically · '+targets.length+' titles this batch…';
+  statusEl.textContent=force?'Checking '+targets.length+' saved titles now…':'Checking for availability changes…';
   // Give iOS Safari a frame to draw the cards before beginning any API work.
   if(!force){
     await new Promise(resolve=>setTimeout(resolve,700));
@@ -1156,15 +1153,11 @@ async function renderWatchlist(force = false, reuse = false, background = false)
   watchlistResults=[...progress.values()];
   if(!force&&window.RewindStartup?.defer('watchlist',()=>repaintWatchlist())){}else repaintWatchlist();
   const failed=results.filter(r=>r?.status?.stale).length;
-  const currentUnchecked=updateAvailabilityCountWithoutRepaint();
+  updateAvailabilityCountWithoutRepaint();
   if(!force&&!reuse&&failed>=Math.max(3,Math.ceil(targets.length/2)))availabilitySourceFailures++;
   else if(!force&&!reuse)availabilitySourceFailures=0;
-  const left=WatchlistModel.refreshCandidates(batch,watchlistBackgroundChecked,batch.length).length;
-  const progressLabel=currentUnchecked===null?'':currentUnchecked+' still unverified. ';
-  statusEl.textContent=availabilitySourceFailures>=2
-    ?progressLabel+'Source checks are failing; automatic scanning paused.'
-    :progressLabel+(left?'Automatic scan: '+left+' more to try this visit.':'All eligible titles attempted this visit.')+
-      (failed?' '+failed+' unavailable checks in the last batch.':'');
+  statusEl.textContent=availabilitySourceFailures>=2?'Availability checks paused. Rewind will retry.':
+    failed?'Some viewing options could not be checked.':'';
   if(receiptsDirty)persistHubState();
   saveWatchlist();
   window.dispatchEvent(new Event('rewind:watchlist-ready'));
@@ -1200,6 +1193,35 @@ function watchlistTasteRanker(){
  const ranked=new Map();
  const rank=film=>{const key=JSON.stringify([film.id||film.title,film.director,film.genre_ids,film.detailsSnapshot?.genres,film.meta?.keywords]);if(!ranked.has(key))ranked.set(key,WatchlistModel.recommendationScore(film,seeds,feedback,HubModel,TasteModel,seedFeatures));return ranked.get(key);};watchlistRankCache={signature,rank};return rank;
 }
+function suggestionPaused(movie){
+  return hubState.feedback.some(record=>record.kind==='suggestLess'&&record.id===movie.id);
+}
+function addSuggestionControl(card,movie){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='text-action suggestion-control';
+  const paused=suggestionPaused(movie);
+  button.textContent=paused?'Suggest again':'Suggest less';
+  button.setAttribute('aria-label',button.textContent+' · '+movie.title);
+  function setPaused(value){
+    hubState.feedback=hubState.feedback.filter(record=>record.kind!=='suggestLess'||record.id!==movie.id);
+    if(value)hubState.feedback.push({id:movie.id,title:movie.title,kind:'suggestLess',at:Date.now()});
+    persistHubState();
+    scheduleSync();
+    repaintWatchlist();
+    window.dispatchEvent(new Event('rewind:watchlist-ready'));
+  }
+  button.onclick=()=>{
+    setPaused(!paused);
+    showToast(paused?'Suggestions restored for '+movie.title:movie.title+' set aside from suggestions.',()=>setPaused(paused));
+  };
+  const actions=card.querySelector('.film-card-footer > .card-actions, :scope > .card-actions');
+  if(actions){
+    actions.closest('.film-card-footer')?.classList.remove('no-primary-action');
+    actions.append(button);
+  }
+  else card.append(button);
+}
 function paintWatchlist(results,append=false){
   renderChangeStrip();
   const existing=append?new Set([...document.querySelectorAll('#tab-watchlist .shelf-group .rental-card')].map(card=>String(card.dataset.movieId))):new Set();
@@ -1207,7 +1229,11 @@ function paintWatchlist(results,append=false){
   for(const id of ['watch-now','paid','waiting','rw-arrived','rw-available','rw-coming','rw-physicalbuy','rw-theater','rw-upcoming','rw-development','rw-waiting','rw-unchecked']){if(!append){document.getElementById(id+'-grid')?.replaceChildren();const section=document.getElementById(id+'-section');if(section)section.hidden=true;}}
   if(document.getElementById('tab-watchlist').dataset.collection==='physical'){window.dispatchEvent(new Event('rewind:card-rendered'));return;}
   if(watchlistScope==='release'){
-    const page=WatchlistModel.releaseWatchPage([...results,...(window.SavedProjects?.rows()||[])],{browse:window.WatchlistBrowser?.options()||{},ranker:(!window.WatchlistBrowser||window.WatchlistBrowser.options().sort==='default')?watchlistTasteRanker():null,today:discoveryWindow().today,budget:rentalBudget,receipts:hubState.changeReceipts,limit:watchlistLimit,filter:costFilter,model:ReleaseModel,localListing:m=>{const local=typeof Hub==='undefined'||typeof Hub.localListing!=='function'?null:Hub.localListing(m);return local&&!local.stale&&/Kalispell/i.test(local.location)?local:null;}});
+    const browse=window.WatchlistBrowser?.options()||{};
+    const searching=!!document.getElementById('watchlist-search')?.value.trim();
+    const isPreview=!browse.section&&(!browse.sort||browse.sort==='default')&&!searching;
+    const visible=isPreview?results.filter(row=>!suggestionPaused(row.entry)):results;
+    const page=WatchlistModel.releaseWatchPage([...visible,...(window.SavedProjects?.rows()||[])],{browse:window.WatchlistBrowser?.options()||{},ranker:(!window.WatchlistBrowser||window.WatchlistBrowser.options().sort==='default')?watchlistTasteRanker():null,today:discoveryWindow().today,budget:rentalBudget,receipts:hubState.changeReceipts,limit:watchlistLimit,filter:costFilter,model:ReleaseModel,localListing:m=>{const local=typeof Hub==='undefined'||typeof Hub.localListing!=='function'?null:Hub.localListing(m);return local&&!local.stale&&/Kalispell/i.test(local.location)?local:null;}});
     const groups={included:'rw-arrived',cheap:'rw-available',premium:'rw-coming',physicalpurchase:'rw-physicalbuy',theater:'rw-theater',upcoming:'rw-upcoming',development:'rw-development',waiting:'rw-waiting',unchecked:'rw-unchecked'};
     const labels={included:'Included & free',cheap:'At your price',premium:'Higher prices',physicalpurchase:'Physical editions for sale',theater:'In Kalispell theaters',upcoming:'Upcoming releases',development:'Announced · no date',waiting:'Waiting for home release',unchecked:'Needs availability check'};
     const descriptions={included:'On your services or your own shelf.',cheap:'Rentals up to $'+rentalBudget.toFixed(2)+'.',premium:'Higher rentals and digital purchases.',physicalpurchase:'DVD, Blu-ray and other discs. Not digital downloads.',theater:'Confirmed local screenings.',upcoming:'Published dates. Recommended view: earliest first.',development:'Date not verified.',waiting:'Current home viewing not confirmed.',unchecked:'No recent verified offer. Older checks are retained; open Details to refresh a title.'};
@@ -1219,7 +1245,7 @@ function paintWatchlist(results,append=false){
       if(existing.has(String(row.entry.id)))continue;
       if(row.entry.project){document.getElementById('rw-development-grid').appendChild(SavedProjects.card(row.entry.project));continue;}
       const stage=row.stage,headline=WatchlistModel.stageCost(row.entry,row.status,stage,row.cost);if(stage.group==='upcoming')headline.caption='';
-      const card=renderCard(row.entry,{context:'watchlist',status:row.status,changed:row.changed,prevLabel:row.entry.lastChange?.from,collectionCost:{...headline,stale:stage.stale}});
+      const card=renderCard(row.entry,{context:'watchlist',status:row.status,changed:row.changed,prevLabel:row.entry.lastChange?.from,suggestionControl:true,collectionCost:{...headline,stale:stage.stale}});
       if(stage.newArrival&&!card.querySelector('.useful-change')){const tag=document.createElement('p');tag.className='new-tag useful-change';tag.textContent='Newly available at your price';card.querySelector('.card-meta').after(tag);}
       const note=document.createElement('p');note.className='release-stage-line';
       if(stage.group==='upcoming'){const timing=ReleaseModel.forecastTiming({likely:stage.date},discoveryWindow().today);note.textContent=(stage.home?.date===stage.date?stage.home.label:stage.opening?.label||'Release')+' · '+timing.when+' · '+timing.relative+(stage.opening?.source?' · '+stage.opening.source:'');}
@@ -1232,7 +1258,7 @@ function paintWatchlist(results,append=false){
     }
     for(const [group,id] of Object.entries(groups)){
       const section=document.getElementById(id+'-section'),shown=page.rows.filter(r=>r.stage.group===group).length;
-      section.dataset.focused=String(focusedSection&&window.WatchlistBrowser?.options().section===group);
+      section.dataset.focused=String(searching||browse.section==='all'||browse.section===group);
       section.hidden=!page.counts[group]||!!window.WatchlistBrowser?.options().section&&window.WatchlistBrowser.options().section!=='all'&&window.WatchlistBrowser.options().section!==group;
       section.querySelector('h3').firstChild.textContent=labels[group]+' ';
       document.getElementById(id+'-count').textContent='('+(page.counts[group]||0)+')';

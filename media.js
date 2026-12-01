@@ -147,6 +147,7 @@ const RewindMedia=(()=>{
   posterAction(poster);
   if(full.poster_path)poster.onerror=()=>{if(!poster.dataset.retry){poster.dataset.retry='1';poster.src=poster.src.replace('/w342/','/w185/');return;}const fallback=el('div','POSTER UNAVAILABLE','card-poster poster-missing');poster.replaceWith(fallback);posterAction(fallback);};
   if(opts.context==='watchlist'){const pinButton=button('',()=>pin(g.id));pinButton.className='poster-pin';pinButton.setAttribute('aria-label',(full.pinned?'Unpin ':'Pin ')+g.title);pinButton.setAttribute('aria-pressed',String(!!full.pinned));pinButton.title=full.pinned?'Unpin':'Pin';pinButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4v2h-5v6l-1 2-1-2v-6H6v-2l4-4z"/></svg>';c.append(pinButton);}
+  if(opts.suggestionControl)addSuggestionControl(c,full);
   return c;
  }
  async function tvBrowse(stage='recent',page=1,query=''){
