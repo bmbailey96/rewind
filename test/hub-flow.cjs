@@ -504,6 +504,32 @@ assert.equal(w.document.querySelector('[data-discover-intent=surprise]').getAttr
  w.testState.hub().watchlistUnmatched=originalPending;w.renderImportReview();
  w.eval('window.restoreStorageSave=StorageModel.save;StorageModel.save=()=>false;persistData("rewind-device-test",{manualNote:"Keep my note"});StorageModel.save=window.restoreStorageSave;');
  assert.equal(w.document.getElementById('storage-retry').hidden,false);assert.equal(w.document.getElementById('storage-recovery').hidden,false,'Device-save warning is visible at the top');assert.equal(w.document.getElementById('storage-backup').hidden,false,'Backup is immediately available');w.document.getElementById('storage-retry').click();assert.equal(w.document.getElementById('storage-retry').hidden,true);assert.equal(w.document.getElementById('storage-recovery').hidden,true,'Recovered storage warning clears');assert.equal(w.StorageModel.read(w.localStorage,'rewind-device-test').manualNote,'Keep my note','Device retry writes the latest pending data instead of discarding it');
+ const archive={schema:'rewind-physical-shelf/1',editions:[{
+  id:'custom-test',title:'Fixture VHS edition',format:'VHS',works:['Fixture feature'],
+  extras:[{supplement_id:'fixture-extra',title:'Fixture documentary',type:'documentary',disc:'2',curated:true}]
+ }]};
+ w.indexedDB={open(){
+  const request={result:{close(){},transaction(){
+   const tx={objectStore(){return {get(){return {result:archive};}};}};
+   setTimeout(()=>tx.oncomplete(),0);return tx;
+  }}};
+  setTimeout(()=>request.onsuccess(),0);return request;
+ }};
+ w.eval(fs.readFileSync(__dirname+'/../physical-shelf.js','utf8'));
+ await wait();
+ assert.equal(w.testState.hubInterface.hasPhysicalShelf(),true);
+ assert.match(w.document.querySelector('#tonight-grid').textContent,/Fixture feature/);
+ assert.match(w.document.querySelector('#tonight-grid').textContent,/Fixture documentary/);
+ w.document.querySelector('[data-find-mode=oracle]').click();
+ w.document.getElementById('picker-source').value='physical';
+ w.document.getElementById('picker-cost').value='any';
+ w.document.getElementById('pick-film').click();
+ await wait();await wait();
+ assert.match(w.document.querySelector('#picker-results .edition-suggestion').textContent,/Fixture documentary.*Disc 2.*Pull Fixture VHS edition/s);
+ assert.equal(w.document.getElementById('feedback-seen').hidden,true);
+ w.document.getElementById('pick-again').click();
+ await wait();await wait();
+ assert.match(w.document.querySelector('#picker-results .edition-suggestion').textContent,/Fixture feature.*Pull Fixture VHS edition/s);
  assert.equal(flowErrors.length,0,'Navigation has no runtime errors');
  console.log('Rewind hub flow: three shelves, source timeline, no vote floor, thresholds persist/sync, real price drops, stale checks, watched undo, inline search passed');
  await wait();await wait();dom.window.close();

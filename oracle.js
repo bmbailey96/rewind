@@ -40,6 +40,12 @@
  row('High ratings',records.filter(r=>r.rating>=4).length+' records',c?.rating>=4?base*(c.rating-3)*.6:0,c?.rating>=4?c.seedTitle+' rated '+c.rating+'/5: adds '+Math.round((c.rating-3)*60)+'% of matched base taste points.':'No high rating in the strongest connection. Counts alone supply no points.','taste');
  if(!c&&taste)row('Unitemized taste',taste,taste,'Legacy taste score supplied without component metadata. Kept once; no invented breakdown.','taste');
  const profile=movie.profileFit;if(profile?.score>0){row('Written taste profile',profile.themes.join(', '),profile.score,'Explicit interests from the supplied STATIC profile. Thematic matching, not a watched-film rating.','taste');taste+=profile.score;}
+ if(movie.archiveEdition){
+  const points=movie.archiveExtra?2:1;
+  row('Physical shelf',movie.archiveExtra?'Curated disc extra':'Owned edition',points,
+   movie.archiveExtra?'This extra was individually selected for your physical-media recommendations.':'You already own a playable edition.','taste');
+  taste+=points;
+ }
  if(movie.oracleRewatch){const affection=Math.min(6,(Number(movie.rating)>=4.5?4:0)+(movie.owned?1:0)+(movie.favorite?1:0)+(movie.rewatches>=2?2:0));row('Known affection',movie.rating!=null?movie.rating+'/5':movie.owned?'Your physical copy':'Explicit favorite / repeat viewing',affection,'Only positive ratings, ownership, favorites, or repeat viewing support a rewatch.','taste');row('Prefer a new film','New films preferred',-4,'A watched film must overcome this four-point preference for a new film.','taste');taste+=affection-4;}
  const occasions=typeof OccasionModel!=='undefined'?OccasionModel.matches(movie,context?.occasions,at):[];row('Film calendar',occasions.map(e=>e.title+' · '+e.label).join('; ')||'No film-specific occasion today',occasions.length?.20:0,'A matching first-release anniversary, verified director birthday, or relevant film-culture day earns 0.20 within the existing context cap. Unrelated occasions do not count.');
  const raw=ledger.filter(x=>x.group==='atmosphere').reduce((s,x)=>s+x.raw,0),scale=raw>.8?.8/raw:1;for(const item of ledger)if(item.group==='atmosphere')item.points=item.raw*scale;

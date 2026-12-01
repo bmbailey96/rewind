@@ -121,6 +121,41 @@
     return card;
   }
 
+  function candidates() {
+    return editions.flatMap(edition => {
+      const offer = { kind: 'physical', format: formatName(edition) };
+      const status = { offers: [offer], physical: true, stale: false };
+      const works = edition.works.length ? edition.works : [edition.title];
+      return [
+        ...works.map((title, index) => ({
+          id: 'edition:' + edition.id + ':' + index, title,
+          archiveEdition: edition, availabilitySnapshot: status
+        })),
+        ...edition.extras.filter(extra => extra.curated).map(extra => ({
+          id: 'extra:' + extra.supplement_id, title: extra.title,
+          archiveEdition: edition, archiveExtra: extra, runtime: extra.runtime_minutes,
+          overview: extra.recommendation_reason, availabilitySnapshot: status
+        }))
+      ];
+    });
+  }
+
+  function suggestionCard(movie) {
+    const card = element('article', '', 'edition-card edition-suggestion');
+    const edition = movie.archiveEdition;
+    const image = cover(edition);
+    if (image) card.append(image);
+    const body = element('div', '', 'edition-suggestion-body');
+    body.append(element('p', movie.archiveExtra ? 'Extra on your shelf' : 'Film on your shelf', 'offer-note'));
+    if (movie.archiveExtra) body.append(extraDetails(movie.archiveExtra, true));
+    else body.append(element('h4', movie.title));
+    body.append(element('p', 'Pull ' + edition.title + ' · ' + formatName(edition), 'offer-note'));
+    card.append(body);
+    return card;
+  }
+
+  window.RewindPhysicalShelf = { candidates, suggestionCard, hasEditions: () => editions.length > 0 };
+
   function matchingEditions() {
     const query = search.value.trim().toLowerCase();
     return editions.filter(edition =>
@@ -149,6 +184,7 @@
     get('edition-pick-result').replaceChildren();
     pick.disabled = !rows.some(edition => edition.extras.some(extra => extra.curated));
     render();
+    window.dispatchEvent(new Event('rewind:physical-archive'));
   }
 
   for (const input of [search, format]) input.addEventListener(input === search ? 'input' : 'change', () => {
