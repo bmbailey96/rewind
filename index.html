@@ -108,7 +108,28 @@
       <div id="movie-news-grid"></div><button id="movie-news-more" class="btn-more" hidden>MORE REPORTS</button>
       <details class="news-sources"><summary>Sources & how this works</summary><p>The page mixes film and television discoveries with updates to saved projects. Your media filter applies to reports too. Filmmakers from positive ratings, ownership, favorites, and rewatches help find projects you have not saved. Strange production and restoration stories can also make the cut. A saved film is interest, not a thumbs-up.</p><div id="movie-news-sources-list"></div><p>Checked every three hours without AI. Publisher feeds and indexed public reports only. Private newsletters and the separate ChatGPT radar are not connected to this feed. Headlines link to their publishers; dates and claims stay attached to those sources. Named project follows are checked against the catalog again when you open News, at most once a day. A unique title match is required; known filmmakers must match too. Unfollowing a project keeps any film already added to My films. Tracking an unconfirmed project does not add its rumored dates to the calendar.</p></details>
     </section>
-    <section id="physical-shelf" hidden><h3>Your physical shelf</h3><p class="offer-note">Already paid for. DVDs, Blu-rays, and VHS copies count equally in the chooser. Watched films stay here for another round.</p><div class="shelf-tools"><label>Format<select id="physical-format"><option value="all">All formats</option></select></label><button id="shelf-import-link" class="secondary">IMPORT SHELF CSV</button></div><p id="physical-count" role="status" class="offer-note"></p><div id="physical-grid" class="card-row wrap"></div></section>
+    <section id="physical-shelf" hidden>
+      <h3>Your physical shelf</h3>
+      <div id="edition-shelf">
+        <label class="edition-file">Import edition archive <input id="edition-import" type="file" accept=".json,application/json"></label>
+        <p class="offer-note">Edition archives are saved in this browser.</p>
+        <p id="edition-status" class="offer-note" role="status"></p>
+        <section id="edition-content" hidden>
+          <div class="shelf-tools">
+            <label>Find a release or extra <input type="search" id="edition-search"></label>
+            <label>Format <select id="edition-format"></select></label>
+            <button id="edition-extra-pick" class="secondary" type="button">PICK AN EXTRA</button>
+          </div>
+          <div id="edition-pick-result" aria-live="polite"></div>
+          <p id="edition-count" role="status" class="offer-note"></p>
+          <div id="edition-grid" class="edition-grid"></div>
+          <button id="edition-more" class="btn-more" type="button" hidden>MORE EDITIONS</button>
+        </section>
+      </div>
+      <details id="edition-legacy" open><summary>Owned films from CSV</summary>
+        <div class="shelf-tools"><label>Format<select id="physical-format"><option value="all">All formats</option></select></label><button id="shelf-import-link" class="secondary">IMPORT SHELF CSV</button></div><p id="physical-count" role="status" class="offer-note"></p><div id="physical-grid" class="card-row wrap"></div>
+      </details>
+    </section>
     <form id="search-form" class="search-form"><label class="sr-only" for="search-input">Find a film</label><input id="search-input" type="search" placeholder="Any film, any release stage…" autocomplete="off"><button type="submit">SEARCH</button><button id="search-clear-btn" type="button" class="secondary" hidden>BACK TO BROWSE</button></form>
     <div id="search-grid" class="card-row wrap" hidden></div>
     <details id="discovery-filters" class="filter-panel"><summary>Filter the shelf</summary><div class="filter-fields">
@@ -215,6 +236,7 @@
 <script src="tv.js"></script>
 <script src="media.js"></script>
 <script src="hub.js"></script>
+<script src="physical-shelf.js"></script>
 <script src="static-experience.js"></script>
 <script src="flow.js"></script>
 <script src="movie-news.js"></script>

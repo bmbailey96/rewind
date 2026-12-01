@@ -1478,3 +1478,25 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #db
 .card-actions [data-follow-movie][aria-pressed=true]{background:#244339!important;border-color:#8ec4ac!important}
 
 .rental-card.compact-film-card>.release-file.release-stage-line{border:0;background:transparent;padding:0;margin:8px 0;font-size:13px;line-height:1.5}.rental-card.compact-film-card>.release-file.release-stage-line p{margin:0}
+
+.edition-file { display: block; margin-block: .8rem .25rem; }
+.edition-file input { display: block; margin-block-start: .35rem; max-width: 100%; }
+.edition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.edition-card { min-width: 0; overflow-wrap: anywhere; }
+.edition-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  background: rgba(128, 128, 128, .10);
+  border-radius: .35rem;
+}
+.edition-card h4 { margin: .4rem 0; }
+.edition-card p { margin-block: .35rem; }
+.edition-card summary, #edition-legacy > summary { cursor: pointer; }
+.edition-extra { border-top: 1px solid rgba(128, 128, 128, .35); padding-block: .5rem; }
+#edition-legacy { margin-block-start: 1rem; }
