@@ -31,8 +31,16 @@
  const shelf=by('physical-shelf');by('tab-watchlist').append(shelf);
  const collectionNav=document.createElement('nav');collectionNav.className='collection-switch';collectionNav.setAttribute('aria-label','My collection');
  const selectCollection=kind=>{by('tab-watchlist').dataset.collection=kind;document.querySelector('#tab-watchlist .panel-head h2').textContent=kind==='physical'?'My Shelf':'Watchlist';document.querySelector('[data-tab=watchlist]').click();document.querySelector('#film-drawer').close();collectionNav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.collection===kind)));for(const selector of ['#tonight-shelf','#watchlist-scope-note','#watch-now-section','#paid-section','#waiting-section','#rw-arrived-section','#rw-available-section','#rw-coming-section','#rw-physicalbuy-section','#rw-theater-section','#rw-waiting-section','#rw-upcoming-section','#rw-development-section','#rw-unchecked-section','.watchlist-section-tools','#watchlist-suggestions','.watchlist-primary','.watchlist-price-help','#card-check-status','#release-watch-empty','#rw-recovery','#filter-empty','#watchlist-load-status','#watchlist-import-review','#watchlist-updates','.card-toolbar','.watchlist-scope','#watchlist-more']){const e=document.querySelector(selector);if(e)e.hidden=kind==='physical';}shelf.hidden=kind!=='physical';by('watchlist-count').hidden=kind==='physical';if(kind==='physical')Hub.renderPhysicalShelf();else repaintWatchlist();};
- saved.onclick=()=>selectCollection('physical');
- const backToTracked=make('← Watchlist',()=>selectCollection('tracked'));backToTracked.className='text-action';shelf.prepend(backToTracked);
+ saved.onclick=()=>selectCollection(by('tab-watchlist').dataset.collection==='physical'?'tracked':'physical');
+ const updateCollectionLink=()=>{
+  const physical=by('tab-watchlist').dataset.collection==='physical';
+  saved.textContent=physical?'Watchlist':'My Shelf';
+  saved.setAttribute('aria-label',physical?'Open watchlist':'Open my physical shelf');
+ };
+ new MutationObserver(updateCollectionLink).observe(by('tab-watchlist'),{attributes:true,attributeFilter:['data-collection']});
+ window.addEventListener('rewind:state',updateCollectionLink);
+ window.addEventListener('rewind:card-rendered',updateCollectionLink);
+ const backToTracked=make('← Watchlist',()=>selectCollection('tracked'));backToTracked.className='text-action';backToTracked.hidden=true;shelf.prepend(backToTracked);
  if(by('watchlist-shelf-shortcut')){by('watchlist-shelf-shortcut').hidden=true;by('watchlist-shelf-shortcut').onclick=()=>selectCollection('physical');}
  for(const [kind,label] of [['tracked','Watchlist'],['physical','My Shelf']]){const b=make(label,()=>selectCollection(kind));b.dataset.collection=kind;b.setAttribute('aria-pressed',String(kind==='tracked'));collectionNav.append(b);}document.querySelector('.drawer-head').after(collectionNav);
  document.querySelector('#signal-shelf .signal-head button').onclick=()=>show('explore');
@@ -50,17 +58,31 @@
  window.addEventListener('rewind:card-rendered',syncAvailability);
  const sort=by('sort-select');sort.hidden=false;sort.replaceChildren();for(const [value,label] of [['cost','Recommended'],['price','Price: low to high'],['changed','Recent changes'],['added','Recently saved'],['release','Release date'],['az','Title A–Z']]){const option=document.createElement('option');option.value=value;option.textContent=label;sort.append(option);}sort.value='cost';
  const budget=by('rental-budget');budget.hidden=false;budget.setAttribute('aria-label','Rental price limit in dollars');budget.inputMode='decimal';
- primary.append(typeFilters,savedSearch,field('Availability',availability,'availability-field'),field('Sort by',sort,'sort-field'),field('Rental limit ($)',budget,'budget-field'));
+ const watchFilters=document.createElement('details');watchFilters.className='watchlist-filter-drawer';
+ const watchSummary=document.createElement('summary');watchSummary.textContent='Filters';watchFilters.append(watchSummary);
+ watchFilters.append(typeFilters,field('Availability',availability,'availability-field'),field('Sort by',sort,'sort-field'),field('Rental limit ($)',budget,'budget-field'));
+ primary.append(savedSearch,watchFilters);
  document.querySelector('#tab-watchlist > .panel-head').after(primary);
  // Keep price-policy explanation accessible without placing daily controls in Settings.
  const priceNotes=document.querySelector('#card-options .card-controls .offer-note');
- if(priceNotes){const help=document.createElement('details');help.className='watchlist-price-help';const title=document.createElement('summary');title.textContent='How prices and availability work';help.append(title,priceNotes);primary.after(help);}
+ if(priceNotes){const help=document.createElement('details');help.className='watchlist-price-help';const title=document.createElement('summary');title.textContent='How prices and availability work';help.append(title,priceNotes);watchFilters.append(help);}
  document.querySelector('#card-options .cost-filters').hidden=true;
  filters.hidden=true;filterToggle.hidden=true;
- const checkTools=document.querySelector('#card-options .card-toolbar');const scanProgress=by('card-check-status');primary.after(scanProgress);checkTools.remove(); // Automatic availability requires no manual batch button.
+ const checkTools=document.querySelector('#card-options .card-toolbar');const scanProgress=by('card-check-status');watchFilters.append(scanProgress);checkTools.remove(); // Automatic availability requires no manual batch button.
 
  const suggestions=document.createElement('details');suggestions.id='watchlist-suggestions';const summary=document.createElement('summary');summary.textContent='Three picks for tonight';suggestions.append(summary,by('tonight-shelf'));by('watchlist-more').before(suggestions);document.querySelector('.counter-welcome').hidden=true;
  // Price filters, sorting and rental limit now live together above the Watchlist.
  const settingsPanel=by('tab-import');for(const item of document.querySelectorAll('#tab-tv > details'))settingsPanel.append(item);
+ // Secondary choices belong inside their existing disclosure.
+ adjust.append(methods,document.querySelector('[data-discover-intent=surprise]'));
+ const discoverTypes=document.querySelector('#tab-discover > .media-type-filters');
+ const typeDrawer=document.createElement('details');typeDrawer.className='discover-type-drawer';
+ const typeSummary=document.createElement('summary');typeSummary.textContent='Movies & TV';typeDrawer.append(typeSummary,discoverTypes);nav.after(typeDrawer);
+ const shelfTitle=shelf.querySelector('h3');if(shelfTitle)shelfTitle.hidden=true;
+ const importDrawer=document.createElement('details');importDrawer.className='edition-import-drawer';
+ const importSummary=document.createElement('summary');importSummary.textContent='Manage shelf';
+ const editionShelf=by('edition-shelf');importDrawer.append(importSummary,editionShelf.querySelector('.edition-file'),editionShelf.querySelector('.offer-note'),by('edition-status'));
+ editionShelf.append(importDrawer);
+ const history=by('watchlist-updates');if(history)watchFilters.append(history);
  show('explore');
 })();
