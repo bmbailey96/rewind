@@ -10,20 +10,12 @@
       "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/wh9-1024x578.jpg",
       "dates": [
-        "2026-11-30",
         "2026-12-01",
         "2026-12-02",
         "2026-12-03"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-11-30",
-          "time": "2:15pm",
-          "startsAt": "2026-11-30T21:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
-          "format": "Open captions"
-        },
         {
           "date": "2026-12-01",
           "time": "4:30pm",
@@ -53,9 +45,9 @@
           "format": ""
         }
       ],
-      "start": "2026-11-30",
+      "start": "2026-12-01",
       "end": "2026-12-03",
-      "dateLabel": "4 listed days"
+      "dateLabel": "3 listed days"
     },
     {
       "id": "roxy:/show/paper-tiger/",
@@ -67,27 +59,12 @@
       "url": "https://www.theroxytheater.org/show/paper-tiger/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/paper-tiger-web-1024x576.jpg",
       "dates": [
-        "2026-11-30",
         "2026-12-01",
         "2026-12-02",
         "2026-12-03"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-11-30",
-          "time": "2:45pm",
-          "startsAt": "2026-11-30T21:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/paper-tiger/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-11-30",
-          "time": "5:15pm",
-          "startsAt": "2026-12-01T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/paper-tiger/",
-          "format": ""
-        },
         {
           "date": "2026-12-01",
           "time": "5:15pm",
@@ -131,9 +108,9 @@
           "format": ""
         }
       ],
-      "start": "2026-11-30",
+      "start": "2026-12-01",
       "end": "2026-12-03",
-      "dateLabel": "4 listed days"
+      "dateLabel": "3 listed days"
     },
     {
       "id": "roxy:/show/club-kid/",
@@ -145,27 +122,12 @@
       "url": "https://www.theroxytheater.org/show/club-kid/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/so20go20back20to20the20cluuuuuuuuuuurb-1024x576.jpg",
       "dates": [
-        "2026-11-30",
         "2026-12-01",
         "2026-12-02",
         "2026-12-03"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-11-30",
-          "time": "3:00pm",
-          "startsAt": "2026-11-30T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/club-kid/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-11-30",
-          "time": "5:30pm",
-          "startsAt": "2026-12-01T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/club-kid/",
-          "format": ""
-        },
         {
           "date": "2026-12-01",
           "time": "5:30pm",
@@ -209,49 +171,7 @@
           "format": ""
         }
       ],
-      "start": "2026-11-30",
-      "end": "2026-12-03",
-      "dateLabel": "4 listed days"
-    },
-    {
-      "id": "roxy:/show/you-can-see-everything/",
-      "title": "You Can See Everything",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/holmes-1024x575.jpg",
-      "dates": [
-        "2026-11-30",
-        "2026-12-02",
-        "2026-12-03"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-11-30",
-          "time": "4:45pm",
-          "startsAt": "2026-11-30T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-02",
-          "time": "2:00pm",
-          "startsAt": "2026-12-02T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-03",
-          "time": "2:00pm",
-          "startsAt": "2026-12-03T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
-          "format": ""
-        }
-      ],
-      "start": "2026-11-30",
+      "start": "2026-12-01",
       "end": "2026-12-03",
       "dateLabel": "3 listed days"
     },
@@ -280,6 +200,40 @@
       "start": "2026-12-01",
       "end": "2026-12-01",
       "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/you-can-see-everything/",
+      "title": "You Can See Everything",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/holmes-1024x575.jpg",
+      "dates": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-02",
+          "time": "2:00pm",
+          "startsAt": "2026-12-02T21:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-03",
+          "time": "2:00pm",
+          "startsAt": "2026-12-03T21:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-02",
+      "end": "2026-12-03",
+      "dateLabel": "2 listed days"
     },
     {
       "id": "roxy:/show/gremlins/",
@@ -1798,7 +1752,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1796104499297,
+  "checkedAt": 1796180901148,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
