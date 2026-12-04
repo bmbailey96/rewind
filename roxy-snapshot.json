@@ -1,170 +1,6 @@
 {
   "items": [
     {
-      "id": "roxy:/show/you-can-see-everything/",
-      "title": "You Can See Everything",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/holmes-1024x575.jpg",
-      "dates": [
-        "2026-12-02",
-        "2026-12-03"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-02",
-          "time": "2:00pm",
-          "startsAt": "2026-12-02T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-03",
-          "time": "2:00pm",
-          "startsAt": "2026-12-03T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-02",
-      "end": "2026-12-03",
-      "dateLabel": "2 listed days"
-    },
-    {
-      "id": "roxy:/show/wild-horse-nine/",
-      "title": "Wild Horse Nine",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/wh9-1024x578.jpg",
-      "dates": [
-        "2026-12-02",
-        "2026-12-03"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-02",
-          "time": "2:45pm",
-          "startsAt": "2026-12-02T21:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-03",
-          "time": "2:45pm",
-          "startsAt": "2026-12-03T21:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-03",
-          "time": "7:30pm",
-          "startsAt": "2026-12-04T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-02",
-      "end": "2026-12-03",
-      "dateLabel": "2 listed days"
-    },
-    {
-      "id": "roxy:/show/club-kid/",
-      "title": "Club Kid",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/club-kid/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/so20go20back20to20the20cluuuuuuuuuuurb-1024x576.jpg",
-      "dates": [
-        "2026-12-02",
-        "2026-12-03"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-02",
-          "time": "5:00pm",
-          "startsAt": "2026-12-03T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/club-kid/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-02",
-          "time": "7:30pm",
-          "startsAt": "2026-12-03T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/club-kid/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-03",
-          "time": "5:30pm",
-          "startsAt": "2026-12-04T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/club-kid/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-03",
-          "time": "8:00pm",
-          "startsAt": "2026-12-04T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/club-kid/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-02",
-      "end": "2026-12-03",
-      "dateLabel": "2 listed days"
-    },
-    {
-      "id": "roxy:/show/gremlins/",
-      "title": "Gremlins",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/gremlins/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/gremlins-original.jpg",
-      "dates": [
-        "2026-12-02",
-        "2026-12-03"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-02",
-          "time": "5:15pm",
-          "startsAt": "2026-12-03T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/gremlins/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-02",
-          "time": "7:45pm",
-          "startsAt": "2026-12-03T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/gremlins/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-03",
-          "time": "5:15pm",
-          "startsAt": "2026-12-04T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/gremlins/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-02",
-      "end": "2026-12-03",
-      "dateLabel": "2 listed days"
-    },
-    {
       "id": "roxy:/show/paper-tiger/",
       "title": "Paper Tiger",
       "venueId": "roxy",
@@ -174,25 +10,10 @@
       "url": "https://www.theroxytheater.org/show/paper-tiger/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/paper-tiger-web-1024x576.jpg",
       "dates": [
-        "2026-12-02",
         "2026-12-03"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-02",
-          "time": "5:30pm",
-          "startsAt": "2026-12-03T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/paper-tiger/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-02",
-          "time": "8:00pm",
-          "startsAt": "2026-12-03T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/paper-tiger/",
-          "format": ""
-        },
         {
           "date": "2026-12-03",
           "time": "1:45pm",
@@ -208,9 +29,127 @@
           "format": ""
         }
       ],
-      "start": "2026-12-02",
+      "start": "2026-12-03",
       "end": "2026-12-03",
-      "dateLabel": "2 listed days"
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/you-can-see-everything/",
+      "title": "You Can See Everything",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/holmes-1024x575.jpg",
+      "dates": [
+        "2026-12-03"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-03",
+          "time": "2:00pm",
+          "startsAt": "2026-12-03T21:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/you-can-see-everything/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/wild-horse-nine/",
+      "title": "Wild Horse Nine",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/wh9-1024x578.jpg",
+      "dates": [
+        "2026-12-03"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-03",
+          "time": "2:45pm",
+          "startsAt": "2026-12-03T21:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-03",
+          "time": "7:30pm",
+          "startsAt": "2026-12-04T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/wild-horse-nine/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/gremlins/",
+      "title": "Gremlins",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/gremlins/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/gremlins-original.jpg",
+      "dates": [
+        "2026-12-03"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-03",
+          "time": "5:15pm",
+          "startsAt": "2026-12-04T00:15:00.000Z",
+          "url": "https://www.theroxytheater.org/show/gremlins/",
+          "format": "Digital"
+        }
+      ],
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/club-kid/",
+      "title": "Club Kid",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/club-kid/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/so20go20back20to20the20cluuuuuuuuuuurb-1024x576.jpg",
+      "dates": [
+        "2026-12-03"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-03",
+          "time": "5:30pm",
+          "startsAt": "2026-12-04T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/club-kid/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-03",
+          "time": "8:00pm",
+          "startsAt": "2026-12-04T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/club-kid/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/from-the-ground-up/",
@@ -865,7 +804,7 @@
           "time": "7:30pm",
           "startsAt": "2026-12-11T02:30:00.000Z",
           "url": "https://www.theroxytheater.org/show/little-women-2/",
-          "format": "Digital"
+          "format": "Digital · Open captions"
         }
       ],
       "start": "2026-12-09",
@@ -1550,6 +1489,90 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/revival-comedy-workshop/",
+      "title": "Revival Comedy Workshop",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/revival-comedy-workshop/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/01/revival20comedy20workshop.jpg",
+      "dates": [
+        "2027-01-05",
+        "2027-02-02",
+        "2027-03-02"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-05",
+          "time": "5:30pm",
+          "startsAt": "2027-01-06T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/revival-comedy-workshop/",
+          "format": ""
+        },
+        {
+          "date": "2027-02-02",
+          "time": "5:30pm",
+          "startsAt": "2027-02-03T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/revival-comedy-workshop/",
+          "format": ""
+        },
+        {
+          "date": "2027-03-02",
+          "time": "5:30pm",
+          "startsAt": "2027-03-03T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/revival-comedy-workshop/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-05",
+      "end": "2027-03-02",
+      "dateLabel": "3 listed days"
+    },
+    {
+      "id": "roxy:/show/revival-comedy-open-mic/",
+      "title": "Revival Comedy Open Mic",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/revival-comedy-open-mic/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/01/revival20comedy20open20mic.png",
+      "dates": [
+        "2027-01-05",
+        "2027-02-02",
+        "2027-03-02"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-05",
+          "time": "7:00pm",
+          "startsAt": "2027-01-06T02:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/revival-comedy-open-mic/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-02-02",
+          "time": "7:00pm",
+          "startsAt": "2027-02-03T02:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/revival-comedy-open-mic/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-03-02",
+          "time": "7:00pm",
+          "startsAt": "2027-03-03T02:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/revival-comedy-open-mic/",
+          "format": "Annex"
+        }
+      ],
+      "start": "2027-01-05",
+      "end": "2027-03-02",
+      "dateLabel": "3 listed days"
+    },
+    {
       "id": "roxy:/show/grizzly-man/",
       "title": "Grizzly Man",
       "venueId": "roxy",
@@ -1688,7 +1711,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1796265794983,
+  "checkedAt": 1796358942504,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
