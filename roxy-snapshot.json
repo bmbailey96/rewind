@@ -1,151 +1,30 @@
 {
   "items": [
     {
-      "id": "roxy:/show/the-met-opera-live-samson-et-dalila/",
-      "title": "The Met Opera Live: Samson et Dalila",
+      "id": "roxy:/show/an-american-tail-2/",
+      "title": "An American Tail",
       "venueId": "roxy",
       "venue": "Roxy Theater",
       "location": "Missoula",
       "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/the-met-opera-live-samson-et-dalila/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/07/samson-1600x685-1-1024x576.jpg",
+      "url": "https://www.theroxytheater.org/show/an-american-tail-2/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/an20american20tail-1200-1200-675-675-crop-000000-1024x576.jpg",
       "dates": [
-        "2026-12-05",
-        "2026-12-14"
+        "2026-12-06"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-05",
-          "time": "10:00am",
-          "startsAt": "2026-12-05T17:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-met-opera-live-samson-et-dalila/",
-          "format": "Subtitled"
-        },
-        {
-          "date": "2026-12-14",
-          "time": "5:15pm",
-          "startsAt": "2026-12-15T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-met-opera-live-samson-et-dalila/",
-          "format": "Subtitled · Annex"
-        }
-      ],
-      "start": "2026-12-05",
-      "end": "2026-12-14",
-      "dateLabel": "2 listed days"
-    },
-    {
-      "id": "roxy:/show/parade-of-lights/",
-      "title": "Holiday on Higgins",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/parade-of-lights/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/rudolph-1200-1200-675-675-crop-000000-1024x576.jpg",
-      "dates": [
-        "2026-12-05"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-05",
-          "time": "12:00pm",
-          "startsAt": "2026-12-05T19:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/parade-of-lights/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-05",
-      "end": "2026-12-05",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/ray-gunn/",
-      "title": "Ray Gunn",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/ray-gunn/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/ray20gunn-1024x576.jpg",
-      "dates": [
-        "2026-12-05",
-        "2026-12-06",
-        "2026-12-07",
-        "2026-12-08",
-        "2026-12-09",
-        "2026-12-10"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-05",
-          "time": "2:30pm",
-          "startsAt": "2026-12-05T21:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-05",
-          "time": "5:00pm",
-          "startsAt": "2026-12-06T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-05",
-          "time": "7:30pm",
-          "startsAt": "2026-12-06T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
         {
           "date": "2026-12-06",
-          "time": "3:00pm",
-          "startsAt": "2026-12-06T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-07",
-          "time": "3:00pm",
-          "startsAt": "2026-12-07T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-07",
-          "time": "5:00pm",
-          "startsAt": "2026-12-08T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-08",
-          "time": "5:00pm",
-          "startsAt": "2026-12-09T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-09",
-          "time": "5:00pm",
-          "startsAt": "2026-12-10T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-10",
-          "time": "5:00pm",
-          "startsAt": "2026-12-11T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "time": "1:00pm",
+          "startsAt": "2026-12-06T20:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/an-american-tail-2/",
           "format": ""
         }
       ],
-      "start": "2026-12-05",
-      "end": "2026-12-10",
-      "dateLabel": "6 listed days"
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/elsinore/",
@@ -157,7 +36,6 @@
       "url": "https://www.theroxytheater.org/show/elsinore/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/else20a20bore-1024x576.jpeg",
       "dates": [
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -166,20 +44,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-05",
-          "time": "5:15pm",
-          "startsAt": "2026-12-06T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-05",
-          "time": "7:45pm",
-          "startsAt": "2026-12-06T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": ""
-        },
         {
           "date": "2026-12-06",
           "time": "2:45pm",
@@ -244,57 +108,74 @@
           "format": ""
         }
       ],
-      "start": "2026-12-05",
+      "start": "2026-12-06",
       "end": "2026-12-10",
-      "dateLabel": "6 listed days"
+      "dateLabel": "5 listed days"
     },
     {
-      "id": "roxy:/show/a-christmas-story/",
-      "title": "A Christmas Story",
+      "id": "roxy:/show/ray-gunn/",
+      "title": "Ray Gunn",
       "venueId": "roxy",
       "venue": "Roxy Theater",
       "location": "Missoula",
       "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/a-christmas-story/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/achristmasstory.jpg",
+      "url": "https://www.theroxytheater.org/show/ray-gunn/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/ray20gunn-1024x576.jpg",
       "dates": [
-        "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10"
       ],
       "ranges": [],
       "screenings": [
         {
-          "date": "2026-12-05",
-          "time": "5:30pm",
-          "startsAt": "2026-12-06T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/a-christmas-story/",
-          "format": "Annex"
-        },
-        {
-          "date": "2026-12-05",
-          "time": "7:30pm",
-          "startsAt": "2026-12-06T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/a-christmas-story/",
-          "format": "Annex"
-        },
-        {
           "date": "2026-12-06",
-          "time": "5:30pm",
-          "startsAt": "2026-12-07T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/a-christmas-story/",
-          "format": "Annex"
+          "time": "3:00pm",
+          "startsAt": "2026-12-06T22:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": "Open captions"
         },
         {
-          "date": "2026-12-06",
-          "time": "7:30pm",
-          "startsAt": "2026-12-07T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/a-christmas-story/",
-          "format": "Annex"
+          "date": "2026-12-07",
+          "time": "3:00pm",
+          "startsAt": "2026-12-07T22:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": "Open captions"
+        },
+        {
+          "date": "2026-12-07",
+          "time": "5:00pm",
+          "startsAt": "2026-12-08T00:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": "Open captions"
+        },
+        {
+          "date": "2026-12-08",
+          "time": "5:00pm",
+          "startsAt": "2026-12-09T00:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": "Open captions"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "5:00pm",
+          "startsAt": "2026-12-10T00:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-10",
+          "time": "5:00pm",
+          "startsAt": "2026-12-11T00:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
         }
       ],
-      "start": "2026-12-05",
-      "end": "2026-12-06",
-      "dateLabel": "2 listed days"
+      "start": "2026-12-06",
+      "end": "2026-12-10",
+      "dateLabel": "5 listed days"
     },
     {
       "id": "roxy:/show/behemoth/",
@@ -306,7 +187,6 @@
       "url": "https://www.theroxytheater.org/show/behemoth/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/behemoth-1200-1200-675-675-crop-000000-1024x576.jpg",
       "dates": [
-        "2026-12-05",
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
@@ -315,20 +195,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-05",
-          "time": "5:30pm",
-          "startsAt": "2026-12-06T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-05",
-          "time": "8:00pm",
-          "startsAt": "2026-12-06T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        },
         {
           "date": "2026-12-06",
           "time": "5:00pm",
@@ -407,19 +273,19 @@
           "format": ""
         }
       ],
-      "start": "2026-12-05",
+      "start": "2026-12-06",
       "end": "2026-12-10",
-      "dateLabel": "6 listed days"
+      "dateLabel": "5 listed days"
     },
     {
-      "id": "roxy:/show/an-american-tail-2/",
-      "title": "An American Tail",
+      "id": "roxy:/show/a-christmas-story/",
+      "title": "A Christmas Story",
       "venueId": "roxy",
       "venue": "Roxy Theater",
       "location": "Missoula",
       "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/an-american-tail-2/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/an20american20tail-1200-1200-675-675-crop-000000-1024x576.jpg",
+      "url": "https://www.theroxytheater.org/show/a-christmas-story/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/achristmasstory.jpg",
       "dates": [
         "2026-12-06"
       ],
@@ -427,10 +293,17 @@
       "screenings": [
         {
           "date": "2026-12-06",
-          "time": "1:00pm",
-          "startsAt": "2026-12-06T20:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/an-american-tail-2/",
-          "format": ""
+          "time": "5:30pm",
+          "startsAt": "2026-12-07T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/a-christmas-story/",
+          "format": "Annex"
+        },
+        {
+          "date": "2026-12-06",
+          "time": "7:30pm",
+          "startsAt": "2026-12-07T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/a-christmas-story/",
+          "format": "Annex"
         }
       ],
       "start": "2026-12-06",
@@ -767,6 +640,32 @@
       ],
       "start": "2026-12-12",
       "end": "2026-12-12",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/the-met-opera-live-samson-et-dalila/",
+      "title": "The Met Opera Live: Samson et Dalila",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/the-met-opera-live-samson-et-dalila/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/07/samson-1600x685-1-1024x576.jpg",
+      "dates": [
+        "2026-12-14"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-14",
+          "time": "5:15pm",
+          "startsAt": "2026-12-15T00:15:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-met-opera-live-samson-et-dalila/",
+          "format": "Subtitled · Annex"
+        }
+      ],
+      "start": "2026-12-14",
+      "end": "2026-12-14",
       "dateLabel": "1 listed days"
     },
     {
@@ -1453,7 +1352,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1796516297399,
+  "checkedAt": 1796543513014,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
