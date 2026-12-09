@@ -274,13 +274,6 @@
           "format": "Open captions"
         },
         {
-          "date": "2026-12-08",
-          "time": "8:00pm",
-          "startsAt": "2026-12-09T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        },
-        {
           "date": "2026-12-09",
           "time": "5:30pm",
           "startsAt": "2026-12-10T00:30:00.000Z",
@@ -368,58 +361,6 @@
       "start": "2026-12-08",
       "end": "2026-12-17",
       "dateLabel": "10 listed days"
-    },
-    {
-      "id": "roxy:/show/the-muppet-christmas-carol/",
-      "title": "The Muppet Christmas Carol",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/the-muppet-christmas-carol/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/rip20king-1024x576.jpg",
-      "dates": [
-        "2026-12-08"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-08",
-          "time": "7:30pm",
-          "startsAt": "2026-12-09T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-muppet-christmas-carol/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/big-sky-shorts-block/",
-      "title": "Big Sky Shorts Block",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/big-sky-shorts-block/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/boys20of20summer-1024x576.jpeg",
-      "dates": [
-        "2026-12-08"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-08",
-          "time": "7:45pm",
-          "startsAt": "2026-12-09T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/big-sky-shorts-block/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/little-women-2/",
@@ -1384,6 +1325,32 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/roxy-film-academy-the-art-of-suspense/",
+      "title": "Roxy Film Academy: The Art of Suspense",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/roxy-film-academy-the-art-of-suspense/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/jan_roxy-film-school_on-screen-1024x575.jpg",
+      "dates": [
+        "2027-01-04"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-04",
+          "time": "6:00pm",
+          "startsAt": "2027-01-05T01:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/roxy-film-academy-the-art-of-suspense/",
+          "format": "Annex"
+        }
+      ],
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "dateLabel": "1 listed days"
+    },
+    {
       "id": "roxy:/show/revival-comedy-workshop/",
       "title": "Revival Comedy Workshop",
       "venueId": "roxy",
@@ -1466,6 +1433,32 @@
       "start": "2027-01-05",
       "end": "2027-03-02",
       "dateLabel": "3 listed days"
+    },
+    {
+      "id": "roxy:/show/held-in-trust/",
+      "title": "Held in Trust",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/held-in-trust/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/held_in_trust_missoula_1200x675_roxy20ad-1024x576.jpg",
+      "dates": [
+        "2027-01-14"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-14",
+          "time": "5:30pm",
+          "startsAt": "2027-01-15T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/held-in-trust/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/grizzly-man/",
@@ -1606,7 +1599,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1796755791393,
+  "checkedAt": 1796795814268,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
