@@ -1,87 +1,6 @@
 {
   "items": [
     {
-      "id": "roxy:/show/ray-gunn/",
-      "title": "Ray Gunn",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/ray-gunn/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/ray20gunn-1024x576.jpg",
-      "dates": [
-        "2026-12-09",
-        "2026-12-10",
-        "2026-12-11",
-        "2026-12-12",
-        "2026-12-13",
-        "2026-12-14",
-        "2026-12-16"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-09",
-          "time": "5:00pm",
-          "startsAt": "2026-12-10T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-10",
-          "time": "5:00pm",
-          "startsAt": "2026-12-11T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-11",
-          "time": "5:30pm",
-          "startsAt": "2026-12-12T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-12",
-          "time": "4:30pm",
-          "startsAt": "2026-12-12T23:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-13",
-          "time": "5:30pm",
-          "startsAt": "2026-12-14T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-13",
-          "time": "8:00pm",
-          "startsAt": "2026-12-14T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-14",
-          "time": "2:30pm",
-          "startsAt": "2026-12-14T21:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-16",
-          "time": "8:15pm",
-          "startsAt": "2026-12-17T03:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-09",
-      "end": "2026-12-16",
-      "dateLabel": "7 listed days"
-    },
-    {
       "id": "roxy:/show/elsinore/",
       "title": "Elsinore",
       "venueId": "roxy",
@@ -91,7 +10,6 @@
       "url": "https://www.theroxytheater.org/show/elsinore/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/else20a20bore-1024x576.jpeg",
       "dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -103,20 +21,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-09",
-          "time": "5:15pm",
-          "startsAt": "2026-12-10T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-09",
-          "time": "7:45pm",
-          "startsAt": "2026-12-10T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": ""
-        },
         {
           "date": "2026-12-10",
           "time": "4:45pm",
@@ -223,9 +127,108 @@
           "format": ""
         }
       ],
-      "start": "2026-12-09",
+      "start": "2026-12-10",
       "end": "2026-12-17",
-      "dateLabel": "9 listed days"
+      "dateLabel": "8 listed days"
+    },
+    {
+      "id": "roxy:/show/ray-gunn/",
+      "title": "Ray Gunn",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/ray-gunn/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/ray20gunn-1024x576.jpg",
+      "dates": [
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-16"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-10",
+          "time": "5:00pm",
+          "startsAt": "2026-12-11T00:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-11",
+          "time": "5:30pm",
+          "startsAt": "2026-12-12T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-12",
+          "time": "4:30pm",
+          "startsAt": "2026-12-12T23:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-13",
+          "time": "5:30pm",
+          "startsAt": "2026-12-14T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-13",
+          "time": "8:00pm",
+          "startsAt": "2026-12-14T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-14",
+          "time": "2:30pm",
+          "startsAt": "2026-12-14T21:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": "Open captions"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "8:15pm",
+          "startsAt": "2026-12-17T03:15:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-10",
+      "end": "2026-12-16",
+      "dateLabel": "6 listed days"
+    },
+    {
+      "id": "roxy:/show/korean-film-food-culture-kpop-demon-hunters/",
+      "title": "Korean Film, Food & Culture: KPop Demon Hunters",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/korean-film-food-culture-kpop-demon-hunters/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/korean-series_kpop-demon-hunters-1024x576.jpg",
+      "dates": [
+        "2026-12-10"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-10",
+          "time": "5:30pm",
+          "startsAt": "2026-12-11T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/korean-film-food-culture-kpop-demon-hunters/",
+          "format": "Annex"
+        }
+      ],
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/behemoth/",
@@ -237,7 +240,6 @@
       "url": "https://www.theroxytheater.org/show/behemoth/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/behemoth-1200-1200-675-675-crop-000000-1024x576.jpg",
       "dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -249,20 +251,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-09",
-          "time": "5:30pm",
-          "startsAt": "2026-12-10T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-09",
-          "time": "8:00pm",
-          "startsAt": "2026-12-10T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        },
         {
           "date": "2026-12-10",
           "time": "5:30pm",
@@ -334,69 +322,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-09",
-      "end": "2026-12-17",
-      "dateLabel": "9 listed days"
-    },
-    {
-      "id": "roxy:/show/little-women-2/",
-      "title": "Little Women",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/little-women-2/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/lw20xmas-1024x576.jpg",
-      "dates": [
-        "2026-12-09",
-        "2026-12-10"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-09",
-          "time": "7:30pm",
-          "startsAt": "2026-12-10T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/little-women-2/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-10",
-          "time": "7:30pm",
-          "startsAt": "2026-12-11T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/little-women-2/",
-          "format": "Digital · Open captions"
-        }
-      ],
-      "start": "2026-12-09",
-      "end": "2026-12-10",
-      "dateLabel": "2 listed days"
-    },
-    {
-      "id": "roxy:/show/korean-film-food-culture-kpop-demon-hunters/",
-      "title": "Korean Film, Food & Culture: KPop Demon Hunters",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/korean-film-food-culture-kpop-demon-hunters/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/korean-series_kpop-demon-hunters-1024x576.jpg",
-      "dates": [
-        "2026-12-10"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-10",
-          "time": "5:30pm",
-          "startsAt": "2026-12-11T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/korean-film-food-culture-kpop-demon-hunters/",
-          "format": "Annex"
-        }
-      ],
       "start": "2026-12-10",
-      "end": "2026-12-10",
-      "dateLabel": "1 listed days"
+      "end": "2026-12-17",
+      "dateLabel": "8 listed days"
     },
     {
       "id": "roxy:/show/pronghorn-passage/",
@@ -418,6 +346,32 @@
           "startsAt": "2026-12-11T02:30:00.000Z",
           "url": "https://www.theroxytheater.org/show/pronghorn-passage/",
           "format": ""
+        }
+      ],
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/little-women-2/",
+      "title": "Little Women",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/little-women-2/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/lw20xmas-1024x576.jpg",
+      "dates": [
+        "2026-12-10"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-10",
+          "time": "7:30pm",
+          "startsAt": "2026-12-11T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/little-women-2/",
+          "format": "Digital · Open captions"
         }
       ],
       "start": "2026-12-10",
@@ -1308,7 +1262,7 @@
       "location": "Missoula",
       "source": "Roxy Theater official calendar",
       "url": "https://www.theroxytheater.org/show/roxy-film-academy-the-art-of-suspense/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/jan_roxy-film-school_on-screen-1024x575.jpg",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/jan_roxy-film-school_on-screen_v2-1024x575.jpg",
       "dates": [
         "2027-01-04"
       ],
@@ -1575,7 +1529,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1796851522539,
+  "checkedAt": 1796913467349,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
