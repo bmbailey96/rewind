@@ -1146,6 +1146,32 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/the-2026-kung-fu-triple-feature/",
+      "title": "The 2026 Kung Fu Triple-Feature",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/the-2026-kung-fu-triple-feature/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/29553id_bigboss_fg_7_w1600-1024x575.jpg",
+      "dates": [
+        "2026-12-31"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-31",
+          "time": "4:00pm",
+          "startsAt": "2026-12-31T23:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-2026-kung-fu-triple-feature/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "dateLabel": "1 listed days"
+    },
+    {
       "id": "roxy:/show/roxy-film-academy-the-art-of-suspense/",
       "title": "Roxy Film Academy: The Art of Suspense",
       "venueId": "roxy",
@@ -1263,7 +1289,7 @@
       "location": "Missoula",
       "source": "Roxy Theater official calendar",
       "url": "https://www.theroxytheater.org/show/held-in-trust/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/held_in_trust_missoula_1200x675_roxy20ad-1024x576.jpg",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/held20in20trust_missoula_roxy_1200x675-1024x576.jpg",
       "dates": [
         "2027-01-14"
       ],
@@ -1420,7 +1446,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1796974887788,
+  "checkedAt": 1797043111052,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
