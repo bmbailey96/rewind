@@ -1,29 +1,142 @@
 {
   "items": [
     {
-      "id": "roxy:/show/met-opera-encore-the-magic-flute/",
-      "title": "The Met Opera: The Magic Flute",
+      "id": "roxy:/show/la-bola-negra/",
+      "title": "La Bola Negra",
       "venueId": "roxy",
       "venue": "Roxy Theater",
       "location": "Missoula",
       "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/met-opera-encore-the-magic-flute/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/07/mfer-1024x576.jpg",
+      "url": "https://www.theroxytheater.org/show/la-bola-negra/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/lbn-1024x576.jpg",
       "dates": [
-        "2026-12-12"
+        "2026-12-13",
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17"
       ],
       "ranges": [],
       "screenings": [
         {
-          "date": "2026-12-12",
-          "time": "2:00pm",
-          "startsAt": "2026-12-12T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/met-opera-encore-the-magic-flute/",
+          "date": "2026-12-13",
+          "time": "2:15pm",
+          "startsAt": "2026-12-13T21:15:00.000Z",
+          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-14",
+          "time": "3:45pm",
+          "startsAt": "2026-12-14T22:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-15",
+          "time": "4:45pm",
+          "startsAt": "2026-12-15T23:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-16",
+          "time": "7:30pm",
+          "startsAt": "2026-12-17T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-17",
+          "time": "3:45pm",
+          "startsAt": "2026-12-17T22:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
           "format": ""
         }
       ],
-      "start": "2026-12-12",
-      "end": "2026-12-12",
+      "start": "2026-12-13",
+      "end": "2026-12-17",
+      "dateLabel": "5 listed days"
+    },
+    {
+      "id": "roxy:/show/elf/",
+      "title": "Elf",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/elf/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/elfy-1024x576.jpg",
+      "dates": [
+        "2026-12-13",
+        "2026-12-14"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-13",
+          "time": "3:00pm",
+          "startsAt": "2026-12-13T22:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/elf/",
+          "format": "Digital"
+        },
+        {
+          "date": "2026-12-13",
+          "time": "5:00pm",
+          "startsAt": "2026-12-14T00:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/elf/",
+          "format": "Digital"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "5:00pm",
+          "startsAt": "2026-12-15T00:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/elf/",
+          "format": "Digital"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "7:30pm",
+          "startsAt": "2026-12-15T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/elf/",
+          "format": "Digital"
+        }
+      ],
+      "start": "2026-12-13",
+      "end": "2026-12-14",
+      "dateLabel": "2 listed days"
+    },
+    {
+      "id": "roxy:/show/the-holdovers/",
+      "title": "The Holdovers",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/the-holdovers/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2023/10/holdovers-1200-1200-675-675-crop-000000-1024x576.jpg",
+      "dates": [
+        "2026-12-13"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-13",
+          "time": "5:15pm",
+          "startsAt": "2026-12-14T00:15:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-holdovers/",
+          "format": "Annex"
+        },
+        {
+          "date": "2026-12-13",
+          "time": "8:00pm",
+          "startsAt": "2026-12-14T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-holdovers/",
+          "format": "Annex"
+        }
+      ],
+      "start": "2026-12-13",
+      "end": "2026-12-13",
       "dateLabel": "1 listed days"
     },
     {
@@ -36,7 +149,6 @@
       "url": "https://www.theroxytheater.org/show/elsinore/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/else20a20bore-1024x576.jpeg",
       "dates": [
-        "2026-12-12",
         "2026-12-13",
         "2026-12-14",
         "2026-12-15",
@@ -45,27 +157,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-12",
-          "time": "2:45pm",
-          "startsAt": "2026-12-12T21:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-12",
-          "time": "5:00pm",
-          "startsAt": "2026-12-13T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-12",
-          "time": "7:30pm",
-          "startsAt": "2026-12-13T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": ""
-        },
         {
           "date": "2026-12-13",
           "time": "5:15pm",
@@ -123,65 +214,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-12",
+      "start": "2026-12-13",
       "end": "2026-12-17",
-      "dateLabel": "6 listed days"
-    },
-    {
-      "id": "roxy:/show/elf/",
-      "title": "Elf",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/elf/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/elfy-1024x576.jpg",
-      "dates": [
-        "2026-12-12",
-        "2026-12-13",
-        "2026-12-14"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-12",
-          "time": "3:00pm",
-          "startsAt": "2026-12-12T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elf/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-13",
-          "time": "3:00pm",
-          "startsAt": "2026-12-13T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elf/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-13",
-          "time": "5:00pm",
-          "startsAt": "2026-12-14T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elf/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-14",
-          "time": "5:00pm",
-          "startsAt": "2026-12-15T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elf/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-14",
-          "time": "7:30pm",
-          "startsAt": "2026-12-15T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elf/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-12",
-      "end": "2026-12-14",
-      "dateLabel": "3 listed days"
+      "dateLabel": "5 listed days"
     },
     {
       "id": "roxy:/show/ray-gunn/",
@@ -193,20 +228,12 @@
       "url": "https://www.theroxytheater.org/show/ray-gunn/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/ray20gunn-1024x576.jpg",
       "dates": [
-        "2026-12-12",
         "2026-12-13",
         "2026-12-14",
         "2026-12-16"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-12",
-          "time": "4:30pm",
-          "startsAt": "2026-12-12T23:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        },
         {
           "date": "2026-12-13",
           "time": "5:30pm",
@@ -236,57 +263,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-12",
+      "start": "2026-12-13",
       "end": "2026-12-16",
-      "dateLabel": "4 listed days"
-    },
-    {
-      "id": "roxy:/show/the-holdovers/",
-      "title": "The Holdovers",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/the-holdovers/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2023/10/holdovers-1200-1200-675-675-crop-000000-1024x576.jpg",
-      "dates": [
-        "2026-12-12",
-        "2026-12-13"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-12",
-          "time": "5:15pm",
-          "startsAt": "2026-12-13T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-holdovers/",
-          "format": "Annex"
-        },
-        {
-          "date": "2026-12-12",
-          "time": "8:00pm",
-          "startsAt": "2026-12-13T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-holdovers/",
-          "format": "Annex"
-        },
-        {
-          "date": "2026-12-13",
-          "time": "5:15pm",
-          "startsAt": "2026-12-14T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-holdovers/",
-          "format": "Annex"
-        },
-        {
-          "date": "2026-12-13",
-          "time": "8:00pm",
-          "startsAt": "2026-12-14T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-holdovers/",
-          "format": "Annex"
-        }
-      ],
-      "start": "2026-12-12",
-      "end": "2026-12-13",
-      "dateLabel": "2 listed days"
+      "dateLabel": "3 listed days"
     },
     {
       "id": "roxy:/show/behemoth/",
@@ -298,7 +277,6 @@
       "url": "https://www.theroxytheater.org/show/behemoth/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/behemoth-1200-1200-675-675-crop-000000-1024x576.jpg",
       "dates": [
-        "2026-12-12",
         "2026-12-13",
         "2026-12-14",
         "2026-12-15",
@@ -307,13 +285,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-12",
-          "time": "5:15pm",
-          "startsAt": "2026-12-13T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        },
         {
           "date": "2026-12-13",
           "time": "7:30pm",
@@ -350,101 +321,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-12",
+      "start": "2026-12-13",
       "end": "2026-12-17",
-      "dateLabel": "6 listed days"
-    },
-    {
-      "id": "roxy:/show/la-bola-negra/",
-      "title": "La Bola Negra",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/lbn-1024x576.jpg",
-      "dates": [
-        "2026-12-12",
-        "2026-12-13",
-        "2026-12-14",
-        "2026-12-15",
-        "2026-12-16",
-        "2026-12-17"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-12",
-          "time": "7:00pm",
-          "startsAt": "2026-12-13T02:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-13",
-          "time": "2:15pm",
-          "startsAt": "2026-12-13T21:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-14",
-          "time": "3:45pm",
-          "startsAt": "2026-12-14T22:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-15",
-          "time": "4:45pm",
-          "startsAt": "2026-12-15T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-16",
-          "time": "7:30pm",
-          "startsAt": "2026-12-17T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-17",
-          "time": "3:45pm",
-          "startsAt": "2026-12-17T22:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-12",
-      "end": "2026-12-17",
-      "dateLabel": "6 listed days"
-    },
-    {
-      "id": "roxy:/show/dune/",
-      "title": "Dune (1984)",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/dune/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2024/02/gurney20pug201-1024x576.jpg",
-      "dates": [
-        "2026-12-12"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-12",
-          "time": "8:00pm",
-          "startsAt": "2026-12-13T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-12",
-      "end": "2026-12-12",
-      "dateLabel": "1 listed days"
+      "dateLabel": "5 listed days"
     },
     {
       "id": "roxy:/show/the-met-opera-live-samson-et-dalila/",
@@ -1546,7 +1425,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797100556693,
+  "checkedAt": 1797153042945,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
