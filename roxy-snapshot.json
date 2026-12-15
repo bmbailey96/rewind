@@ -1,90 +1,6 @@
 {
   "items": [
     {
-      "id": "roxy:/show/ray-gunn/",
-      "title": "Ray Gunn",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/ray-gunn/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/ray20gunn-1024x576.jpg",
-      "dates": [
-        "2026-12-14",
-        "2026-12-16"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-14",
-          "time": "2:30pm",
-          "startsAt": "2026-12-14T21:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-16",
-          "time": "8:15pm",
-          "startsAt": "2026-12-17T03:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/ray-gunn/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-14",
-      "end": "2026-12-16",
-      "dateLabel": "2 listed days"
-    },
-    {
-      "id": "roxy:/show/behemoth/",
-      "title": "Behemoth!",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/behemoth/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/behemoth-1200-1200-675-675-crop-000000-1024x576.jpg",
-      "dates": [
-        "2026-12-14",
-        "2026-12-15",
-        "2026-12-16",
-        "2026-12-17"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-14",
-          "time": "2:45pm",
-          "startsAt": "2026-12-14T21:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-15",
-          "time": "7:30pm",
-          "startsAt": "2026-12-16T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-16",
-          "time": "5:30pm",
-          "startsAt": "2026-12-17T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-17",
-          "time": "2:45pm",
-          "startsAt": "2026-12-17T21:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-14",
-      "end": "2026-12-17",
-      "dateLabel": "4 listed days"
-    },
-    {
       "id": "roxy:/show/la-bola-negra/",
       "title": "La Bola Negra",
       "venueId": "roxy",
@@ -94,20 +10,12 @@
       "url": "https://www.theroxytheater.org/show/la-bola-negra/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/lbn-1024x576.jpg",
       "dates": [
-        "2026-12-14",
         "2026-12-15",
         "2026-12-16",
         "2026-12-17"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-14",
-          "time": "3:45pm",
-          "startsAt": "2026-12-14T22:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        },
         {
           "date": "2026-12-15",
           "time": "4:45pm",
@@ -130,68 +38,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-14",
+      "start": "2026-12-15",
       "end": "2026-12-17",
-      "dateLabel": "4 listed days"
-    },
-    {
-      "id": "roxy:/show/elf/",
-      "title": "Elf",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/elf/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/elfy-1024x576.jpg",
-      "dates": [
-        "2026-12-14"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-14",
-          "time": "5:00pm",
-          "startsAt": "2026-12-15T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elf/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-14",
-          "time": "7:30pm",
-          "startsAt": "2026-12-15T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elf/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-14",
-      "end": "2026-12-14",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/the-met-opera-live-samson-et-dalila/",
-      "title": "The Met Opera Live: Samson et Dalila",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/the-met-opera-live-samson-et-dalila/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/07/samson-header201-1024x576.jpg",
-      "dates": [
-        "2026-12-14"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-14",
-          "time": "5:15pm",
-          "startsAt": "2026-12-15T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-met-opera-live-samson-et-dalila/",
-          "format": "Subtitled · Annex"
-        }
-      ],
-      "start": "2026-12-14",
-      "end": "2026-12-14",
-      "dateLabel": "1 listed days"
+      "dateLabel": "3 listed days"
     },
     {
       "id": "roxy:/show/elsinore/",
@@ -203,27 +52,12 @@
       "url": "https://www.theroxytheater.org/show/elsinore/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/else20a20bore-1024x576.jpeg",
       "dates": [
-        "2026-12-14",
         "2026-12-15",
         "2026-12-16",
         "2026-12-17"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-14",
-          "time": "5:30pm",
-          "startsAt": "2026-12-15T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-14",
-          "time": "8:00pm",
-          "startsAt": "2026-12-15T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": "Open captions"
-        },
         {
           "date": "2026-12-15",
           "time": "5:15pm",
@@ -253,9 +87,51 @@
           "format": ""
         }
       ],
-      "start": "2026-12-14",
+      "start": "2026-12-15",
       "end": "2026-12-17",
-      "dateLabel": "4 listed days"
+      "dateLabel": "3 listed days"
+    },
+    {
+      "id": "roxy:/show/behemoth/",
+      "title": "Behemoth!",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/behemoth/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/behemoth-1200-1200-675-675-crop-000000-1024x576.jpg",
+      "dates": [
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-15",
+          "time": "7:30pm",
+          "startsAt": "2026-12-16T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/behemoth/",
+          "format": "Open captions"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "5:30pm",
+          "startsAt": "2026-12-17T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/behemoth/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-17",
+          "time": "2:45pm",
+          "startsAt": "2026-12-17T21:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/behemoth/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-15",
+      "end": "2026-12-17",
+      "dateLabel": "3 listed days"
     },
     {
       "id": "roxy:/show/die-hard/",
@@ -305,6 +181,32 @@
       "start": "2026-12-15",
       "end": "2026-12-17",
       "dateLabel": "3 listed days"
+    },
+    {
+      "id": "roxy:/show/ray-gunn/",
+      "title": "Ray Gunn",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/ray-gunn/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/ray20gunn-1024x576.jpg",
+      "dates": [
+        "2026-12-16"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-16",
+          "time": "8:15pm",
+          "startsAt": "2026-12-17T03:15:00.000Z",
+          "url": "https://www.theroxytheater.org/show/ray-gunn/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/dune-part-three/",
@@ -380,7 +282,7 @@
           "time": "2:00pm",
           "startsAt": "2026-12-19T21:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
+          "format": "Open captions"
         },
         {
           "date": "2026-12-19",
@@ -824,6 +726,32 @@
       "start": "2026-12-19",
       "end": "2026-12-20",
       "dateLabel": "2 listed days"
+    },
+    {
+      "id": "roxy:/show/sensory-friendly-family-christmas-screening/",
+      "title": "Sensory Friendly Family Christmas Screening",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/sensory-friendly-family-christmas-screening/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/red20and20gold20retro20christmas20movie20night20flyer201120x208.520in201-1024x576.jpg",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-20",
+          "time": "1:30pm",
+          "startsAt": "2026-12-20T20:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/sensory-friendly-family-christmas-screening/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/the-green-knight/",
@@ -1333,7 +1261,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797277388072,
+  "checkedAt": 1797348607672,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
