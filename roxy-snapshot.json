@@ -1,48 +1,6 @@
 {
   "items": [
     {
-      "id": "roxy:/show/la-bola-negra/",
-      "title": "La Bola Negra",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/lbn-1024x576.jpg",
-      "dates": [
-        "2026-12-15",
-        "2026-12-16",
-        "2026-12-17"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-15",
-          "time": "4:45pm",
-          "startsAt": "2026-12-15T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-16",
-          "time": "7:30pm",
-          "startsAt": "2026-12-17T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-17",
-          "time": "3:45pm",
-          "startsAt": "2026-12-17T22:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-15",
-      "end": "2026-12-17",
-      "dateLabel": "3 listed days"
-    },
-    {
       "id": "roxy:/show/elsinore/",
       "title": "Elsinore",
       "venueId": "roxy",
@@ -52,26 +10,11 @@
       "url": "https://www.theroxytheater.org/show/elsinore/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/else20a20bore-1024x576.jpeg",
       "dates": [
-        "2026-12-15",
         "2026-12-16",
         "2026-12-17"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-15",
-          "time": "5:15pm",
-          "startsAt": "2026-12-16T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-15",
-          "time": "7:45pm",
-          "startsAt": "2026-12-16T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/elsinore/",
-          "format": ""
-        },
         {
           "date": "2026-12-16",
           "time": "5:00pm",
@@ -87,51 +30,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-15",
+      "start": "2026-12-16",
       "end": "2026-12-17",
-      "dateLabel": "3 listed days"
-    },
-    {
-      "id": "roxy:/show/behemoth/",
-      "title": "Behemoth!",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/behemoth/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/behemoth-1200-1200-675-675-crop-000000-1024x576.jpg",
-      "dates": [
-        "2026-12-15",
-        "2026-12-16",
-        "2026-12-17"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-15",
-          "time": "7:30pm",
-          "startsAt": "2026-12-16T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-16",
-          "time": "5:30pm",
-          "startsAt": "2026-12-17T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-17",
-          "time": "2:45pm",
-          "startsAt": "2026-12-17T21:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/behemoth/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-15",
-      "end": "2026-12-17",
-      "dateLabel": "3 listed days"
+      "dateLabel": "2 listed days"
     },
     {
       "id": "roxy:/show/die-hard/",
@@ -143,19 +44,11 @@
       "url": "https://www.theroxytheater.org/show/die-hard/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/die-hard-is-a-christmas-movie-debate-ended-by-the-movie-s-director.jpg",
       "dates": [
-        "2026-12-15",
         "2026-12-16",
         "2026-12-17"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-15",
-          "time": "8:00pm",
-          "startsAt": "2026-12-16T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/die-hard/",
-          "format": "Digital"
-        },
         {
           "date": "2026-12-16",
           "time": "5:15pm",
@@ -178,9 +71,77 @@
           "format": "Digital"
         }
       ],
-      "start": "2026-12-15",
+      "start": "2026-12-16",
       "end": "2026-12-17",
-      "dateLabel": "3 listed days"
+      "dateLabel": "2 listed days"
+    },
+    {
+      "id": "roxy:/show/behemoth/",
+      "title": "Behemoth!",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/behemoth/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/behemoth-1200-1200-675-675-crop-000000-1024x576.jpg",
+      "dates": [
+        "2026-12-16",
+        "2026-12-17"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-16",
+          "time": "5:30pm",
+          "startsAt": "2026-12-17T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/behemoth/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-17",
+          "time": "2:45pm",
+          "startsAt": "2026-12-17T21:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/behemoth/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-16",
+      "end": "2026-12-17",
+      "dateLabel": "2 listed days"
+    },
+    {
+      "id": "roxy:/show/la-bola-negra/",
+      "title": "La Bola Negra",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/la-bola-negra/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/lbn-1024x576.jpg",
+      "dates": [
+        "2026-12-16",
+        "2026-12-17"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-16",
+          "time": "7:30pm",
+          "startsAt": "2026-12-17T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-17",
+          "time": "3:45pm",
+          "startsAt": "2026-12-17T22:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/la-bola-negra/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-16",
+      "end": "2026-12-17",
+      "dateLabel": "2 listed days"
     },
     {
       "id": "roxy:/show/ray-gunn/",
@@ -1261,7 +1222,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797348607672,
+  "checkedAt": 1797410597500,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
