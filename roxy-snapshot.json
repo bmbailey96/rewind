@@ -883,6 +883,40 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/holiday-detox/",
+      "title": "Holiday Detox",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/holiday-detox/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/image20holiday20detox20web20image20120020x2067520px-1024x576.jpg",
+      "dates": [
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-03",
+          "time": "1:00pm",
+          "startsAt": "2027-01-03T20:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/holiday-detox/",
+          "format": ""
+        },
+        {
+          "date": "2027-01-10",
+          "time": "1:00pm",
+          "startsAt": "2027-01-10T20:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/holiday-detox/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-03",
+      "end": "2027-01-10",
+      "dateLabel": "2 listed days"
+    },
+    {
       "id": "roxy:/show/roxy-film-academy-the-art-of-suspense/",
       "title": "Roxy Film Academy: The Art of Suspense",
       "venueId": "roxy",
@@ -993,6 +1027,84 @@
       "dateLabel": "3 listed days"
     },
     {
+      "id": "roxy:/show/bottle-rocket/",
+      "title": "Bottle Rocket",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/bottle-rocket/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/07/bottle-rocket-owen-wilson.jpg",
+      "dates": [
+        "2027-01-06"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-06",
+          "time": "7:30pm",
+          "startsAt": "2027-01-07T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/bottle-rocket/",
+          "format": "Digital"
+        }
+      ],
+      "start": "2027-01-06",
+      "end": "2027-01-06",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/honey-i-shrunk-the-kids/",
+      "title": "Honey, I Shrunk the Kids",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/honey-i-shrunk-the-kids/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/honey1_758_426_81_s_c1.jpg",
+      "dates": [
+        "2027-01-09"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-09",
+          "time": "1:00pm",
+          "startsAt": "2027-01-09T20:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/honey-i-shrunk-the-kids/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/sex-lies-and-videotape/",
+      "title": "Sex, Lies, and Videotape",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/sex-lies-and-videotape/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/slv-1024x576.jpeg",
+      "dates": [
+        "2027-01-13"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-13",
+          "time": "7:30pm",
+          "startsAt": "2027-01-14T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/sex-lies-and-videotape/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-13",
+      "end": "2027-01-13",
+      "dateLabel": "1 listed days"
+    },
+    {
       "id": "roxy:/show/held-in-trust/",
       "title": "Held in Trust",
       "venueId": "roxy",
@@ -1019,6 +1131,58 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/the-castle-of-cagliostro/",
+      "title": "The Castle of Cagliostro",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/the-castle-of-cagliostro/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/cagliostro-1-1024x576.jpg",
+      "dates": [
+        "2027-01-14"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-14",
+          "time": "7:30pm",
+          "startsAt": "2027-01-15T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-castle-of-cagliostro/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-14",
+      "end": "2027-01-14",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/bound/",
+      "title": "Bound",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/bound/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/05/hi20gina-1024x577.jpg",
+      "dates": [
+        "2027-01-16"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-16",
+          "time": "8:00pm",
+          "startsAt": "2027-01-17T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/bound/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "dateLabel": "1 listed days"
+    },
+    {
       "id": "roxy:/show/grizzly-man/",
       "title": "Grizzly Man",
       "venueId": "roxy",
@@ -1042,6 +1206,32 @@
       ],
       "start": "2027-01-19",
       "end": "2027-01-19",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/lady-bird/",
+      "title": "Lady Bird",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/lady-bird/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2023/02/lady-bird-1200-1200-675-675-crop-000000-1024x576.jpg",
+      "dates": [
+        "2027-01-20"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-20",
+          "time": "7:30pm",
+          "startsAt": "2027-01-21T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/lady-bird/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-20",
+      "end": "2027-01-20",
       "dateLabel": "1 listed days"
     },
     {
@@ -1079,6 +1269,32 @@
       "dateLabel": "2 listed days"
     },
     {
+      "id": "roxy:/show/thief/",
+      "title": "Thief",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/thief/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/thief1.jpg",
+      "dates": [
+        "2027-01-23"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-23",
+          "time": "8:00pm",
+          "startsAt": "2027-01-24T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/thief/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-23",
+      "end": "2027-01-23",
+      "dateLabel": "1 listed days"
+    },
+    {
       "id": "roxy:/show/arsenic-and-old-lace/",
       "title": "Arsenic and Old Lace",
       "venueId": "roxy",
@@ -1102,6 +1318,126 @@
       ],
       "start": "2027-01-24",
       "end": "2027-01-24",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/chocolat/",
+      "title": "Chocolat",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/chocolat/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/chocolato-1024x576.jpg",
+      "dates": [
+        "2027-01-26"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-26",
+          "time": "7:30pm",
+          "startsAt": "2027-01-27T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/chocolat/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-26",
+      "end": "2027-01-26",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/the-duellists-in-35mm/",
+      "title": "The Duellists in 35mm",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/the-duellists-in-35mm/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/the-duellists-keitel-1024x576.jpg",
+      "dates": [
+        "2027-01-27",
+        "2027-01-30",
+        "2027-01-31"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-27",
+          "time": "7:30pm",
+          "startsAt": "2027-01-28T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-duellists-in-35mm/",
+          "format": ""
+        },
+        {
+          "date": "2027-01-30",
+          "time": "7:30pm",
+          "startsAt": "2027-01-31T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-duellists-in-35mm/",
+          "format": ""
+        },
+        {
+          "date": "2027-01-31",
+          "time": "5:00pm",
+          "startsAt": "2027-02-01T00:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-duellists-in-35mm/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-27",
+      "end": "2027-01-31",
+      "dateLabel": "3 listed days"
+    },
+    {
+      "id": "roxy:/show/the-living-end/",
+      "title": "The Living End",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/the-living-end/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/living20end-1024x576.jpg",
+      "dates": [
+        "2027-01-28"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-28",
+          "time": "8:00pm",
+          "startsAt": "2027-01-29T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-living-end/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-28",
+      "end": "2027-01-28",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/the-evil-dead/",
+      "title": "The Evil Dead",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/the-evil-dead/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/evil-dead.jpg",
+      "dates": [
+        "2027-01-29"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-29",
+          "time": "8:00pm",
+          "startsAt": "2027-01-30T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-evil-dead/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-29",
+      "end": "2027-01-29",
       "dateLabel": "1 listed days"
     },
     {
@@ -1157,7 +1493,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797530292514,
+  "checkedAt": 1797545818039,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
