@@ -237,58 +237,6 @@
       "dateLabel": "1 listed days"
     },
     {
-      "id": "roxy:/show/get-crazy-in-35mm/",
-      "title": "Get Crazy in 35mm",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/get-crazy-in-35mm/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/get20crazy-1024x576.jpg",
-      "dates": [
-        "2026-12-17"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-17",
-          "time": "8:00pm",
-          "startsAt": "2026-12-18T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/get-crazy-in-35mm/",
-          "format": "35 MM"
-        }
-      ],
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/die-hard/",
-      "title": "Die Hard",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/die-hard/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/die-hard-is-a-christmas-movie-debate-ended-by-the-movie-s-director.jpg",
-      "dates": [
-        "2026-12-17"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-17",
-          "time": "8:00pm",
-          "startsAt": "2026-12-18T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/die-hard/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-17",
-      "end": "2026-12-17",
-      "dateLabel": "1 listed days"
-    },
-    {
       "id": "roxy:/show/the-santa-clause/",
       "title": "The Santa Clause",
       "venueId": "roxy",
@@ -1493,7 +1441,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797545818039,
+  "checkedAt": 1797572353402,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
