@@ -738,6 +738,69 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/twin-peaks-the-return-parts-1-and-2/",
+      "title": "Twin Peaks: The Return – Parts 1 and 2",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/the-return-episode-1--1024x576.jpg",
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-01",
+          "time": "5:30pm",
+          "startsAt": "2027-01-02T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "8:00pm",
+          "startsAt": "2027-01-02T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-02",
+          "time": "5:30pm",
+          "startsAt": "2027-01-03T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-02",
+          "time": "8:00pm",
+          "startsAt": "2027-01-03T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-03",
+          "time": "5:30pm",
+          "startsAt": "2027-01-04T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-03",
+          "time": "8:00pm",
+          "startsAt": "2027-01-04T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
+          "format": "Annex"
+        }
+      ],
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "dateLabel": "3 listed days"
+    },
+    {
       "id": "roxy:/show/holiday-detox/",
       "title": "Holiday Detox",
       "venueId": "roxy",
@@ -908,6 +971,69 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/twin-peaks-the-return-parts-3-and-4/",
+      "title": "Twin Peaks: The Return – Parts 3 and 4",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-3-and-4/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/wally20b-1024x575.jpg",
+      "dates": [
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-08",
+          "time": "5:30pm",
+          "startsAt": "2027-01-09T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-3-and-4/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-08",
+          "time": "8:00pm",
+          "startsAt": "2027-01-09T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-3-and-4/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-09",
+          "time": "5:30pm",
+          "startsAt": "2027-01-10T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-3-and-4/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-09",
+          "time": "8:00pm",
+          "startsAt": "2027-01-10T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-3-and-4/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-10",
+          "time": "5:30pm",
+          "startsAt": "2027-01-11T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-3-and-4/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-10",
+          "time": "8:00pm",
+          "startsAt": "2027-01-11T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-3-and-4/",
+          "format": "Annex"
+        }
+      ],
+      "start": "2027-01-08",
+      "end": "2027-01-10",
+      "dateLabel": "3 listed days"
+    },
+    {
       "id": "roxy:/show/honey-i-shrunk-the-kids/",
       "title": "Honey, I Shrunk the Kids",
       "venueId": "roxy",
@@ -1012,6 +1138,69 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/twin-peaks-the-return-parts-5-and-6/",
+      "title": "Twin Peaks: The Return – Parts 5 and 6",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-5-and-6/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/lorriane-1024x576.jpg",
+      "dates": [
+        "2027-01-15",
+        "2027-01-16",
+        "2027-01-17"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-15",
+          "time": "5:30pm",
+          "startsAt": "2027-01-16T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-5-and-6/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-15",
+          "time": "8:00pm",
+          "startsAt": "2027-01-16T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-5-and-6/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-16",
+          "time": "5:30pm",
+          "startsAt": "2027-01-17T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-5-and-6/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-16",
+          "time": "8:00pm",
+          "startsAt": "2027-01-17T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-5-and-6/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-17",
+          "time": "5:30pm",
+          "startsAt": "2027-01-18T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-5-and-6/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-17",
+          "time": "8:00pm",
+          "startsAt": "2027-01-18T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-5-and-6/",
+          "format": "Annex"
+        }
+      ],
+      "start": "2027-01-15",
+      "end": "2027-01-17",
+      "dateLabel": "3 listed days"
+    },
+    {
       "id": "roxy:/show/bound/",
       "title": "Bound",
       "venueId": "roxy",
@@ -1088,6 +1277,62 @@
       "start": "2027-01-20",
       "end": "2027-01-20",
       "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/twin-peaks-the-return-parts-7-and-8/",
+      "title": "Twin Peaks: The Return – Parts 7 and 8",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-7-and-8/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/got20a20light-1024x575.jpg",
+      "dates": [
+        "2027-01-22",
+        "2027-01-23",
+        "2027-01-24"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-22",
+          "time": "5:30pm",
+          "startsAt": "2027-01-23T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-7-and-8/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-22",
+          "time": "8:00pm",
+          "startsAt": "2027-01-23T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-7-and-8/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-23",
+          "time": "5:30pm",
+          "startsAt": "2027-01-24T00:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-7-and-8/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-23",
+          "time": "8:00pm",
+          "startsAt": "2027-01-24T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-7-and-8/",
+          "format": "Annex"
+        },
+        {
+          "date": "2027-01-24",
+          "time": "7:00pm",
+          "startsAt": "2027-01-25T02:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-7-and-8/",
+          "format": "Annex"
+        }
+      ],
+      "start": "2027-01-22",
+      "end": "2027-01-24",
+      "dateLabel": "3 listed days"
     },
     {
       "id": "roxy:/show/the-met-opera-live-la-fanciulla-del-west/",
@@ -1346,9 +1591,35 @@
       "start": "2027-02-23",
       "end": "2027-02-23",
       "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/justin-alexio/",
+      "title": "Justin Alexio",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/justin-alexio/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/roxy20poster20120020x20675-1024x576.jpg",
+      "dates": [
+        "2027-03-04"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-03-04",
+          "time": "7:30pm",
+          "startsAt": "2027-03-05T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/justin-alexio/",
+          "format": ""
+        }
+      ],
+      "start": "2027-03-04",
+      "end": "2027-03-04",
+      "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797623546445,
+  "checkedAt": 1797641017859,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
