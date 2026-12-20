@@ -82,13 +82,6 @@
           "format": ""
         },
         {
-          "date": "2026-12-19",
-          "time": "7:30pm",
-          "startsAt": "2026-12-20T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
-        {
           "date": "2026-12-20",
           "time": "5:00pm",
           "startsAt": "2026-12-21T00:00:00.000Z",
@@ -373,13 +366,6 @@
           "format": "Annex"
         },
         {
-          "date": "2026-12-19",
-          "time": "8:00pm",
-          "startsAt": "2026-12-20T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/a-bad-moms-christmas/",
-          "format": "Annex"
-        },
-        {
           "date": "2026-12-20",
           "time": "5:45pm",
           "startsAt": "2026-12-21T00:45:00.000Z",
@@ -455,81 +441,6 @@
       "dateLabel": "3 listed days"
     },
     {
-      "id": "roxy:/show/national-lampoons-christmas-vacation/",
-      "title": "National Lampoon’s Christmas Vacation",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/NLCV.jpg",
-      "dates": [
-        "2026-12-19",
-        "2026-12-20"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-19",
-          "time": "8:00pm",
-          "startsAt": "2026-12-20T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-20",
-          "time": "3:00pm",
-          "startsAt": "2026-12-20T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-20",
-          "time": "7:30pm",
-          "startsAt": "2026-12-21T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-19",
-      "end": "2026-12-20",
-      "dateLabel": "2 listed days"
-    },
-    {
-      "id": "roxy:/show/batman-returns/",
-      "title": "Batman Returns",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/batman-returns/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/batman20crimbus-1024x576.jpg",
-      "dates": [
-        "2026-12-19",
-        "2026-12-20"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-19",
-          "time": "9:00pm",
-          "startsAt": "2026-12-20T04:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/batman-returns/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-20",
-          "time": "2:00pm",
-          "startsAt": "2026-12-20T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/batman-returns/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-19",
-      "end": "2026-12-20",
-      "dateLabel": "2 listed days"
-    },
-    {
       "id": "roxy:/show/sensory-friendly-family-christmas-screening/",
       "title": "Sensory Friendly Family Christmas Screening",
       "venueId": "roxy",
@@ -549,6 +460,65 @@
           "startsAt": "2026-12-20T20:30:00.000Z",
           "url": "https://www.theroxytheater.org/show/sensory-friendly-family-christmas-screening/",
           "format": ""
+        }
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/batman-returns/",
+      "title": "Batman Returns",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/batman-returns/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/batman20crimbus-1024x576.jpg",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-20",
+          "time": "2:00pm",
+          "startsAt": "2026-12-20T21:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/batman-returns/",
+          "format": "Digital"
+        }
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/national-lampoons-christmas-vacation/",
+      "title": "National Lampoon’s Christmas Vacation",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/NLCV.jpg",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-20",
+          "time": "3:00pm",
+          "startsAt": "2026-12-20T22:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
+          "format": "Digital"
+        },
+        {
+          "date": "2026-12-20",
+          "time": "7:30pm",
+          "startsAt": "2026-12-21T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
+          "format": "Digital"
         }
       ],
       "start": "2026-12-20",
@@ -1944,7 +1914,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797715829745,
+  "checkedAt": 1797744110524,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
