@@ -10,19 +10,11 @@
       "url": "https://www.theroxytheater.org/show/the-santa-clause/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/09/santa20clause20loves20snow-1024x576.jpeg",
       "dates": [
-        "2026-12-19",
         "2026-12-20",
         "2026-12-21"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-19",
-          "time": "1:00pm",
-          "startsAt": "2026-12-19T20:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-santa-clause/",
-          "format": ""
-        },
         {
           "date": "2026-12-20",
           "time": "1:00pm",
@@ -38,9 +30,176 @@
           "format": ""
         }
       ],
-      "start": "2026-12-19",
+      "start": "2026-12-20",
       "end": "2026-12-21",
-      "dateLabel": "3 listed days"
+      "dateLabel": "2 listed days"
+    },
+    {
+      "id": "roxy:/show/sensory-friendly-family-christmas-screening/",
+      "title": "Sensory Friendly Family Christmas Screening",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/sensory-friendly-family-christmas-screening/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/red20and20gold20retro20christmas20movie20night20flyer201120x208.520in201-1024x576.jpg",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-20",
+          "time": "1:30pm",
+          "startsAt": "2026-12-20T20:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/sensory-friendly-family-christmas-screening/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/batman-returns/",
+      "title": "Batman Returns",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/batman-returns/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/batman20crimbus-1024x576.jpg",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-20",
+          "time": "2:00pm",
+          "startsAt": "2026-12-20T21:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/batman-returns/",
+          "format": "Digital"
+        }
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/national-lampoons-christmas-vacation/",
+      "title": "National Lampoon’s Christmas Vacation",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/NLCV.jpg",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-20",
+          "time": "3:00pm",
+          "startsAt": "2026-12-20T22:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
+          "format": "Digital"
+        },
+        {
+          "date": "2026-12-20",
+          "time": "7:30pm",
+          "startsAt": "2026-12-21T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
+          "format": "Digital"
+        }
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/possible-love/",
+      "title": "Possible Love",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/possible-love/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/pl-1024x576.jpg",
+      "dates": [
+        "2026-12-20",
+        "2026-12-21"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-20",
+          "time": "4:30pm",
+          "startsAt": "2026-12-20T23:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/possible-love/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-20",
+          "time": "7:45pm",
+          "startsAt": "2026-12-21T02:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/possible-love/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-21",
+          "time": "4:30pm",
+          "startsAt": "2026-12-21T23:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/possible-love/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-21",
+          "time": "7:45pm",
+          "startsAt": "2026-12-22T02:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/possible-love/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-21",
+      "dateLabel": "2 listed days"
+    },
+    {
+      "id": "roxy:/show/its-a-wonderful-life/",
+      "title": "It’s a Wonderful Life",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/whats20so20wonderful20about20it-1024x576.jpg",
+      "dates": [
+        "2026-12-20",
+        "2026-12-21"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-20",
+          "time": "4:45pm",
+          "startsAt": "2026-12-20T23:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-21",
+          "time": "1:45pm",
+          "startsAt": "2026-12-21T20:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-20",
+      "end": "2026-12-21",
+      "dateLabel": "2 listed days"
     },
     {
       "id": "roxy:/show/dune-part-three/",
@@ -52,7 +211,6 @@
       "url": "https://www.theroxytheater.org/show/dune-part-three/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/alia-1024x576.jpg",
       "dates": [
-        "2026-12-19",
         "2026-12-20",
         "2026-12-21",
         "2026-12-22",
@@ -67,20 +225,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-19",
-          "time": "2:00pm",
-          "startsAt": "2026-12-19T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-19",
-          "time": "4:30pm",
-          "startsAt": "2026-12-19T23:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
         {
           "date": "2026-12-20",
           "time": "5:00pm",
@@ -271,77 +415,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-19",
+      "start": "2026-12-20",
       "end": "2026-12-31",
-      "dateLabel": "12 listed days"
-    },
-    {
-      "id": "roxy:/show/presents-from-santa/",
-      "title": "Presents from Santa",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/presents-from-santa/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/202620santa20event20cover20photo201-1024x576.jpg",
-      "dates": [
-        "2026-12-19"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-19",
-          "time": "3:00pm",
-          "startsAt": "2026-12-19T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/presents-from-santa/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-19",
-      "end": "2026-12-19",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/its-a-wonderful-life/",
-      "title": "It’s a Wonderful Life",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/whats20so20wonderful20about20it-1024x576.jpg",
-      "dates": [
-        "2026-12-19",
-        "2026-12-20",
-        "2026-12-21"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-19",
-          "time": "5:15pm",
-          "startsAt": "2026-12-20T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-20",
-          "time": "4:45pm",
-          "startsAt": "2026-12-20T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-21",
-          "time": "1:45pm",
-          "startsAt": "2026-12-21T20:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-19",
-      "end": "2026-12-21",
-      "dateLabel": "3 listed days"
+      "dateLabel": "11 listed days"
     },
     {
       "id": "roxy:/show/a-bad-moms-christmas/",
@@ -353,18 +429,10 @@
       "url": "https://www.theroxytheater.org/show/a-bad-moms-christmas/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/a-bad-moms-christmas-1200-1200-675-675-crop-000000-1024x576.jpg",
       "dates": [
-        "2026-12-19",
         "2026-12-20"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-19",
-          "time": "5:45pm",
-          "startsAt": "2026-12-20T00:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/a-bad-moms-christmas/",
-          "format": "Annex"
-        },
         {
           "date": "2026-12-20",
           "time": "5:45pm",
@@ -378,147 +446,6 @@
           "startsAt": "2026-12-21T03:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/a-bad-moms-christmas/",
           "format": "Annex"
-        }
-      ],
-      "start": "2026-12-19",
-      "end": "2026-12-20",
-      "dateLabel": "2 listed days"
-    },
-    {
-      "id": "roxy:/show/possible-love/",
-      "title": "Possible Love",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/possible-love/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/pl-1024x576.jpg",
-      "dates": [
-        "2026-12-19",
-        "2026-12-20",
-        "2026-12-21"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-19",
-          "time": "5:45pm",
-          "startsAt": "2026-12-20T00:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/possible-love/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-20",
-          "time": "4:30pm",
-          "startsAt": "2026-12-20T23:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/possible-love/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-20",
-          "time": "7:45pm",
-          "startsAt": "2026-12-21T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/possible-love/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-21",
-          "time": "4:30pm",
-          "startsAt": "2026-12-21T23:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/possible-love/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-21",
-          "time": "7:45pm",
-          "startsAt": "2026-12-22T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/possible-love/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-19",
-      "end": "2026-12-21",
-      "dateLabel": "3 listed days"
-    },
-    {
-      "id": "roxy:/show/sensory-friendly-family-christmas-screening/",
-      "title": "Sensory Friendly Family Christmas Screening",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/sensory-friendly-family-christmas-screening/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/red20and20gold20retro20christmas20movie20night20flyer201120x208.520in201-1024x576.jpg",
-      "dates": [
-        "2026-12-20"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-20",
-          "time": "1:30pm",
-          "startsAt": "2026-12-20T20:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/sensory-friendly-family-christmas-screening/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-20",
-      "end": "2026-12-20",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/batman-returns/",
-      "title": "Batman Returns",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/batman-returns/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/11/batman20crimbus-1024x576.jpg",
-      "dates": [
-        "2026-12-20"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-20",
-          "time": "2:00pm",
-          "startsAt": "2026-12-20T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/batman-returns/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-20",
-      "end": "2026-12-20",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/national-lampoons-christmas-vacation/",
-      "title": "National Lampoon’s Christmas Vacation",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/NLCV.jpg",
-      "dates": [
-        "2026-12-20"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-20",
-          "time": "3:00pm",
-          "startsAt": "2026-12-20T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-20",
-          "time": "7:30pm",
-          "startsAt": "2026-12-21T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/national-lampoons-christmas-vacation/",
-          "format": "Digital"
         }
       ],
       "start": "2026-12-20",
@@ -1914,7 +1841,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797744110524,
+  "checkedAt": 1797770430826,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
