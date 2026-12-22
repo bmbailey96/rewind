@@ -129,7 +129,7 @@
           "time": "2:00pm",
           "startsAt": "2026-12-25T21:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
+          "format": "Open captions"
         },
         {
           "date": "2026-12-25",
@@ -150,7 +150,7 @@
           "time": "2:00pm",
           "startsAt": "2026-12-26T21:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
+          "format": "Open captions"
         },
         {
           "date": "2026-12-26",
@@ -171,7 +171,7 @@
           "time": "2:00pm",
           "startsAt": "2026-12-27T21:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
+          "format": "Open captions"
         },
         {
           "date": "2026-12-27",
@@ -192,7 +192,7 @@
           "time": "2:00pm",
           "startsAt": "2026-12-28T21:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
+          "format": "Open captions"
         },
         {
           "date": "2026-12-28",
@@ -206,14 +206,14 @@
           "time": "8:00pm",
           "startsAt": "2026-12-29T03:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
+          "format": "Open captions"
         },
         {
           "date": "2026-12-29",
           "time": "5:15pm",
           "startsAt": "2026-12-30T00:15:00.000Z",
           "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
+          "format": "Open captions"
         },
         {
           "date": "2026-12-29",
@@ -1703,7 +1703,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797887468748,
+  "checkedAt": 1797907507363,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
