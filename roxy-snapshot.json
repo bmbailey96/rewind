@@ -1,56 +1,52 @@
 {
   "items": [
     {
-      "id": "roxy:/show/the-santa-clause/",
-      "title": "The Santa Clause",
+      "id": "roxy:/show/love-actually/",
+      "title": "Love Actually",
       "venueId": "roxy",
       "venue": "Roxy Theater",
       "location": "Missoula",
       "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/the-santa-clause/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/09/santa20clause20loves20snow-1024x576.jpeg",
+      "url": "https://www.theroxytheater.org/show/love-actually/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/derp-1024x576.jpg",
       "dates": [
-        "2026-12-21"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "ranges": [],
       "screenings": [
         {
-          "date": "2026-12-21",
-          "time": "1:00pm",
-          "startsAt": "2026-12-21T20:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-santa-clause/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/its-a-wonderful-life/",
-      "title": "It’s a Wonderful Life",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/whats20so20wonderful20about20it-1024x576.jpg",
-      "dates": [
-        "2026-12-21"
-      ],
-      "ranges": [],
-      "screenings": [
+          "date": "2026-12-22",
+          "time": "4:45pm",
+          "startsAt": "2026-12-22T23:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/love-actually/",
+          "format": "Digital"
+        },
         {
-          "date": "2026-12-21",
-          "time": "1:45pm",
-          "startsAt": "2026-12-21T20:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/its-a-wonderful-life/",
-          "format": ""
+          "date": "2026-12-22",
+          "time": "7:30pm",
+          "startsAt": "2026-12-23T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/love-actually/",
+          "format": "Digital"
+        },
+        {
+          "date": "2026-12-23",
+          "time": "4:45pm",
+          "startsAt": "2026-12-23T23:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/love-actually/",
+          "format": "Digital · Open captions"
+        },
+        {
+          "date": "2026-12-23",
+          "time": "7:30pm",
+          "startsAt": "2026-12-24T02:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/love-actually/",
+          "format": "Digital"
         }
       ],
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "dateLabel": "1 listed days"
+      "start": "2026-12-22",
+      "end": "2026-12-23",
+      "dateLabel": "2 listed days"
     },
     {
       "id": "roxy:/show/dune-part-three/",
@@ -62,7 +58,6 @@
       "url": "https://www.theroxytheater.org/show/dune-part-three/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/alia-1024x576.jpg",
       "dates": [
-        "2026-12-21",
         "2026-12-22",
         "2026-12-23",
         "2026-12-25",
@@ -75,27 +70,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-21",
-          "time": "2:00pm",
-          "startsAt": "2026-12-21T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-21",
-          "time": "5:00pm",
-          "startsAt": "2026-12-22T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-21",
-          "time": "8:00pm",
-          "startsAt": "2026-12-22T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": "Open captions"
-        },
         {
           "date": "2026-12-22",
           "time": "5:00pm",
@@ -251,123 +225,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-21",
-      "end": "2026-12-31",
-      "dateLabel": "10 listed days"
-    },
-    {
-      "id": "roxy:/show/possible-love/",
-      "title": "Possible Love",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/possible-love/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/pl-1024x576.jpg",
-      "dates": [
-        "2026-12-21"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-21",
-          "time": "4:30pm",
-          "startsAt": "2026-12-21T23:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/possible-love/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-21",
-          "time": "7:45pm",
-          "startsAt": "2026-12-22T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/possible-love/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/the-green-knight/",
-      "title": "The Green Knight",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/the-green-knight/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2023/10/thy20axe-1024x576.jpg",
-      "dates": [
-        "2026-12-21"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-21",
-          "time": "4:45pm",
-          "startsAt": "2026-12-21T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-green-knight/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-21",
-          "time": "7:30pm",
-          "startsAt": "2026-12-22T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-green-knight/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-21",
-      "end": "2026-12-21",
-      "dateLabel": "1 listed days"
-    },
-    {
-      "id": "roxy:/show/love-actually/",
-      "title": "Love Actually",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/love-actually/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/derp-1024x576.jpg",
-      "dates": [
-        "2026-12-22",
-        "2026-12-23"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-22",
-          "time": "4:45pm",
-          "startsAt": "2026-12-22T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/love-actually/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-22",
-          "time": "7:30pm",
-          "startsAt": "2026-12-23T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/love-actually/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-23",
-          "time": "4:45pm",
-          "startsAt": "2026-12-23T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/love-actually/",
-          "format": "Digital · Open captions"
-        },
-        {
-          "date": "2026-12-23",
-          "time": "7:30pm",
-          "startsAt": "2026-12-24T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/love-actually/",
-          "format": "Digital"
-        }
-      ],
       "start": "2026-12-22",
-      "end": "2026-12-23",
-      "dateLabel": "2 listed days"
+      "end": "2026-12-31",
+      "dateLabel": "9 listed days"
     },
     {
       "id": "roxy:/show/home-alone/",
@@ -1703,7 +1563,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797907507363,
+  "checkedAt": 1797935480442,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
