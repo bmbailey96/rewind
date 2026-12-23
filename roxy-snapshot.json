@@ -10,25 +10,10 @@
       "url": "https://www.theroxytheater.org/show/love-actually/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/derp-1024x576.jpg",
       "dates": [
-        "2026-12-22",
         "2026-12-23"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-22",
-          "time": "4:45pm",
-          "startsAt": "2026-12-22T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/love-actually/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-22",
-          "time": "7:30pm",
-          "startsAt": "2026-12-23T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/love-actually/",
-          "format": "Digital"
-        },
         {
           "date": "2026-12-23",
           "time": "4:45pm",
@@ -44,9 +29,9 @@
           "format": "Digital"
         }
       ],
-      "start": "2026-12-22",
+      "start": "2026-12-23",
       "end": "2026-12-23",
-      "dateLabel": "2 listed days"
+      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/dune-part-three/",
@@ -58,7 +43,6 @@
       "url": "https://www.theroxytheater.org/show/dune-part-three/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/alia-1024x576.jpg",
       "dates": [
-        "2026-12-22",
         "2026-12-23",
         "2026-12-25",
         "2026-12-26",
@@ -70,20 +54,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-22",
-          "time": "5:00pm",
-          "startsAt": "2026-12-23T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-22",
-          "time": "8:00pm",
-          "startsAt": "2026-12-23T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
         {
           "date": "2026-12-23",
           "time": "5:00pm",
@@ -225,9 +195,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-22",
+      "start": "2026-12-23",
       "end": "2026-12-31",
-      "dateLabel": "9 listed days"
+      "dateLabel": "8 listed days"
     },
     {
       "id": "roxy:/show/home-alone/",
@@ -239,25 +209,10 @@
       "url": "https://www.theroxytheater.org/show/home-alone/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/ughthislilfucker-1024x576.jpg",
       "dates": [
-        "2026-12-22",
         "2026-12-23"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-22",
-          "time": "5:30pm",
-          "startsAt": "2026-12-23T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/home-alone/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-22",
-          "time": "7:45pm",
-          "startsAt": "2026-12-23T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/home-alone/",
-          "format": "Digital"
-        },
         {
           "date": "2026-12-23",
           "time": "5:30pm",
@@ -273,9 +228,9 @@
           "format": "Digital"
         }
       ],
-      "start": "2026-12-22",
+      "start": "2026-12-23",
       "end": "2026-12-23",
-      "dateLabel": "2 listed days"
+      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/the-debut/",
@@ -1563,7 +1518,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1797989370202,
+  "checkedAt": 1798021824827,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
