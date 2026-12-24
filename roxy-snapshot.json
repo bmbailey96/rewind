@@ -1,39 +1,6 @@
 {
   "items": [
     {
-      "id": "roxy:/show/love-actually/",
-      "title": "Love Actually",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/love-actually/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/derp-1024x576.jpg",
-      "dates": [
-        "2026-12-23"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-23",
-          "time": "4:45pm",
-          "startsAt": "2026-12-23T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/love-actually/",
-          "format": "Digital · Open captions"
-        },
-        {
-          "date": "2026-12-23",
-          "time": "7:30pm",
-          "startsAt": "2026-12-24T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/love-actually/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-23",
-      "end": "2026-12-23",
-      "dateLabel": "1 listed days"
-    },
-    {
       "id": "roxy:/show/dune-part-three/",
       "title": "Dune: Part Three",
       "venueId": "roxy",
@@ -43,7 +10,6 @@
       "url": "https://www.theroxytheater.org/show/dune-part-three/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/alia-1024x576.jpg",
       "dates": [
-        "2026-12-23",
         "2026-12-25",
         "2026-12-26",
         "2026-12-27",
@@ -54,20 +20,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-23",
-          "time": "5:00pm",
-          "startsAt": "2026-12-24T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-23",
-          "time": "8:00pm",
-          "startsAt": "2026-12-24T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
         {
           "date": "2026-12-25",
           "time": "2:00pm",
@@ -195,42 +147,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-23",
+      "start": "2026-12-25",
       "end": "2026-12-31",
-      "dateLabel": "8 listed days"
-    },
-    {
-      "id": "roxy:/show/home-alone/",
-      "title": "Home Alone",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/home-alone/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/ughthislilfucker-1024x576.jpg",
-      "dates": [
-        "2026-12-23"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-23",
-          "time": "5:30pm",
-          "startsAt": "2026-12-24T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/home-alone/",
-          "format": "Digital"
-        },
-        {
-          "date": "2026-12-23",
-          "time": "7:45pm",
-          "startsAt": "2026-12-24T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/home-alone/",
-          "format": "Digital"
-        }
-      ],
-      "start": "2026-12-23",
-      "end": "2026-12-23",
-      "dateLabel": "1 listed days"
+      "dateLabel": "7 listed days"
     },
     {
       "id": "roxy:/show/the-debut/",
@@ -1473,7 +1392,7 @@
       "location": "Missoula",
       "source": "Roxy Theater official calendar",
       "url": "https://www.theroxytheater.org/show/justin-alexio/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/roxy20poster20120020x20675-1024x576.jpg",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/justin20alexio20missoula208pm-1024x576.jpg",
       "dates": [
         "2027-03-04"
       ],
@@ -1481,8 +1400,8 @@
       "screenings": [
         {
           "date": "2027-03-04",
-          "time": "7:30pm",
-          "startsAt": "2027-03-05T02:30:00.000Z",
+          "time": "8:00pm",
+          "startsAt": "2027-03-05T03:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/justin-alexio/",
           "format": ""
         }
@@ -1518,7 +1437,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1798076145453,
+  "checkedAt": 1798108977308,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
