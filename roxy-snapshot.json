@@ -34,13 +34,6 @@
           "format": ""
         },
         {
-          "date": "2026-12-26",
-          "time": "8:00pm",
-          "startsAt": "2026-12-27T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
-        {
           "date": "2026-12-27",
           "time": "2:00pm",
           "startsAt": "2026-12-27T21:00:00.000Z",
@@ -163,13 +156,6 @@
           "format": ""
         },
         {
-          "date": "2026-12-26",
-          "time": "7:45pm",
-          "startsAt": "2026-12-27T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        },
-        {
           "date": "2026-12-27",
           "time": "3:00pm",
           "startsAt": "2026-12-27T22:00:00.000Z",
@@ -274,13 +260,6 @@
           "date": "2026-12-26",
           "time": "5:45pm",
           "startsAt": "2026-12-27T00:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/werwulf/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-26",
-          "time": "8:15pm",
-          "startsAt": "2026-12-27T03:15:00.000Z",
           "url": "https://www.theroxytheater.org/show/werwulf/",
           "format": ""
         },
@@ -1371,7 +1350,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1798322851801,
+  "checkedAt": 1798351539630,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
