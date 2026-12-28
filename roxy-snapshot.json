@@ -1,6 +1,77 @@
 {
   "items": [
     {
+      "id": "roxy:/show/the-debut/",
+      "title": "The Debut",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/the-debut/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/the20daybyoo-1024x576.jpg",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2026-12-28",
+          "time": "1:45pm",
+          "startsAt": "2026-12-28T20:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-debut/",
+          "format": "Open captions"
+        },
+        {
+          "date": "2026-12-28",
+          "time": "4:15pm",
+          "startsAt": "2026-12-28T23:15:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-debut/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-28",
+          "time": "6:45pm",
+          "startsAt": "2026-12-29T01:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-debut/",
+          "format": "Open captions"
+        },
+        {
+          "date": "2026-12-29",
+          "time": "4:45pm",
+          "startsAt": "2026-12-29T23:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-debut/",
+          "format": "Open captions"
+        },
+        {
+          "date": "2026-12-30",
+          "time": "5:45pm",
+          "startsAt": "2026-12-31T00:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-debut/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-31",
+          "time": "3:30pm",
+          "startsAt": "2026-12-31T22:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-debut/",
+          "format": ""
+        },
+        {
+          "date": "2026-12-31",
+          "time": "5:45pm",
+          "startsAt": "2027-01-01T00:45:00.000Z",
+          "url": "https://www.theroxytheater.org/show/the-debut/",
+          "format": ""
+        }
+      ],
+      "start": "2026-12-28",
+      "end": "2026-12-31",
+      "dateLabel": "4 listed days"
+    },
+    {
       "id": "roxy:/show/dune-part-three/",
       "title": "Dune: Part Three",
       "venueId": "roxy",
@@ -10,7 +81,6 @@
       "url": "https://www.theroxytheater.org/show/dune-part-three/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/alia-1024x576.jpg",
       "dates": [
-        "2026-12-27",
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
@@ -18,27 +88,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-27",
-          "time": "2:00pm",
-          "startsAt": "2026-12-27T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-27",
-          "time": "5:00pm",
-          "startsAt": "2026-12-28T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-27",
-          "time": "8:00pm",
-          "startsAt": "2026-12-28T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
         {
           "date": "2026-12-28",
           "time": "2:00pm",
@@ -103,102 +152,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-27",
+      "start": "2026-12-28",
       "end": "2026-12-31",
-      "dateLabel": "5 listed days"
-    },
-    {
-      "id": "roxy:/show/the-debut/",
-      "title": "The Debut",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/the-debut/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/the20daybyoo-1024x576.jpg",
-      "dates": [
-        "2026-12-27",
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30",
-        "2026-12-31"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-27",
-          "time": "3:00pm",
-          "startsAt": "2026-12-27T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-27",
-          "time": "5:30pm",
-          "startsAt": "2026-12-28T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-27",
-          "time": "7:45pm",
-          "startsAt": "2026-12-28T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-28",
-          "time": "1:45pm",
-          "startsAt": "2026-12-28T20:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-28",
-          "time": "4:15pm",
-          "startsAt": "2026-12-28T23:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-28",
-          "time": "6:45pm",
-          "startsAt": "2026-12-29T01:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-29",
-          "time": "4:45pm",
-          "startsAt": "2026-12-29T23:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-30",
-          "time": "5:45pm",
-          "startsAt": "2026-12-31T00:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-31",
-          "time": "3:30pm",
-          "startsAt": "2026-12-31T22:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-31",
-          "time": "5:45pm",
-          "startsAt": "2027-01-01T00:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-27",
-      "end": "2026-12-31",
-      "dateLabel": "5 listed days"
+      "dateLabel": "4 listed days"
     },
     {
       "id": "roxy:/show/werwulf/",
@@ -210,7 +166,6 @@
       "url": "https://www.theroxytheater.org/show/werwulf/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/warwilff-1024x576.jpg",
       "dates": [
-        "2026-12-27",
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
@@ -218,27 +173,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2026-12-27",
-          "time": "3:15pm",
-          "startsAt": "2026-12-27T22:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/werwulf/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2026-12-27",
-          "time": "5:45pm",
-          "startsAt": "2026-12-28T00:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/werwulf/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-27",
-          "time": "8:15pm",
-          "startsAt": "2026-12-28T03:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/werwulf/",
-          "format": ""
-        },
         {
           "date": "2026-12-28",
           "time": "2:15pm",
@@ -289,9 +223,9 @@
           "format": ""
         }
       ],
-      "start": "2026-12-27",
+      "start": "2026-12-28",
       "end": "2026-12-31",
-      "dateLabel": "5 listed days"
+      "dateLabel": "4 listed days"
     },
     {
       "id": "roxy:/show/my-night-at-mauds/",
@@ -1305,7 +1239,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1798421005482,
+  "checkedAt": 1798459013914,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
