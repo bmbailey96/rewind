@@ -388,13 +388,6 @@
           "format": "Open captions"
         },
         {
-          "date": "2026-12-29",
-          "time": "8:15pm",
-          "startsAt": "2026-12-30T03:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
-        {
           "date": "2026-12-30",
           "time": "5:15pm",
           "startsAt": "2026-12-31T00:15:00.000Z",
@@ -545,32 +538,6 @@
       "start": "2026-12-29",
       "end": "2027-01-07",
       "dateLabel": "10 listed days"
-    },
-    {
-      "id": "roxy:/show/tokyo-godfathers/",
-      "title": "Tokyo Godfathers",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/tokyo-godfathers/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/11/tokgod-1024x576.jpeg",
-      "dates": [
-        "2026-12-29"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-29",
-          "time": "7:30pm",
-          "startsAt": "2026-12-30T02:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/tokyo-godfathers/",
-          "format": "Digital · Subtitled"
-        }
-      ],
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "dateLabel": "1 listed days"
     },
     {
       "id": "roxy:/show/twin-peaks-fire-walk-with-me/",
@@ -973,6 +940,32 @@
       "dateLabel": "1 listed days"
     },
     {
+      "id": "roxy:/show/who-moves-america/",
+      "title": "Who Moves America",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/who-moves-america/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/who20moves20america-1024x576.jpg",
+      "dates": [
+        "2027-01-12"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-12",
+          "time": "7:00pm",
+          "startsAt": "2027-01-13T02:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/who-moves-america/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-12",
+      "end": "2027-01-12",
+      "dateLabel": "1 listed days"
+    },
+    {
       "id": "roxy:/show/sex-lies-and-videotape/",
       "title": "Sex, Lies, and Videotape",
       "venueId": "roxy",
@@ -1184,6 +1177,32 @@
           "time": "7:30pm",
           "startsAt": "2027-01-21T02:30:00.000Z",
           "url": "https://www.theroxytheater.org/show/lady-bird/",
+          "format": ""
+        }
+      ],
+      "start": "2027-01-20",
+      "end": "2027-01-20",
+      "dateLabel": "1 listed days"
+    },
+    {
+      "id": "roxy:/show/missoulas-homegrown-comedy/",
+      "title": "Missoula’s HomeGrown Comedy",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/missoulas-homegrown-comedy/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2022/02/howardcool-1024x576.jpg",
+      "dates": [
+        "2027-01-20"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-01-20",
+          "time": "8:00pm",
+          "startsAt": "2027-01-21T03:00:00.000Z",
+          "url": "https://www.theroxytheater.org/show/missoulas-homegrown-comedy/",
           "format": ""
         }
       ],
@@ -1558,7 +1577,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1798588076097,
+  "checkedAt": 1798613610071,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
