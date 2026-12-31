@@ -1521,9 +1521,35 @@
       "start": "2027-03-20",
       "end": "2027-03-29",
       "dateLabel": "2 listed days"
+    },
+    {
+      "id": "roxy:/show/path-of-the-panther-2/",
+      "title": "Path of the Panther",
+      "venueId": "roxy",
+      "venue": "Roxy Theater",
+      "location": "Missoula",
+      "source": "Roxy Theater official calendar",
+      "url": "https://www.theroxytheater.org/show/path-of-the-panther-2/",
+      "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/path-of-the-panther-1_orig-1024x576.jpeg",
+      "dates": [
+        "2027-03-23"
+      ],
+      "ranges": [],
+      "screenings": [
+        {
+          "date": "2027-03-23",
+          "time": "7:30pm",
+          "startsAt": "2027-03-24T01:30:00.000Z",
+          "url": "https://www.theroxytheater.org/show/path-of-the-panther-2/",
+          "format": ""
+        }
+      ],
+      "start": "2027-03-23",
+      "end": "2027-03-23",
+      "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1798737789287,
+  "checkedAt": 1798760725833,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
