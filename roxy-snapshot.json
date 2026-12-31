@@ -30,13 +30,6 @@
           "format": ""
         },
         {
-          "date": "2026-12-30",
-          "time": "7:45pm",
-          "startsAt": "2026-12-31T02:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/werwulf/",
-          "format": ""
-        },
-        {
           "date": "2026-12-31",
           "time": "8:30pm",
           "startsAt": "2027-01-01T03:30:00.000Z",
@@ -200,13 +193,6 @@
           "date": "2026-12-30",
           "time": "5:15pm",
           "startsAt": "2026-12-31T00:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
-        {
-          "date": "2026-12-30",
-          "time": "8:15pm",
-          "startsAt": "2026-12-31T03:15:00.000Z",
           "url": "https://www.theroxytheater.org/show/dune-part-three/",
           "format": ""
         },
@@ -516,32 +502,6 @@
       "dateLabel": "9 listed days"
     },
     {
-      "id": "roxy:/show/twin-peaks-fire-walk-with-me/",
-      "title": "Twin Peaks: Fire Walk with Me",
-      "venueId": "roxy",
-      "venue": "Roxy Theater",
-      "location": "Missoula",
-      "source": "Roxy Theater official calendar",
-      "url": "https://www.theroxytheater.org/show/twin-peaks-fire-walk-with-me/",
-      "poster": "https://www.theroxytheater.org/wp-content/uploads/2025/01/tpfwwm-1024x576.jpg",
-      "dates": [
-        "2026-12-30"
-      ],
-      "ranges": [],
-      "screenings": [
-        {
-          "date": "2026-12-30",
-          "time": "8:00pm",
-          "startsAt": "2026-12-31T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/twin-peaks-fire-walk-with-me/",
-          "format": ""
-        }
-      ],
-      "start": "2026-12-30",
-      "end": "2026-12-30",
-      "dateLabel": "1 listed days"
-    },
-    {
       "id": "roxy:/show/the-2026-kung-fu-triple-feature/",
       "title": "The 2026 Kung Fu Triple-Feature",
       "venueId": "roxy",
@@ -560,7 +520,7 @@
           "time": "4:00pm",
           "startsAt": "2026-12-31T23:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/the-2026-kung-fu-triple-feature/",
-          "format": ""
+          "format": "Subtitled"
         }
       ],
       "start": "2026-12-31",
@@ -1561,7 +1521,7 @@
       "dateLabel": "2 listed days"
     }
   ],
-  "checkedAt": 1798674540349,
+  "checkedAt": 1798700135317,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
