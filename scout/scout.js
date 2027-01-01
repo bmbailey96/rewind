@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 let feed=null,view='leads',limit=30;
-const fmt=v=>{if(!v)return 'Unknown';let d=new Date(v);return Number.isNaN(+d)?String(v):new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(d)+' MT';};
+const fmt=v=>{if(!v)return 'Unknown';if(/^\d{4}-\d{2}-\d{2}$/.test(String(v)))return String(v)+' · time not verified';let d=new Date(v);return Number.isNaN(+d)?String(v):new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(d)+' MT';};
 const el=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=String(txt);if(cls)n.className=cls;return n;};
 const num=v=>Number.isFinite(v)?v:'—';
 const array=v=>Array.isArray(v)?v:[];
