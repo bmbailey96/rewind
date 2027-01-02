@@ -5,6 +5,7 @@ const key=m=>m.letterboxdURL||String(m.id??(norm(m.title)+'|'+year(m)));
 const money=n=>typeof n==='number'&&Number.isFinite(n)?'$'+n.toFixed(2):'Price unknown';
 const isTV=m=>media?.type?.(m)==='tv'||m.mediaType==='tv'||String(m.id||'').startsWith('tv:');
 const isSeen=(m,seen)=>seen.has(norm(m.title)+'|'+year(m));
+const libraryAccess=o=>/^(kanopy|hoopla)(\b|$)/i.test(o?.provider||'');
 const safeURL=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:null;}catch{return null;}};
 function reconcile(local,hubState,baseline,catalog,seen){
  const matches=new Map([...arr(catalog?.matches),...arr(hubState.watchlistCatalogMatches)].map(x=>[x.key,x.film]));
@@ -17,7 +18,7 @@ function classify(m,{budget,now,today,taste,receipts,services,seen}){
  const fresh=watch.freshSnapshot(m,now),offers=fresh?arr(s.offers).map(o=>o.kind==='subscription'&&Array.isArray(services)?{...o,included:rewind.included(o.provider,services)}:o):[];
  if(owned)offers.unshift(...hub.shelfStatus(owned).offers);
  // TV provider listings do not guarantee a particular season.
- const cost=release.cost(offers,budget,false),change=fresh?watch.actionable(m,{...s,offers},receipts,budget,now):null;
+ const cost=release.cost(offers.filter(o=>!libraryAccess(o)),budget,false),change=fresh?watch.actionable(m,{...s,offers},receipts,budget,now):null;
  let group='check',label='Not checked',offer=null,date=null;
  if(tv){group='wait';label='Series · check season';}
  else if(cost.band==='free'){group='free';label=cost.offer?.kind==='physical'?'On shelf':cost.offer?.kind==='subscription'?'Included':'Free';offer=cost.offer;}
@@ -26,7 +27,7 @@ function classify(m,{budget,now,today,taste,receipts,services,seen}){
  else if(opening?.date>today){group='coming';date=opening.date;label=date;}
  else if(fresh&&cost.band==='premium'){group='wait';label=money(cost.price);offer=cost.offer;}
  else if(fresh&&['buy','physicalbuy','unknown'].includes(cost.band)){group='wait';label=cost.band==='physicalbuy'?'Disc '+(cost.price!=null?money(cost.price):'price unknown'):cost.band==='buy'?'Buy '+(cost.price!=null?money(cost.price):'price unknown'):'Rental price unknown';offer=cost.offer;}
- else if(fresh){group='wait';label=offers.some(o=>o.kind==='subscription')?'Separate subscription':'No offer found';}
+ else if(fresh){group='wait';const library=offers.find(libraryAccess);label=library?'Library account required':offers.some(o=>o.kind==='subscription')?'Separate subscription':'No offer found';offer=library||null;}
  else if(s.checkedAt)label='Needs fresh check';
  return {m,group,label,offer,offers,fresh,checkedAt:s.checkedAt||null,quoteCheckedAt:s.quoteCheckedAt||null,change,date,rewatch:isSeen(m,seen),tv,releaseDate,opening};
 }
@@ -41,5 +42,5 @@ function rank(rows,state){
  }).sort((a,b)=>b.score-a.score||a.m.title.localeCompare(b.m.title));
 }
 function shelfMerge(local,remote){const a=arr(local?.editions),b=arr(remote?.editions);if(!b.length)return a.filter(e=>e.ownershipStatus!=='archive-only');const by=new Map(a.map(e=>[e.id,e]));return b.filter(e=>e.ownershipStatus==='confirmed').map(e=>{const l=by.get(e.id);if(!l)return e;const extras=new Map([...arr(e.extras),...arr(l.extras)].map(x=>[x.supplement_id,x]));return {...e,...l,title:e.title,ownershipStatus:e.ownershipStatus,works:[...new Set([...arr(e.works),...arr(l.works)])],extras:[...extras.values()],cover:l.cover?.image?l.cover:e.cover};});}
-return {arr,norm,year,key,money,isTV,isSeen,safeURL,reconcile,classify,rank,shelfMerge};
+return {arr,norm,year,key,money,isTV,isSeen,safeURL,libraryAccess,reconcile,classify,rank,shelfMerge};
 });
