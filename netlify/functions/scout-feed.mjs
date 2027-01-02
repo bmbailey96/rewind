@@ -1,20 +1,22 @@
 import { getStore } from '@netlify/blobs';
+import { isOwnerSession } from '../lib/owner-session.mjs';
 import { timingSafeEqual, createHash } from 'node:crypto';
 // SHA-256 verifier of a randomly generated, high-entropy publisher credential. Never commit the credential itself.
 const PUBLISHER_VERIFIER = 'f80df2cfb9aa008990d5c6c999ddfa18544173c615ba8104eccb273b79c28af4';
 
-const headers = {'content-type':'application/json; charset=utf-8','cache-control':'private, no-store, max-age=0','x-content-type-options':'nosniff','vary':'Authorization'};
+const headers = {'content-type':'application/json; charset=utf-8','cache-control':'private, no-store, max-age=0','x-content-type-options':'nosniff','vary':'Authorization, Cookie'};
 const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
 const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y);};
 const valid=(v)=>v && v.schema_version===1 && typeof v.updated_at==='string' && Number.isFinite(Date.parse(v.updated_at)) && Array.isArray(v.runs) && v.runs.length<=500 && v.runs.every(r=>r && typeof r.run_key==='string' && ['quiet','findings','partial','failed'].includes(r.outcome)) && Array.isArray(v.leads) && v.leads.length<=200 && v.leads.every(r=>r&&typeof r.title==='string'&&typeof r.status==='string') && Array.isArray(v.deadlines) && v.deadlines.length<=100;
-export async function handlerFor(req,{store,writeSecretHash,fetcher=fetch,production=true}){
+export async function handlerFor(req,{store,writeSecretHash,fetcher=fetch,production=true,verifyOwner=async()=>false}){
  const method=req.method; if(!['GET','POST'].includes(method))return reply({error:'Method not allowed'},405);
  const token=req.headers.get('authorization')?.match(/^Bearer ([^\s]+)$/i)?.[1]||'';
- if(!token)return reply({error:'Authentication required'},401);
+ if(!token&&method!=='GET')return reply({error:'Authentication required'},401);
  if(method==='GET'){
+   if(!token){if(!await verifyOwner())return reply({error:'Authentication required'},401);}else{
    let identity;
    try {const res=await fetcher('https://api.github.com/user',{headers:{authorization:'Bearer '+token,accept:'application/vnd.github+json','user-agent':'Rewind-Scout-Room'},redirect:'error',signal:AbortSignal.timeout(8000)});if(!res.ok)return reply({error:'GitHub connection needs attention'},401);identity=await res.json();}catch{return reply({error:'GitHub verification unavailable'},503);}
-   if(String(identity.id)!=='153319910'||identity.login?.toLowerCase()!=='bmbailey96')return reply({error:'Not authorized'},403);
+   if(String(identity.id)!=='153319910'||identity.login?.toLowerCase()!=='bmbailey96')return reply({error:'Not authorized'},403);}
    try{const v=await store.get('snapshot',{type:'json',consistency:'strong'});return reply(v??{schema_version:1,updated_at:null,runs:[],leads:[],deadlines:[]});}catch{return reply({error:'Scout storage unavailable'},503);}
  }
  if(!production)return reply({error:'Writes only allowed on production'},403);
@@ -38,6 +40,6 @@ export async function handlerFor(req,{store,writeSecretHash,fetcher=fetch,produc
 export default async (req,context)=>{
  try{
    const production=context?.deploy?.context==='production';
-   return await handlerFor(req,{store:getStore({name:'rewind-scout-private-v1',consistency:'strong'}),writeSecretHash:PUBLISHER_VERIFIER,production});
+   return await handlerFor(req,{store:getStore({name:'rewind-scout-private-v1',consistency:'strong'}),writeSecretHash:PUBLISHER_VERIFIER,verifyOwner:isOwnerSession,production});
  }catch{return reply({error:'Scout storage unavailable'},503);}
 };
