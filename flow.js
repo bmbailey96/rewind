@@ -37,19 +37,19 @@
  const watchTab=document.querySelector('[data-tab=watchlist]'),tonightTab=document.querySelector('[data-tab=discover]'),calendarTab=document.querySelector('[data-tab=upcoming]');
  tonightTab.textContent='Tonight';watchTab.textContent='Watchlist';
  saved.classList.add('rewind-destination');saved.textContent='My Shelf';
- const scoutLink=document.createElement('a');scoutLink.href='/scout/';scoutLink.textContent='Scout';scoutLink.className='rewind-destination';mainTabs.append(scoutLink);
+ const scoutTab=document.querySelector('[data-tab=scout]');mainTabs.append(scoutTab);
  mainTabs.prepend(tonightTab,watchTab); // Old data-tab elements remain available for existing handlers.
  calendarTab.textContent='Release calendar';calendarTab.classList.add('calendar-shortcut');// the original tab handler remains intact
  const updateDestination=()=>{const shelfActive=by('tab-watchlist').classList.contains('active')&&by('tab-watchlist').dataset.collection==='physical';
    const watchActive=by('tab-watchlist').classList.contains('active')&&!shelfActive||by('tab-upcoming').classList.contains('active');
-   const nightActive=by('tab-discover').classList.contains('active');
-   for(const [control,active] of [[watchTab,watchActive],[tonightTab,nightActive],[saved,shelfActive]]){control.classList.toggle('destination-active',active);if(active)control.setAttribute('aria-current','page');else control.removeAttribute('aria-current');}
+   const nightActive=by('tab-discover').classList.contains('active');const scoutActive=by('tab-scout').classList.contains('active');
+   for(const [control,active] of [[watchTab,watchActive],[tonightTab,nightActive],[saved,shelfActive],[scoutTab,scoutActive]]){control.classList.toggle('destination-active',active);if(active)control.setAttribute('aria-current','page');else control.removeAttribute('aria-current');}
    saved.classList.toggle('active',shelfActive);watchTab.classList.toggle('active',watchActive);tonightTab.classList.toggle('active',nightActive);
  };
  watchTab.addEventListener('click',()=>{if(!selectionInProgress&&by('tab-watchlist').dataset.collection==='physical')selectCollection('tracked',false);updateDestination();});
  tonightTab.addEventListener('click',()=>{show('pick');updateDestination();});
  calendarTab.addEventListener('click',updateDestination);
- settings.addEventListener('click',updateDestination);
+ settings.addEventListener('click',updateDestination);scoutTab.addEventListener('click',updateDestination);
  const updateCollectionLink=()=>{
   const physical=by('tab-watchlist').dataset.collection==='physical';
   saved.textContent='My Shelf';

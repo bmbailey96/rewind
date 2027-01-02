@@ -1,0 +1,26 @@
+const {JSDOM}=require('jsdom'),fs=require('node:fs'),assert=require('node:assert/strict');
+const read=p=>fs.readFileSync(__dirname+'/../'+p,'utf8');
+const turn=()=>new Promise(r=>setTimeout(r,0));
+(async()=>{
+ const dom=new JSDOM(read('index.html'),{url:'https://bekind-rewind.netlify.app/',runScripts:'outside-only'}),w=dom.window,d=w.document;
+ let calls=0,data={schema_version:1,updated_at:'2027-01-01T20:00:00Z',runs:[],leads:[],deadlines:[]};
+ w.localStorage.setItem('rewind-gh-token','test-only');
+ w.fetch=async(url,opts)=>{calls++;assert.equal(url,'/.netlify/functions/scout-feed');assert.equal(opts.headers.Authorization,'Bearer test-only');assert.equal(opts.cache,'no-store');return {ok:true,json:async()=>data}};
+ w.eval(read('scout/scout.js'));assert.equal(calls,0,'No Scout request on ordinary startup');
+ const tab=d.querySelector('[data-tab=scout]');d.getElementById('tab-scout').classList.add('active');tab.click();tab.click();await turn();
+ assert.equal(calls,1,'Repeated opening coalesces requests');assert.match(d.getElementById('scout-coverage').textContent,/not a confirmed quiet result/);
+ data={...data,updated_at:'2027-01-01T21:00:00Z',runs:[{run_key:'r1',started_at:'2027-01-01T20:50:00Z',outcome:'findings',checks:[{source:'Source A',outcome:'checked',detail:'Real check'},{source:'Source B',outcome:'skipped',detail:'Not checked'}],searches:[{query:'actual query',result:'one'}],candidates:[{title:'Known edition',decision:'rejected',reason:'price'},{title:'Found edition',decision:'held'}],actions:[{kind:'inquiry',status:'confirmed',detail:'recorded'}],metrics:{sources_checked:1,searches:1,candidates_evaluated:2,tokens:null}}],leads:[{title:'Found edition',status:'held'}],deadlines:[{title:'Sale',at:'2027-01-02',status:'upcoming'}]};
+ await w.RewindScout.refresh(true);assert.equal(calls,2);const run=d.getElementById('scout-runs');
+ for(const word of ['Source A','Source B','actual query','Known edition','price','Found edition','inquiry','Not reported'])assert.ok(run.textContent.includes(word),word);
+ d.getElementById('scout-search').value='actual query';d.getElementById('scout-search').dispatchEvent(new w.Event('input'));assert.match(run.textContent,/actual query/);assert.match(d.getElementById('scout-leads').textContent,/No matching/);
+ w.localStorage.removeItem('rewind-gh-token');w.dispatchEvent(new w.Event('rewind:state'));assert.equal(d.getElementById('scout-content').hidden,true);assert.equal(run.textContent,'');assert.equal(calls,2);dom.window.close();
+ const source=read('netlify/functions/scout-feed.mjs').replace("import { getStore } from '@netlify/blobs';",'');const {handlerFor}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+ const {createHash}=require('node:crypto');let record=null;
+ const opts={store:{get:async()=>record,setJSON:async(_,v)=>{record=v}},writeSecretHash:createHash('sha256').update('publisher-fixture').digest('hex'),fetcher:async()=>new Response(JSON.stringify({id:153319910,login:'bmbailey96'})),production:true};
+ const post=body=>handlerFor(new Request('https://example.test/',{method:'POST',headers:{Authorization:'Bearer publisher-fixture'},body:JSON.stringify(body)}),opts);
+ assert.equal((await post(data)).status,200);assert.equal(record.runs.length,1);
+ const later={...data,updated_at:'2027-01-01T22:00:00Z',runs:[],leads:[],deadlines:[]};const response=await post(later);assert.equal(response.status,200);assert.equal((await response.json()).retained_runs,1);assert.equal(record.runs.length,1);assert.equal(record.leads.length,0);
+ assert.equal((await post(data)).status,409,'Old publication cannot overwrite current projection');
+ assert.equal((await handlerFor(new Request('https://example.test/'),opts)).status,401);
+ assert.match(read('scout/index.html'),/url=\/\?view=scout/);console.log('Scout: lazy loads, missing receipts, detailed activity, search, sign-out privacy, monotonic run retention, and legacy link all passed');
+})().catch(e=>{console.error(e);process.exitCode=1;});
