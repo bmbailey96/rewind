@@ -1,22 +1,24 @@
 import { getStore } from '@netlify/blobs';
+import { isOwnerSession } from '../lib/owner-session.mjs';
 import { timingSafeEqual, createHash } from 'node:crypto';
 const HASH='f80df2cfb9aa008990d5c6c999ddfa18544173c615ba8104eccb273b79c28af4';
-const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store, max-age=0','x-content-type-options':'nosniff','vary':'Authorization'};
+const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store, max-age=0','x-content-type-options':'nosniff','vary':'Authorization, Cookie'};
 const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
 const snapshotValid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}-[a-f0-9]{16}$/.test(s);
 const partValid=p=>Number.isInteger(p)&&p>=0&&p<32;
 const rowValid=e=>e&&typeof e.id==='string'&&typeof e.title==='string'&&Array.isArray(e.works)&&Array.isArray(e.extras);
 const get=(store,key)=>store.get(key,{type:'json',consistency:'strong'});
 const key=(s,p)=>'snapshots/'+s+'/part-'+p;
-export async function handlerFor(req,{store,fetcher=fetch,production=true,hash=HASH}){
+export async function handlerFor(req,{store,fetcher=fetch,production=true,hash=HASH,verifyOwner=async()=>false}){
  const token=req.headers.get('authorization')?.match(/^Bearer ([^\s]+)$/i)?.[1]||'';
  if(!['GET','POST'].includes(req.method))return reply({error:'Method not allowed'},405);
- if(!token)return reply({error:'Authentication required'},401);
+ if(!token&&req.method!=='GET')return reply({error:'Authentication required'},401);
  try{
   if(req.method==='GET'){
+   if(!token){if(!await verifyOwner())return reply({error:'Authentication required'},401);}else{
    let identity;
    try{const res=await fetcher('https://api.github.com/user',{headers:{authorization:'Bearer '+token,accept:'application/vnd.github+json','user-agent':'Rewind-Shelf'},redirect:'error',signal:AbortSignal.timeout(8000)});if(!res.ok)return reply({error:'GitHub connection needs attention'},401);identity=await res.json();}catch{return reply({error:'GitHub verification unavailable'},503);}
-   if(String(identity.id)!=='153319910'||identity.login?.toLowerCase()!=='bmbailey96')return reply({error:'Not authorized'},403);
+   if(String(identity.id)!=='153319910'||identity.login?.toLowerCase()!=='bmbailey96')return reply({error:'Not authorized'},403);}
    const manifest=await get(store,'manifest');
    if(!manifest)return reply({error:'No shelf published yet'},404);
    const params=new URL(req.url).searchParams;
@@ -49,4 +51,4 @@ export async function handlerFor(req,{store,fetcher=fetch,production=true,hash=H
   return reply({ok:true,count:ids.size,confirmed,parts:body.parts});
  }catch{return reply({error:'Shelf storage unavailable'},503);}
 }
-export default async(req,context)=>handlerFor(req,{store:getStore({name:'rewind-shelf-private-v1',consistency:'strong'}),production:context?.deploy?.context==='production'});
+export default async(req,context)=>handlerFor(req,{store:getStore({name:'rewind-shelf-private-v1',consistency:'strong'}),production:context?.deploy?.context==='production',verifyOwner:isOwnerSession});
