@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+(async()=>{
+ const {isOwnerSession}=await import('../netlify/lib/owner-session.mjs');
+ const {handlerFor:scout}=await import('../netlify/functions/scout-feed.mjs');
+ const {handlerFor:shelf}=await import('../netlify/functions/shelf-feed.mjs');
+ const email='owner@example.test',verified={id:'owner',email,confirmedAt:'2026-01-01T00:00:00Z'};
+ assert.equal(await isOwnerSession(async()=>verified,email),true);
+ assert.equal(await isOwnerSession(async()=>({...verified,email:'outsider@example.test'}),email),false);
+ assert.equal(await isOwnerSession(async()=>({...verified,confirmedAt:undefined}),email),false);
+ assert.equal(await isOwnerSession(async()=>verified,''),false);
+ assert.equal(await isOwnerSession(async()=>{throw Error('unavailable')},email),false);
+ const get=new Request('https://bekind-rewind.netlify.app/.netlify/functions/scout-feed');
+ const store={get:async()=>null,setJSON:async()=>{throw Error('unexpected write')}};
+ assert.equal((await scout(get,{store,verifyOwner:async()=>false})).status,401);
+ assert.equal((await scout(get,{store,verifyOwner:async()=>true})).status,200);
+ assert.equal((await shelf(get,{store,verifyOwner:async()=>false})).status,401);
+ assert.equal((await shelf(get,{store,verifyOwner:async()=>true})).status,404);
+ const post=new Request(get.url,{method:'POST',body:'{}'});
+ assert.equal((await scout(post,{store,verifyOwner:async()=>true})).status,401);
+ assert.equal((await shelf(post,{store,verifyOwner:async()=>true})).status,401);
+ console.log('Identity owner verification: unconfirmed, wrong account, missing config, unauthorized GET and publisher write rejected');
+})().catch(e=>{console.error(e);process.exitCode=1});
