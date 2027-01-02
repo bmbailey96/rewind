@@ -10,7 +10,6 @@
       "url": "https://www.theroxytheater.org/show/dune-part-three/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/10/alia-1024x576.jpg",
       "dates": [
-        "2027-01-01",
         "2027-01-02",
         "2027-01-03",
         "2027-01-04",
@@ -20,20 +19,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2027-01-01",
-          "time": "2:00pm",
-          "startsAt": "2027-01-01T21:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "5:00pm",
-          "startsAt": "2027-01-02T00:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
         {
           "date": "2027-01-02",
           "time": "2:00pm",
@@ -133,9 +118,9 @@
           "format": ""
         }
       ],
-      "start": "2027-01-01",
+      "start": "2027-01-02",
       "end": "2027-01-07",
-      "dateLabel": "7 listed days"
+      "dateLabel": "6 listed days"
     },
     {
       "id": "roxy:/show/the-debut/",
@@ -147,7 +132,6 @@
       "url": "https://www.theroxytheater.org/show/the-debut/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/the20daybyoo-1024x576.jpg",
       "dates": [
-        "2027-01-01",
         "2027-01-02",
         "2027-01-03",
         "2027-01-04",
@@ -157,20 +141,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2027-01-01",
-          "time": "3:00pm",
-          "startsAt": "2027-01-01T22:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "5:30pm",
-          "startsAt": "2027-01-02T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        },
         {
           "date": "2027-01-02",
           "time": "3:00pm",
@@ -270,9 +240,9 @@
           "format": ""
         }
       ],
-      "start": "2027-01-01",
+      "start": "2027-01-02",
       "end": "2027-01-07",
-      "dateLabel": "7 listed days"
+      "dateLabel": "6 listed days"
     },
     {
       "id": "roxy:/show/werwulf/",
@@ -284,7 +254,6 @@
       "url": "https://www.theroxytheater.org/show/werwulf/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/warwilff-1024x576.jpg",
       "dates": [
-        "2027-01-01",
         "2027-01-02",
         "2027-01-03",
         "2027-01-04",
@@ -294,20 +263,6 @@
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2027-01-01",
-          "time": "3:15pm",
-          "startsAt": "2027-01-01T22:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/werwulf/",
-          "format": "Open captions"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "5:45pm",
-          "startsAt": "2027-01-02T00:45:00.000Z",
-          "url": "https://www.theroxytheater.org/show/werwulf/",
-          "format": ""
-        },
         {
           "date": "2027-01-02",
           "time": "3:15pm",
@@ -414,9 +369,9 @@
           "format": ""
         }
       ],
-      "start": "2027-01-01",
+      "start": "2027-01-02",
       "end": "2027-01-07",
-      "dateLabel": "7 listed days"
+      "dateLabel": "6 listed days"
     },
     {
       "id": "roxy:/show/twin-peaks-the-return-parts-1-and-2/",
@@ -428,19 +383,11 @@
       "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
       "poster": "https://www.theroxytheater.org/wp-content/uploads/2026/12/the-return-episode-1--1024x576.jpg",
       "dates": [
-        "2027-01-01",
         "2027-01-02",
         "2027-01-03"
       ],
       "ranges": [],
       "screenings": [
-        {
-          "date": "2027-01-01",
-          "time": "5:30pm",
-          "startsAt": "2027-01-02T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
-          "format": "Annex"
-        },
         {
           "date": "2027-01-02",
           "time": "5:30pm",
@@ -470,9 +417,9 @@
           "format": "Annex"
         }
       ],
-      "start": "2027-01-01",
+      "start": "2027-01-02",
       "end": "2027-01-03",
-      "dateLabel": "3 listed days"
+      "dateLabel": "2 listed days"
     },
     {
       "id": "roxy:/show/holiday-detox/",
@@ -1457,7 +1404,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1798872616471,
+  "checkedAt": 1798907232415,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
