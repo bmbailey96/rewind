@@ -481,12 +481,28 @@ $('feedback-weak').disabled=!currentPick?.fit?.connection;renderAsides();}
    block.replaceWith(group);group.appendChild(block);
   }
   const settingsGroups=new Map([...document.querySelectorAll('#tab-import>.settings-group')].map(g=>[g.querySelector('summary').textContent,g]));
-  for(const [section,items] of [
-   ['Watching',[['Your streaming services','Streaming services'],['Email alerts','Email alerts']]],
-   ['Your collection',[['Letterboxd diary','Letterboxd diary'],['Existing Watchlist','Import watchlist'],['Already Seen','Import watched films'],['Your taste','Taste & physical shelf']]],
-   ['Connections',[['Sync Across Devices','Sync across devices']]],
-   ['Advanced',[['Live rental and purchase prices','Optional price connection'],['Project sources','Project sources']]]
-  ]){const heading=node('h3',section,'settings-section-title');$('tab-import').append(heading);for(const [old,label] of items){const group=settingsGroups.get(old);if(group){group.querySelector('summary').textContent=label;$('tab-import').append(group);}}}
+  const panel=$('tab-import');
+  const appendGroup=(parent,old,label)=>{const group=settingsGroups.get(old);if(group){group.querySelector('summary').textContent=label;parent.append(group);return group;}};
+  panel.append(node('h3','Your connection','settings-section-title'));
+  const connection=appendGroup(panel,'Sync Across Devices','Rewind account & sync');
+  if(connection)connection.open=true;
+  panel.append(node('h3','Automatic sources','settings-section-title'));
+  const sources=node('div',null,'import-block');
+  sources.append(node('p','Letterboxd diary syncs automatically. Your private Libib snapshot and Scout Room use the same Rewind connection. No second login or upload.','import-note'));
+  const sourceStatus=node('p',null,'offer-note');sources.append(sourceStatus);
+  const scout=node('a','Open Scout Room');scout.href='/scout/';sources.append(scout);
+  const updateSources=()=>{sourceStatus.textContent=$('edition-status')?.textContent||'Physical shelf: waiting for connection.';};
+  if($('edition-status'))new MutationObserver(updateSources).observe($('edition-status'),{childList:true,subtree:true,characterData:true});
+  updateSources();panel.append(sources);
+  appendGroup(panel,'Letterboxd diary','Letterboxd diary');
+  panel.append(node('h3','Watching','settings-section-title'));
+  appendGroup(panel,'Your streaming services','Streaming services');
+  appendGroup(panel,'Email alerts','Email alerts');
+  const manual=node('details',null,'settings-group');manual.append(node('summary','Manual imports, exports & advanced'));
+  for(const [old,label] of [['Existing Watchlist','Import watchlist'],['Already Seen','Import watched films'],['Your taste','Taste & physical shelf'],['Export collection for iPhone app','Download backup for iPhone'],['Live rental and purchase prices','Optional price connection'],['Project sources','Project sources']])appendGroup(manual,old,label);
+  panel.append(manual);
+  for(const id of ['discover-import-watchlist','shelf-import-link'])$(id)?.addEventListener('click',()=>{manual.open=true;});
+  $('gh-sync-now-btn').addEventListener('click',()=>{if($('letterboxd-diary-auto').checked)$('letterboxd-diary-check').click();});
   const maintenance=$('tab-import').querySelector('.maintenance-controls');if(maintenance)$('tab-import').append(maintenance);
   $('feedback-seen').onclick=()=>correctPick('seen');$('feedback-familiar').onclick=()=>correctPick('familiar');$('feedback-tonight').onclick=()=>correctPick('tonight');$('feedback-weak').onclick=()=>correctPick('weak');$('changes-read').onclick=()=>{hubState.receiptsReadAt=Date.now();save();renderReceipts();};$('physical-format').onchange=renderPhysicalShelf;$('shelf-import-link').onclick=()=>{document.querySelector('[data-tab=import]').click();$('taste-import-kind').value='owned';const group=$('import-taste').closest('details');if(group)group.open=true;$('import-taste').scrollIntoView({block:'center'});$('import-taste').focus();};renderCalendar();renderTonight();renderPhysicalShelf();renderReceipts();renderAsides();
  }
@@ -497,3 +513,4 @@ $('feedback-weak').disabled=!currentPick?.fit?.connection;renderAsides();}
  });
  init();initCalmControls();return {mediaChanged:()=>{++pickRequest;currentPick=null;$('picker-results').replaceChildren();$('pick-film').disabled=false;$('pick-again').disabled=false;updatePickActions();renderCalendar();renderTonight();renderPhysicalShelf();},kalispellListings:()=>cinema?.local?.stale?[]:cinema?.local?.items||[],localListing,watched,stateChanged,loadTasteBaseline,setFindMode,loadOccasions,renderPhysicalShelf,renderTaste,hasPhysicalShelf:()=>!!window.RewindPhysicalShelf?.hasEditions()||hubState.taste.some(m=>m.owned)};
 })();
+
