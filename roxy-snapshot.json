@@ -35,13 +35,6 @@
           "format": ""
         },
         {
-          "date": "2027-01-01",
-          "time": "8:00pm",
-          "startsAt": "2027-01-02T03:00:00.000Z",
-          "url": "https://www.theroxytheater.org/show/dune-part-three/",
-          "format": ""
-        },
-        {
           "date": "2027-01-02",
           "time": "2:00pm",
           "startsAt": "2027-01-02T21:00:00.000Z",
@@ -175,13 +168,6 @@
           "date": "2027-01-01",
           "time": "5:30pm",
           "startsAt": "2027-01-02T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/the-debut/",
-          "format": ""
-        },
-        {
-          "date": "2027-01-01",
-          "time": "7:45pm",
-          "startsAt": "2027-01-02T02:45:00.000Z",
           "url": "https://www.theroxytheater.org/show/the-debut/",
           "format": ""
         },
@@ -323,13 +309,6 @@
           "format": ""
         },
         {
-          "date": "2027-01-01",
-          "time": "8:15pm",
-          "startsAt": "2027-01-02T03:15:00.000Z",
-          "url": "https://www.theroxytheater.org/show/werwulf/",
-          "format": ""
-        },
-        {
           "date": "2027-01-02",
           "time": "3:15pm",
           "startsAt": "2027-01-02T22:15:00.000Z",
@@ -459,13 +438,6 @@
           "date": "2027-01-01",
           "time": "5:30pm",
           "startsAt": "2027-01-02T00:30:00.000Z",
-          "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
-          "format": "Annex"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "8:00pm",
-          "startsAt": "2027-01-02T03:00:00.000Z",
           "url": "https://www.theroxytheater.org/show/twin-peaks-the-return-parts-1-and-2/",
           "format": "Annex"
         },
@@ -1485,7 +1457,7 @@
       "dateLabel": "1 listed days"
     }
   ],
-  "checkedAt": 1798847593220,
+  "checkedAt": 1798872616471,
   "stale": false,
   "sourceURL": "https://www.theroxytheater.org/showtimes/"
 }
