@@ -143,7 +143,7 @@ function loadAvailability(force=false){const stamp=authStamp();if(!stamp)return;
   const serverCount=arr(data?.films).length;
   if(feedFailed||serverCount<baseRecords.filter(m=>Number.isSafeInteger(m.id)&&!M.isTV(m)).length){try{const observed=await request('/watchlist-availability.json');if(Array.isArray(observed.films)&&Number.isFinite(observed.generatedAt)&&Date.now()-observed.generatedAt>=0&&Date.now()-observed.generatedAt<7*86400000)backup=observed;}catch{}}
   if(feedFailed&&!backup)throw Error('Availability feed unavailable');data||={films:[],registeredMovies:[],services:null};
-  if(backup){const rows=new Map(backup.films.map(m=>[m.id,m]));for(const m of arr(data.films))if(!rows.has(m.id)||m.checkedAt>=rows.get(m.id).checkedAt)rows.set(m.id,m);data={...data,films:[...rows.values()]};}
+  if(backup){const rows=new Map(backup.films.filter(m=>Array.isArray(m.offers)).map(m=>[m.id,{...m,offers:m.offers.map(o=>({...o,link:o.link||m.watchLink||null,source:o.source||(Number.isFinite(o.price)?'JustWatch US store quotes':'TMDB / JustWatch US')}))}]));for(const m of arr(data.films))if(!rows.has(m.id)||m.checkedAt>=rows.get(m.id).checkedAt)rows.set(m.id,m);data={...data,films:[...rows.values()]};}
   state.availabilityBackup=backup?.generatedAt||null;
   if(authStamp()!==stamp||!Array.isArray(data.films))return;
   if(state.services==null&&Array.isArray(data.services))state.services=data.services;
