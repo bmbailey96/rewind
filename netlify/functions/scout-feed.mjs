@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs';
-import { isOwnerSession } from '../lib/owner-session.mjs';
+import { verifyRequestOwner } from '../lib/owner-session.mjs';
 import { timingSafeEqual, createHash } from 'node:crypto';
 // SHA-256 verifier of a randomly generated, high-entropy publisher credential. Never commit the credential itself.
 const PUBLISHER_VERIFIER = 'f80df2cfb9aa008990d5c6c999ddfa18544173c615ba8104eccb273b79c28af4';
@@ -40,6 +40,6 @@ export async function handlerFor(req,{store,writeSecretHash,fetcher=fetch,produc
 export default async (req,context)=>{
  try{
    const production=context?.deploy?.context==='production';
-   return await handlerFor(req,{store:getStore({name:'rewind-scout-private-v1',consistency:'strong'}),writeSecretHash:PUBLISHER_VERIFIER,verifyOwner:isOwnerSession,production});
+   return await handlerFor(req,{store:getStore({name:'rewind-scout-private-v1',consistency:'strong'}),writeSecretHash:PUBLISHER_VERIFIER,verifyOwner:()=>verifyRequestOwner(req,context),production});
  }catch{return reply({error:'Scout storage unavailable'},503);}
 };

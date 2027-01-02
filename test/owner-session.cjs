@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 (async()=>{
- const {isOwnerSession}=await import('../netlify/lib/owner-session.mjs');
+ const {isOwnerSession,verifyRequestOwner}=await import('../netlify/lib/owner-session.mjs');
  const {handlerFor:scout}=await import('../netlify/functions/scout-feed.mjs');
  const {handlerFor:shelf}=await import('../netlify/functions/shelf-feed.mjs');
  const email='owner@example.test',verified={id:'owner',email,confirmedAt:'2026-01-01T00:00:00Z'};
@@ -9,6 +9,11 @@ const assert=require('node:assert/strict');
  assert.equal(await isOwnerSession(async()=>({...verified,confirmedAt:undefined}),email),false);
  assert.equal(await isOwnerSession(async()=>verified,''),false);
  assert.equal(await isOwnerSession(async()=>{throw Error('unavailable')},email),false);
+ const token='abc.def.ghi',cookieReq=new Request('https://bekind-rewind.netlify.app/.netlify/functions/scout-feed',{headers:{cookie:'nf_jwt='+token}});
+ const external={fetcher:async(url,opts)=>{assert.equal(url,'https://bekind-rewind.netlify.app/.netlify/identity/user');assert.equal(opts.headers.Authorization,'Bearer '+token);return new Response(JSON.stringify({id:'owner',email,confirmed_at:'2026-01-01T00:00:00Z'}));},allowed:email};
+ assert.equal(await verifyRequestOwner(cookieReq,null,external),true);
+ assert.equal(await verifyRequestOwner(cookieReq,null,{...external,fetcher:async()=>new Response('',{status:401})}),false);
+ assert.equal(await verifyRequestOwner(cookieReq,null,{...external,fetcher:async()=>new Response(JSON.stringify({id:'owner',email:'outsider@example.test',confirmed_at:'2026-01-01T00:00:00Z'}))}),false);
  const get=new Request('https://bekind-rewind.netlify.app/.netlify/functions/scout-feed');
  const store={get:async()=>null,setJSON:async()=>{throw Error('unexpected write')}};
  assert.equal((await scout(get,{store,verifyOwner:async()=>false})).status,401);
