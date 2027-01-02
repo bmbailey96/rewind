@@ -16,6 +16,9 @@
   let editions = [];
   let limit = pageSize;
   let dealt = new Set();
+  let shuffleOrder = null;
+  const dialog = get('edition-dialog');
+  let opener = null;
   let localArchive, remoteArchive, syncing, lastCheck=0;
 
   function element(tag, text, className) {
@@ -98,7 +101,7 @@
     return row;
   }
 
-  function editionCard(edition) {
+  function editionCard(edition, expanded = false) {
     const card = element('article', '', 'edition-card');
     const image = cover(edition);
     if (image) card.append(image);
@@ -110,16 +113,17 @@
     const details = element('details');
     const count = edition.extras.length;
     details.append(element('summary', count ? count + (count === 1 ? ' extra' : ' extras') + ' · Edition details' : 'Edition details'));
-    details.addEventListener('toggle', () => {
-      if (!details.open || details.children.length > 1) return;
+    const populate = () => {
+      if (details.children.length > 1) return;
       if (edition.detail) details.append(element('p', edition.detail));
       if (edition.libib?.notes && edition.libib.notes !== edition.detail) details.append(element('p', edition.libib.notes));
       if (edition.works.length > 1) details.append(element('p', 'Contains ' + edition.works.join(' · ')));
       if (!count) details.append(element('p', edition.supplementStatus === 'published_no_supplements' ? 'No extras documented for this edition.' : 'No extras indexed for this edition.', 'offer-note'));
       for (const extra of edition.extras) details.append(extraDetails(extra));
-    });
+    };
+    details.addEventListener('toggle', () => {if(details.open)populate();});
     const query = search.value.trim().toLowerCase();
-    if (query && edition.extras.some(extra => extra.title.toLowerCase().includes(query))) details.open = true;
+    if (expanded || (query && edition.extras.some(extra => extra.title.toLowerCase().includes(query)))) {details.open = true;populate();}
     card.append(details);
     return card;
   }
@@ -159,24 +163,54 @@
 
   window.RewindPhysicalShelf = { candidates, suggestionCard, hasEditions: () => editions.length > 0 };
 
+  function pullEdition(edition, trigger) {
+    opener=trigger || document.activeElement;
+    dialog.setAttribute('aria-label',edition.title+' edition details');
+    get('edition-dialog-body').replaceChildren(editionCard(edition,true));
+    if(!dialog.open)dialog.showModal();
+    get('edition-close').focus();
+  }
+
+  function bookcaseTile(edition) {
+    const slot=element('article','','bookcase-slot');
+    const button=element('button','','bookcase-case');
+    button.type='button';
+    button.dataset.format=/VHS/i.test(formatName(edition))?'vhs':/4K/i.test(formatName(edition))?'uhd':/Blu-ray/i.test(formatName(edition))?'bluray':/DVD/i.test(formatName(edition))?'dvd':'other';
+    button.setAttribute('aria-label',edition.title+' · '+formatName(edition)+(edition.ownershipStatus==='archive-only'?' · Archived':''));
+    button.title=edition.title;
+    const title=element('span',edition.title,'bookcase-case-title');
+    const image=cover(edition);
+    if(image){image.alt='';button.append(image);}else button.append(element('span',edition.title,'bookcase-placeholder'));
+    if(image)button.append(title);
+    if(edition.ownershipStatus==='archive-only')button.append(element('span','Archived','bookcase-archive-label'));
+    button.onclick=()=>pullEdition(edition,button);
+    slot.append(button);
+    return slot;
+  }
+
   function matchingEditions() {
     const query = search.value.trim().toLowerCase();
-    return editions.filter(edition =>
+    const matches=editions.filter(edition =>
+      (get('edition-archived').checked || edition.ownershipStatus!=='archive-only') &&
       (!format.value || format.value === formatName(edition)) &&
       (!query || [edition.title, ...edition.works, ...edition.extras.map(extra => extra.title)]
         .some(title => title.toLowerCase().includes(query))));
+    if(shuffleOrder)matches.sort((a,b)=>(shuffleOrder.get(a.id)??Infinity)-(shuffleOrder.get(b.id)??Infinity));
+    return matches;
   }
 
   function render() {
     const matches = matchingEditions();
-    grid.replaceChildren(...matches.slice(0, limit).map(editionCard));
+    grid.replaceChildren(...matches.slice(0, limit).map(bookcaseTile));
     const extraCount = matches.reduce((count, edition) => count + edition.extras.length, 0);
     get('edition-count').textContent = matches.length + ' editions · ' + extraCount + ' indexed extras';
+    if(!matches.length)grid.append(element('p','No matching editions.','bookcase-empty'));
     more.hidden = matches.length <= limit;
   }
 
   function showArchive(rows) {
     editions = rows;
+    shuffleOrder = null;get('edition-shuffle').textContent='SHUFFLE';
     limit = pageSize;
     dealt = new Set();
     format.replaceChildren(new Option('All formats', ''));
@@ -194,9 +228,22 @@
     limit = pageSize;
     render();
   });
+  get('edition-archived').addEventListener('change',()=>{limit=pageSize;render();});
+  get('edition-shuffle').addEventListener('click',()=>{
+    if(shuffleOrder){shuffleOrder=null;get('edition-shuffle').textContent='SHUFFLE';}
+    else{
+      const shuffled=editions.map(e=>e.id);
+      for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+      shuffleOrder=new Map(shuffled.map((id,i)=>[id,i]));get('edition-shuffle').textContent='A–Z';
+    }
+    limit=pageSize;render();
+  });
+  get('edition-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{get('edition-dialog-body').replaceChildren();opener?.focus();});
+  dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
   more.addEventListener('click', () => {
     const matches = matchingEditions();
-    grid.append(...matches.slice(limit, limit + pageSize).map(editionCard));
+    grid.append(...matches.slice(limit, limit + pageSize).map(bookcaseTile));
     limit += pageSize;
     more.hidden = matches.length <= limit;
   });
@@ -258,7 +305,7 @@
   const endpoint='/.netlify/functions/shelf-feed';
   async function refresh(force=false){
     if(syncing)return syncing;
-    if(!force&&Date.now()-lastCheck<180000)return;
+    if(!force&&Date.now()-lastCheck<900000)return;
     let token;try{token=localStorage.getItem('rewind-gh-token');}catch{}
     if(!token){if(!remoteArchive&&!localArchive)status.textContent='Connect Rewind in Settings to load your private shelf.';return;}
     lastCheck=Date.now();
@@ -269,7 +316,7 @@
         const request=async(url)=>{const r=await fetch(url,{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(!r.ok)throw new Error('Shelf connection unavailable ('+r.status+')');return r.json();};
         const manifest=await request(endpoint);
         if(!manifest.snapshot||!Number.isInteger(manifest.parts)||manifest.parts<1||manifest.parts>32)throw new Error('Invalid shelf manifest');
-        if(remoteArchive?.manifest?.snapshot===manifest.snapshot){showCombined();return;}
+        if(remoteArchive?.manifest?.snapshot===manifest.snapshot){status.textContent=manifest.confirmed+' Libib editions · snapshot '+manifest.date+(editions.some(e=>e.ownershipStatus==='archive-only')?' · older archive records retained':'');return;}
         status.textContent='Loading private shelf…';
         const rows=[];
         for(let i=0;i<manifest.parts;i++){
@@ -289,7 +336,7 @@
   }
   file.disabled=true;
   Promise.all([storedArchive(),storedArchive(undefined,'remote')]).then(([local,remote])=>{
-    localArchive=local;remoteArchive=remote;showCombined();
+    localArchive=local;remoteArchive=remote?.manifest?remote:null;showCombined();
   }).catch(()=>{status.textContent='Could not open the saved edition archive in this browser.';}).finally(()=>{
     file.disabled=false;refresh();
   });
@@ -297,3 +344,4 @@
   for(const id of ['gh-connect-btn','gh-sync-now-btn'])get(id)?.addEventListener('click',()=>refresh(true));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 })();
+
