@@ -14,7 +14,7 @@ const turn=()=>new Promise(r=>setTimeout(r,0));
  for(const word of ['Source A','Source B','actual query','Known edition','price','Found edition','inquiry','Not reported'])assert.ok(run.textContent.includes(word),word);
  d.getElementById('scout-search').value='actual query';d.getElementById('scout-search').dispatchEvent(new w.Event('input'));assert.match(run.textContent,/actual query/);assert.match(d.getElementById('scout-leads').textContent,/No matching/);
  w.localStorage.removeItem('rewind-gh-token');w.dispatchEvent(new w.Event('rewind:state'));assert.equal(d.getElementById('scout-content').hidden,true);assert.equal(run.textContent,'');assert.equal(calls,2);dom.window.close();
- const source=read('netlify/functions/scout-feed.mjs').replace("import { getStore } from '@netlify/blobs';",'');const {handlerFor}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+ const source=read('netlify/functions/scout-feed.mjs').replace("import { getStore } from '@netlify/blobs';",'').replace("import { isOwnerSession } from '../lib/owner-session.mjs';",'');const {handlerFor}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
  const {createHash}=require('node:crypto');let record=null;
  const opts={store:{get:async()=>record,setJSON:async(_,v)=>{record=v}},writeSecretHash:createHash('sha256').update('publisher-fixture').digest('hex'),fetcher:async()=>new Response(JSON.stringify({id:153319910,login:'bmbailey96'})),production:true};
  const post=body=>handlerFor(new Request('https://example.test/',{method:'POST',headers:{Authorization:'Bearer publisher-fixture'},body:JSON.stringify(body)}),opts);
