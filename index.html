@@ -112,8 +112,8 @@
     <section id="physical-shelf" hidden>
       <h3>Your physical shelf</h3>
       <div id="edition-shelf">
-        <label class="edition-file">Import edition archive <input id="edition-import" type="file" accept=".json,application/json"></label>
-        <p class="offer-note">Edition archives are saved in this browser.</p>
+        <button id="edition-sync" class="secondary" type="button">REFRESH SHELF</button>
+        <details><summary>Manual edition archive import</summary><label class="edition-file">Import edition archive <input id="edition-import" type="file" accept=".json,application/json"></label><p class="offer-note">Local imports are retained separately from the private Libib snapshot.</p></details>
         <p id="edition-status" class="offer-note" role="status"></p>
         <section id="edition-content" hidden>
           <div class="shelf-tools">
@@ -249,3 +249,4 @@
 <script src="letterboxd-diary.js"></script>
 </body>
 </html>
+
