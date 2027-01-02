@@ -13,6 +13,8 @@ const separate=film(7,'Channel film',[{kind:'subscription',provider:'HBO Max Cha
 const rows=[free,rent,pricey,stale,unknown,tv,future,separate].map(m=>M.classify(m,s));
 assert.deepEqual(rows.map(r=>r.group),['free','rent','wait','check','wait','wait','coming','wait']);
 assert.equal(M.rank(rows,s).length,2);assert.equal(M.rank(rows,s,{premium:true}).length,3);assert.equal(M.classify(film(8,'Library film',[{kind:'free',provider:'Kanopy'}]),s).group,'wait');assert.equal(rows[4].label,'Rental price unknown');
+const oldPremium={...film(80,'Price watch',[{kind:'rent',provider:'Apple TV Store',price:19.99}],{quoteCheckedAt:now-13*3600000}),catalogDiscovery:true,priceTracking:true,rentalHistory:[{at:now-13*3600000,price:19.99,provider:'Apple TV Store'}]};
+const historic=M.classify(oldPremium,s);assert.equal(historic.offers.length,0);assert.equal(historic.historical.price,19.99);assert.equal(M.radarSections([historic],s).monitoring.length,1);assert.equal(M.rank([historic],s,{premium:true}).length,0);
 assert.equal(M.reconcile([free,{...free,id:null}],{},null,null,new Set()).length,1);
 assert.deepEqual(M.curatedExtras([{title:'Shelf film',extras:[{title:'Generic',type:'commentary',verification:'published edition',recommendation_reason:'generic',curated:false},{title:'Confirmed documentary',type:'documentary',verification:'published edition',recommendation_reason:'substantive production history',curated:true},{title:'Unverified',type:'documentary',verification:'conditional',recommendation_reason:'interesting',curated:true}]}],[]).map(x=>x.v.title),['Confirmed documentary']);
 assert.equal(M.shelfMerge(null,{editions:[{id:'a',ownershipStatus:'archive-only'},{id:'b',ownershipStatus:'confirmed'}]}).length,1);

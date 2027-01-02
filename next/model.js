@@ -15,9 +15,10 @@ function reconcile(local,hubState,baseline,catalog,seen){
 }
 function classify(m,{budget,now,today,taste,receipts,services,seen}){
  const tv=isTV(m),owned=!tv&&m.id!=null&&taste.find(x=>x.id===m.id&&x.owned),s=m.availabilitySnapshot||{},releaseDate=watch.upcomingHome(m,s,today),opening=watch.releaseOpening(m,s);
- const fresh=watch.freshSnapshot(m,now),offers=fresh?arr(s.offers).map(o=>o.kind==='subscription'&&Array.isArray(services)?{...o,included:rewind.included(o.provider,services)}:o):[];
+ const recentQuotes=Number.isFinite(s.quoteCheckedAt)&&now-s.quoteCheckedAt>=0&&now-s.quoteCheckedAt<12*3600000;const snapshot=m.catalogDiscovery?{...s,offers:arr(s.offers).filter(o=>!['rent','buy'].includes(o.kind)||!Number.isFinite(o.price)||recentQuotes)}:s;const fresh=watch.freshSnapshot({...m,availabilitySnapshot:snapshot},now),offers=fresh?arr(snapshot.offers).map(o=>o.kind==='subscription'&&Array.isArray(services)?{...o,included:rewind.included(o.provider,services)}:o):[];
  if(owned)offers.unshift(...hub.shelfStatus(owned).offers);
  // TV provider listings do not guarantee a particular season.
+ const history=arr(m.rentalHistory).filter(p=>Number.isFinite(p.at)&&p.at<=now&&Number.isFinite(p.price)&&p.price>=0&&typeof p.provider==='string').sort((a,b)=>a.at-b.at);const historical=history.at(-1);
  const cost=release.cost(offers.filter(o=>!libraryAccess(o)),budget,false),change=fresh?watch.actionable(m,{...s,offers},receipts,budget,now):null;
  let group='check',label='Not checked',offer=null,date=null;
  if(tv){group='wait';label='Series · check season';}
@@ -29,7 +30,7 @@ function classify(m,{budget,now,today,taste,receipts,services,seen}){
  else if(fresh&&['buy','physicalbuy','unknown'].includes(cost.band)){group='wait';label=cost.band==='physicalbuy'?'Disc '+(cost.price!=null?money(cost.price):'price unknown'):cost.band==='buy'?'Buy '+(cost.price!=null?money(cost.price):'price unknown'):'Rental price unknown';offer=cost.offer;}
  else if(fresh){group='wait';const library=offers.find(libraryAccess);label=library?'Library account required':offers.some(o=>o.kind==='subscription')?'Separate subscription':'No offer found';offer=library||null;}
  else if(s.checkedAt)label='Needs fresh check';
- return {m,group,label,offer,offers,fresh,checkedAt:s.checkedAt||null,quoteCheckedAt:s.quoteCheckedAt||null,change,date,rewatch:isSeen(m,seen),tv,releaseDate,opening};
+ return {m,group,label,offer,offers,fresh,history,historical,checkedAt:s.checkedAt||null,quoteCheckedAt:s.quoteCheckedAt||null,change,date,rewatch:isSeen(m,seen),tv,releaseDate,opening};
 }
 function dailyTie(m,date){let h=2166136261;for(const c of String(date||'')+'|'+String(m.id??m.title)){h=Math.imul(h^c.charCodeAt(0),16777619);}return h>>>0;}
 function curatedExtras(editions,taste){const eligible=new Set(['making_of','documentary','commentary','featurette','short_film','archival','interview','alternate_cut','in_universe','video_essay','mockumentary','companion_film','companion_series','bonus_feature','tv_episode','behind_the_scenes','deleted_scenes']);
@@ -72,15 +73,17 @@ function offerGroups(offers){
 function scoutPriceHistory(runs){const map=new Map();for(const r of arr(runs)){for(const c of arr(r.candidates)){const at=c.checked_at||r.finished_at||r.started_at;const match=typeof c.price==='string'&&c.price.trim().match(/^(?:USD\s*|\$)(\d{1,6}(?:\.\d{1,2})?)$/i);const url=safeURL(c.url);if(!c.key||!c.title||!url||!match||!Number.isFinite(Date.parse(at)))continue;const key=c.key+'|'+url;let p=map.get(key);if(!p){p={title:c.title,url,points:[]};map.set(key,p);}const price=Number(match[1]);if(!p.points.some(x=>x.at===at&&x.price===price))p.points.push({at,price});}}
  return [...map.values()].map(p=>({...p,points:p.points.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))})).filter(p=>p.points.length).sort((a,b)=>Date.parse(b.points.at(-1).at)-Date.parse(a.points.at(-1).at));}
 function radarSections(rows,state){
- const now=state.now||Date.now(),today=state.today||new Date(now).toISOString().slice(0,10),sections={changes:[],home:[],theatrical:[],catalog:[],premium:[],waiting:[]};
+ const now=state.now||Date.now(),today=state.today||new Date(now).toISOString().slice(0,10),sections={changes:[],home:[],theatrical:[],catalog:[],premium:[],monitoring:[],waiting:[]};
  for(const r of arr(rows)){if(r.tv)continue;const drop=r.m.priceDrop,validDrop=r.fresh&&drop&&Number.isFinite(drop.from)&&Number.isFinite(drop.to)&&drop.to<drop.from&&Number.isFinite(drop.at)&&drop.at<=now&&now-drop.at<14*86400000&&r.offers.some(o=>o.kind==='rent'&&o.provider===drop.provider&&o.format===drop.format&&o.price===drop.to);
-  if(r.change||validDrop){const c=r.change;const desc=validDrop?'Rent fell from '+money(drop.from)+' to '+money(drop.to):c.text||(c.type==='included'?'Newly included / free':'Price dropped from '+money(c.from)+' to '+money(c.to));sections.changes.push({r,desc,at:c?.at||drop?.at||0});}
+  const ac=r.m.accessChange,validAccess=r.fresh&&ac&&Number.isFinite(ac.at)&&ac.at<=now&&now-ac.at<14*86400000&&r.offers.some(o=>o.provider===ac.provider&&(o.kind==='free'||o.kind==='subscription'&&o.included));
+  if(r.change||validDrop||validAccess){const c=r.change||{};const desc=validDrop?'Rent fell from '+money(drop.from)+' to '+money(drop.to):validAccess?'Now available on '+ac.provider:c.text||(c.type==='included'?'Newly included / free':'Price dropped from '+money(c.from)+' to '+money(c.to));sections.changes.push({r,desc,at:c?.at||drop?.at||ac?.at||0});}
   if(r.releaseDate?.date>today)sections.home.push({r,date:r.releaseDate.date,desc:r.releaseDate.label||'Digital release'});
   if(r.opening?.date>today)sections[r.opening.label==='US theatrical release'?'theatrical':'catalog'].push({r,date:r.opening.date,desc:r.opening.label||'Catalog date'});
   if(r.fresh&&r.group==='wait'&&r.offer?.kind==='rent'&&Number.isFinite(r.offer.price)&&r.offer.price>state.budget)sections.premium.push({r,desc:money(r.offer.price)+' · '+money(r.offer.price-state.budget)+' over target'});
+  else if(r.m.priceTracking&&r.historical&&['check','wait'].includes(r.group))sections.monitoring.push({r,desc:'Last observed '+money(r.historical.price)+' · awaiting a new quote'});
   else if(['check','wait'].includes(r.group)&&!(r.releaseDate?.date>today)&&!(r.opening?.date>today))sections.waiting.push({r,desc:r.label});
  }
- sections.changes.sort((a,b)=>b.at-a.at);for(const k of ['home','theatrical','catalog'])sections[k].sort((a,b)=>a.date.localeCompare(b.date));sections.premium.sort((a,b)=>a.r.offer.price-b.r.offer.price);sections.waiting.sort((a,b)=>a.r.m.title.localeCompare(b.r.m.title));return sections;
+ sections.changes.sort((a,b)=>b.at-a.at);for(const k of ['home','theatrical','catalog'])sections[k].sort((a,b)=>a.date.localeCompare(b.date));sections.premium.sort((a,b)=>a.r.offer.price-b.r.offer.price);sections.monitoring.sort((a,b)=>b.r.historical.at-a.r.historical.at);sections.waiting.sort((a,b)=>a.r.m.title.localeCompare(b.r.m.title));return sections;
 }
 function shelfShape(e){const f=String(e.format||''),details=[e.title,e.detail,e.libib?.notes].filter(Boolean).join(' '),format=/VHS/i.test(f)?'vhs':/4K|UHD/i.test(f)?'uhd':/Blu.?ray/i.test(f)?'bluray':/DVD/i.test(f)?'dvd':'other';const works=arr(e.works).length;const collector=/A24 Collector.s Edition|clothbound|cloth slipcase|leather.grained slipcase/i.test(details);const box=/\bbox ?set\b|\b[3-9]-disc box\b|quadrilogy|[3-9]-movie collection/i.test(details)||works>=3&&!/Book Edit|single disc|triple feature/i.test(details);const steel=/steelbook/i.test(details);const packaging=collector?'collector':steel?'steel':box&&/box|quadrilogy/i.test(details)?'box':works>=3?'multi':'case';return {format,packaging,group:collector||box||works>=3?'sets':format,works};}
 function tasteShelfEvidence(taste,editions){const names=new Set(arr(editions).filter(e=>e.ownershipStatus==='confirmed').flatMap(e=>arr(e.works).length?e.works:[String(e.title||'').replace(/\s*\[(?:DVD|Blu-ray|VHS|4K UHD)\]$/i,'')]).map(norm));const counts=new Map();for(const t of arr(taste))counts.set(norm(t.title),(counts.get(norm(t.title))||0)+1);return arr(taste).map(t=>names.has(norm(t.title))&&counts.get(norm(t.title))===1?{...t,ownedEvidence:true}:t);}
