@@ -45,6 +45,18 @@ function rank(rows,state,{premium=false}={}){
   return {...r,reason,score:(r.change?5:0)+(m.pinned?4:0)+Math.min(14,a.score)+(r.group==='free'?1:0)+(theme?3:0)+Math.min(1.5,(r.m.vote_average||0)/6)-(r.rewatch?8:0)};
  }).sort((a,b)=>b.score-a.score||dailyTie(a.m,state.today)-dailyTie(b.m,state.today));
 }
+function offerGroups(offers){
+ const groups={now:[],rent:[],buy:[],other:[]},seen=new Map();
+ for(const o of arr(offers)){if(!o?.provider||!o.kind)continue;const priced=Number.isFinite(o.price),owned=o.kind==='physical',library=libraryAccess(o),group=owned||!library&&(o.kind==='free'||o.kind==='subscription'&&o.included)?'now':o.kind==='rent'&&priced?'rent':o.kind==='buy'&&priced?'buy':'other';
+ const label=owned?'Your copy':library?'Library account required':o.kind==='free'?'Free'+(o.adSupported?' with ads':''):o.kind==='subscription'?o.included?'Included':'Separate subscription':priced?money(o.price):o.kind==='rent'?'Rental price unchecked':o.kind==='buy'?'Purchase price unchecked':o.kind==='physicalbuy'?'Physical purchase':'Access unverified';
+ const k=group+'|'+norm(o.provider)+(group==='rent'||group==='buy'?'|'+(o.format||''):'');const old=seen.get(k);
+ if(old){if(group==='other'){if(!old.labels.includes(label))old.labels.push(label);if(!old.link&&o.link)old.link=o.link;}else if(priced&&o.price<old.price){Object.assign(old,o,{labels:[label]});}continue;}
+ const row={...o,labels:[label]};seen.set(k,row);groups[group].push(row);}
+ for(const k of ['rent','buy'])groups[k].sort((a,b)=>a.price-b.price||a.provider.localeCompare(b.provider));
+ return groups;
+}
+function scoutPriceHistory(runs){const map=new Map();for(const r of arr(runs)){for(const c of arr(r.candidates)){const at=c.checked_at||r.finished_at||r.started_at;const match=typeof c.price==='string'&&c.price.trim().match(/^(?:USD\s*|\$)(\d{1,6}(?:\.\d{1,2})?)$/i);const url=safeURL(c.url);if(!c.key||!c.title||!url||!match||!Number.isFinite(Date.parse(at)))continue;const key=c.key+'|'+url;let p=map.get(key);if(!p){p={title:c.title,url,points:[]};map.set(key,p);}const price=Number(match[1]);if(!p.points.some(x=>x.at===at&&x.price===price))p.points.push({at,price});}}
+ return [...map.values()].map(p=>({...p,points:p.points.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))})).filter(p=>p.points.length).sort((a,b)=>Date.parse(b.points.at(-1).at)-Date.parse(a.points.at(-1).at));}
 function shelfMerge(local,remote){const a=arr(local?.editions),b=arr(remote?.editions);if(!b.length)return a.filter(e=>e.ownershipStatus!=='archive-only');const by=new Map(a.map(e=>[e.id,e]));return b.filter(e=>e.ownershipStatus==='confirmed').map(e=>{const l=by.get(e.id);if(!l)return e;const extras=new Map([...arr(e.extras),...arr(l.extras)].map(x=>[x.supplement_id,x]));return {...e,...l,title:e.title,ownershipStatus:e.ownershipStatus,works:[...new Set([...arr(e.works),...arr(l.works)])],extras:[...extras.values()],cover:l.cover?.image?l.cover:e.cover};});}
-return {arr,norm,year,key,money,isTV,isSeen,safeURL,libraryAccess,reconcile,classify,rank,shelfMerge,curatedExtras};
+return {arr,norm,year,key,money,isTV,isSeen,safeURL,libraryAccess,reconcile,classify,rank,shelfMerge,curatedExtras,offerGroups,scoutPriceHistory};
 });
