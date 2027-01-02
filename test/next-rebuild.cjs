@@ -15,6 +15,16 @@ assert.deepEqual(rows.map(r=>r.group),['free','rent','wait','check','wait','wait
 assert.equal(M.rank(rows,s).length,2);assert.equal(M.rank(rows,s,{premium:true}).length,3);assert.equal(M.classify(film(8,'Library film',[{kind:'free',provider:'Kanopy'}]),s).group,'wait');assert.equal(rows[4].label,'Rental price unknown');
 const oldPremium={...film(80,'Price watch',[{kind:'rent',provider:'Apple TV Store',price:19.99}],{quoteCheckedAt:now-13*3600000}),catalogDiscovery:true,priceTracking:true,rentalHistory:[{at:now-13*3600000,price:19.99,provider:'Apple TV Store'}]};
 const historic=M.classify(oldPremium,s);assert.equal(historic.offers.length,0);assert.equal(historic.historical.price,19.99);assert.equal(M.radarSections([historic],s).monitoring.length,1);assert.equal(M.rank([historic],s,{premium:true}).length,0);
+// Historical quote from a dated fallback survives a provider refresh without a price.
+const previouslyQuoted={...film(81,'Tracked without history',[{kind:'rent',provider:'Apple TV Store',price:19.99}],{quoteCheckedAt:now-13*3600000}),catalogDiscovery:true};
+const verifiedLater={id:81,title:'Tracked without history',catalogDiscovery:true,availabilitySnapshot:{checkedAt:now+1,offers:[]}};
+const carried=M.mergeDiscovery(previouslyQuoted,verifiedLater,now+2),carriedRow=M.classify(carried,{...s,now:now+2});
+assert.equal(carriedRow.historical.price,19.99);assert.equal(carriedRow.offers.length,0);assert.equal(M.radarSections([carriedRow],{...s,now:now+2}).monitoring.length,1);
+assert.equal(M.rank([carriedRow],s,{premium:true}).length,0);
+assert.equal(M.rank([carriedRow],s,{monitoring:true}).length,1);
+const interestMerged=M.mergeDiscovery({...previouslyQuoted,interest:true,editorialReason:'Explicit interest'},verifiedLater,now+2);assert.equal(interestMerged.interest,true);assert.equal(interestMerged.editorialReason,'Explicit interest');
+const higherFit={...rows[2],score:19},lowerFit={...rows[2],score:3,offer:{...rows[2].offer,price:9.99}};
+assert.equal(M.radarSections([lowerFit,higherFit],s).premium[0].r.score,19);
 assert.equal(M.reconcile([free,{...free,id:null}],{},null,null,new Set()).length,1);
 assert.deepEqual(M.curatedExtras([{title:'Shelf film',extras:[{title:'Generic',type:'commentary',verification:'published edition',recommendation_reason:'generic',curated:false},{title:'Confirmed documentary',type:'documentary',verification:'published edition',recommendation_reason:'substantive production history',curated:true},{title:'Unverified',type:'documentary',verification:'conditional',recommendation_reason:'interesting',curated:true}]}],[]).map(x=>x.v.title),['Confirmed documentary']);
 assert.equal(M.shelfMerge(null,{editions:[{id:'a',ownershipStatus:'archive-only'},{id:'b',ownershipStatus:'confirmed'}]}).length,1);
