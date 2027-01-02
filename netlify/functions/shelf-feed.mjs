@@ -1,0 +1,52 @@
+import { getStore } from '@netlify/blobs';
+import { timingSafeEqual, createHash } from 'node:crypto';
+const HASH='f80df2cfb9aa008990d5c6c999ddfa18544173c615ba8104eccb273b79c28af4';
+const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store, max-age=0','x-content-type-options':'nosniff','vary':'Authorization'};
+const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
+const snapshotValid=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}-[a-f0-9]{16}$/.test(s);
+const partValid=p=>Number.isInteger(p)&&p>=0&&p<32;
+const rowValid=e=>e&&typeof e.id==='string'&&typeof e.title==='string'&&Array.isArray(e.works)&&Array.isArray(e.extras);
+const get=(store,key)=>store.get(key,{type:'json',consistency:'strong'});
+const key=(s,p)=>'snapshots/'+s+'/part-'+p;
+export async function handlerFor(req,{store,fetcher=fetch,production=true,hash=HASH}){
+ const token=req.headers.get('authorization')?.match(/^Bearer ([^\s]+)$/i)?.[1]||'';
+ if(!['GET','POST'].includes(req.method))return reply({error:'Method not allowed'},405);
+ if(!token)return reply({error:'Authentication required'},401);
+ try{
+  if(req.method==='GET'){
+   let identity;
+   try{const res=await fetcher('https://api.github.com/user',{headers:{authorization:'Bearer '+token,accept:'application/vnd.github+json','user-agent':'Rewind-Shelf'},redirect:'error',signal:AbortSignal.timeout(8000)});if(!res.ok)return reply({error:'GitHub connection needs attention'},401);identity=await res.json();}catch{return reply({error:'GitHub verification unavailable'},503);}
+   if(String(identity.id)!=='153319910'||identity.login?.toLowerCase()!=='bmbailey96')return reply({error:'Not authorized'},403);
+   const manifest=await get(store,'manifest');
+   if(!manifest)return reply({error:'No shelf published yet'},404);
+   const params=new URL(req.url).searchParams;
+   if(!params.has('part'))return reply(manifest);
+   const p=Number(params.get('part'));
+   if(!partValid(p)||p>=manifest.parts||params.get('snapshot')!==manifest.snapshot)return reply({error:'Snapshot changed; reload'},409);
+   const body=await get(store,key(manifest.snapshot,p));
+   return body?reply(body):reply({error:'Part unavailable'},503);
+  }
+  if(!production||!timingSafeEqual(Buffer.from(createHash('sha256').update(token).digest('hex')),Buffer.from(hash)))return reply({error:'Not authorized'},403);
+  let body;try{const raw=await req.text();if(Buffer.byteLength(raw)>2500000)return reply({error:'Part too large'},413);body=JSON.parse(raw);}catch{return reply({error:'Invalid JSON'},400);}
+  if(!snapshotValid(body?.snapshot))return reply({error:'Invalid snapshot'},400);
+  const existing=await get(store,'manifest');
+  if(existing?.snapshot===body.snapshot&&body.part!==undefined)return reply({error:'Published parts are immutable'},409);
+  if(body.part!==undefined){
+   if(!partValid(body.part)||!Array.isArray(body.editions)||!body.editions.length||!body.editions.every(rowValid))return reply({error:'Invalid part'},400);
+   await store.setJSON(key(body.snapshot,body.part),body);
+   return reply({ok:true,part:body.part,count:body.editions.length});
+  }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(body.date)||!body.snapshot.startsWith(body.date)||!Number.isInteger(body.parts)||body.parts<1||body.parts>32||!Number.isInteger(body.count)||!Number.isInteger(body.confirmed))return reply({error:'Invalid manifest'},400);
+  if(existing&&existing.date>body.date)return reply({error:'Older snapshot'},409);
+  const ids=new Set();let confirmed=0;
+  for(let i=0;i<body.parts;i++){
+   const part=await get(store,key(body.snapshot,i));
+   if(!part||part.snapshot!==body.snapshot||part.part!==i||!Array.isArray(part.editions))return reply({error:'Missing part '+i},409);
+   for(const e of part.editions){if(!rowValid(e)||ids.has(e.id))return reply({error:'Invalid or duplicate record'},400);ids.add(e.id);if(e.ownershipStatus==='confirmed')confirmed++;}
+  }
+  if(ids.size!==body.count||confirmed!==body.confirmed)return reply({error:'Count mismatch'},400);
+  await store.setJSON('manifest',body);
+  return reply({ok:true,count:ids.size,confirmed,parts:body.parts});
+ }catch{return reply({error:'Shelf storage unavailable'},503);}
+}
+export default async(req,context)=>handlerFor(req,{store:getStore({name:'rewind-shelf-private-v1',consistency:'strong'}),production:context?.deploy?.context==='production'});
