@@ -5,6 +5,7 @@ const LetterboxdDiary=(()=>{
  async function sync(manual=false){
   if(pending)return pending;const status=by('letterboxd-diary-status'),toggle=by('letterboxd-diary-auto');toggle.checked=hubState.letterboxdAuto!==false;
   if(!manual&&!toggle.checked){status.textContent='Automatic diary imports paused. Your existing records are retained.';return;}
+  lastCheck=Date.now();
   status.textContent='Checking your public Letterboxd diary…';by('letterboxd-diary-check').disabled=true;
   pending=(async()=>{await Hub.loadTasteBaseline();const r=await fetch('/.netlify/functions/letterboxd-diary',{cache:'no-cache'});if(!r.ok)throw Error();const feed=await r.json();if(!Array.isArray(feed.records)||!feed.connected)throw Error();const receipts=new Map((hubState.letterboxdEntries||[]).map(r=>[r.id,r.fingerprint])),groups=new Map();
    for(const row of feed.records){if(!groups.has(row.id))groups.set(row.id,[]);groups.get(row.id).push(row);}

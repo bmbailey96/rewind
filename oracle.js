@@ -45,6 +45,7 @@
   row('Physical shelf',movie.archiveExtra?'Curated disc extra':'Owned edition',points,
    movie.archiveExtra?'This extra was individually selected for your physical-media recommendations.':'You already own a playable edition.','taste');
   taste+=points;
+  if(movie.archiveConnection?.score>0){const matched=movie.archiveConnection;row('Shelf work affinity',matched.title,matched.score,'Exact title of a work contained in the edition matches a unique positive record; rating, favorite and repeat evidence, not edition identity.','taste');taste+=matched.score;}
  }
  if(movie.oracleRewatch){const affection=Math.min(6,(Number(movie.rating)>=4.5?4:0)+(movie.owned?1:0)+(movie.favorite?1:0)+(movie.rewatches>=2?2:0));row('Known affection',movie.rating!=null?movie.rating+'/5':movie.owned?'Your physical copy':'Explicit favorite / repeat viewing',affection,'Only positive ratings, ownership, favorites, or repeat viewing support a rewatch.','taste');row('Prefer a new film','New films preferred',-4,'A watched film must overcome this four-point preference for a new film.','taste');taste+=affection-4;}
  const occasions=typeof OccasionModel!=='undefined'?OccasionModel.matches(movie,context?.occasions,at):[];row('Film calendar',occasions.map(e=>e.title+' · '+e.label).join('; ')||'No film-specific occasion today',occasions.length?.20:0,'A matching first-release anniversary, verified director birthday, or relevant film-culture day earns 0.20 within the existing context cap. Unrelated occasions do not count.');
