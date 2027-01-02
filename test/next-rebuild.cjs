@@ -3,6 +3,8 @@ const M=require('../next/model.js')({watch:require('../watchlist-model.js'),rele
 const discoveryRows=[{m:{id:1,interest:true},score:100,strongFit:true,fitKind:'interest',origin:'saved'},{m:{id:2},score:12,strongFit:true,fitKind:'horror',origin:'saved'},{m:{id:3},score:11,strongFit:true,fitKind:'animation',origin:'saved'},{m:{id:4},score:9,strongFit:true,fitKind:'world',origin:'discovery'}];
 assert.ok(M.diversePicks(discoveryRows,3,{discoveryDiversity:true}).slice(0,3).some(r=>r.m.id===4));
 assert.ok(!M.diversePicks([...discoveryRows.slice(0,3),{...discoveryRows[3],strongFit:false,score:1}],3,{discoveryDiversity:true}).slice(0,3).some(r=>r.m.id===4));
+const mediumRows=[{m:{title:'First animation',genre_ids:[16]},score:20,recommended:true,strongFit:true,fitKind:'form'},{m:{title:'Second animation',genre_ids:[16]},score:19,recommended:true,strongFit:true,fitKind:'handmade'},{m:{title:'Third animation',genre_ids:[16]},score:18,recommended:true,strongFit:true,fitKind:'world'},{m:{title:'Live-action alternative',genre_ids:[27]},score:16,recommended:true,strongFit:true,fitKind:'horror'}];
+assert.ok(M.tonightPicks(mediumRows).slice(0,3).some(r=>r.m.title==='Live-action alternative'));
 const now=Date.now(),s={now,today:'2027-01-01',budget:7.99,taste:[],receipts:[],services:['HBO Max'],seen:new Set(),feedback:[]};
 const film=(id,title,offers,more={})=>({id,title,release_date:'1999-01-01',availabilitySnapshot:{offers,checkedAt:now,quoteCheckedAt:now,...more}});
 const free=film(1,'Included film',[{kind:'subscription',provider:'HBO Max',included:true}]);

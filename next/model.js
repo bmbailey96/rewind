@@ -101,7 +101,22 @@ function rank(rows,state,{premium=false,future=false,monitoring=false}={}){
   return {...r,reason,score,quality,recommended,fitKind:concrete[0]?.key||(worldFit?'world':linked?'connection':editorial?'editorial':'tentative'),strongFit:recommended};
  }).sort((a,b)=>Number(b.recommended)-Number(a.recommended)||b.score-a.score||b.quality-a.quality||String(a.m.title).localeCompare(String(b.m.title)));
 }
-function tonightPicks(rows,options={}){return diversePicks(rows.filter(r=>r.recommended===true),3,options);}
+function tonightPicks(rows,options={}){
+ const ranked=diversePicks(rows.filter(r=>r.recommended===true),3,options),first=ranked.slice(0,3),rest=ranked.slice(3);
+ const protectedPick=r=>r.m.interest||r.m.pinned||r.change;
+ const animation=r=>arr(r.m.genre_ids).includes(16)||hub.features(r.m).genres.includes('Animation');
+ const directors=r=>hub.features(r.m).directors;
+ // Avoid three films of one medium or repeated filmmakers when another
+ // equally credible choice is available. Explicit priorities stay put.
+ for(let i=first.length-1;i>0;i--){
+  const current=first[i];if(protectedPick(current))continue;
+  const previous=first.slice(0,i),repeated=directors(current).some(d=>previous.some(r=>directors(r).includes(d))),allAnimated=first.length===3&&first.every(animation);
+  if(!repeated&&!allAnimated)continue;
+  const j=rest.findIndex(r=>r.score>=current.score-6&&(!allAnimated||!animation(r))&&!directors(r).some(d=>first.some((x,k)=>k!==i&&directors(x).includes(d))));
+  if(j>=0){first[i]=rest[j];rest[j]=current;}
+ }
+ return [...first,...rest.sort((a,b)=>b.score-a.score||b.quality-a.quality||String(a.m.title).localeCompare(String(b.m.title)))];
+}
 function diversePicks(rows,limit=3,{eraDiversity=false,discoveryDiversity=false,currentYear=new Date().getFullYear()}={}){const first=[],used=new Set();for(const r of rows){if(first.length>=limit)break;if(r.score<(rows[0]?.score||0)-4||!r.strongFit&&rows[0]?.strongFit)continue;if(!used.has(r.fitKind)){first.push(r);used.add(r.fitKind);}}for(const r of rows)if(first.length<limit&&!first.includes(r))first.push(r);if(eraDiversity&&first.length>=3&&first.every(r=>Number(year(r.m))>=currentYear-4)){const earlier=rows.find(r=>r.strongFit&&Number(year(r.m))>0&&Number(year(r.m))<currentYear-4&&r.score>=first[0].score-6&&!first.includes(r));if(earlier&&!first[2].m.interest&&!first[2].change)first[2]=earlier;}
  // A strong unsaved discovery earns a slot even when a high-scoring anticipation
  // would otherwise make the slate entirely familiar. Never promote a weak title merely to fill a slot.
