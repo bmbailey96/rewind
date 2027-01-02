@@ -22,6 +22,13 @@ export async function handlerFor(req,{store,fetcher=fetch,production=true,hash=H
    const manifest=await get(store,'manifest');
    if(!manifest)return reply({error:'No shelf published yet'},404);
    const params=new URL(req.url).searchParams;
+   if(params.get('summary')==='1'){
+    if(!Number.isInteger(manifest.parts)||manifest.parts<1||manifest.parts>32)return reply({error:'Invalid shelf snapshot'},503);
+    const editions=[],ids=new Set();
+    for(let n=0;n<manifest.parts;n++){const part=await get(store,key(manifest.snapshot,n));if(!part||part.snapshot!==manifest.snapshot||part.part!==n||!Array.isArray(part.editions))return reply({error:'Incomplete shelf snapshot'},503);for(const e of part.editions){if(!rowValid(e)||ids.has(e.id))return reply({error:'Invalid shelf snapshot'},503);ids.add(e.id);if(e.ownershipStatus==='confirmed')editions.push({id:e.id,title:e.title,format:e.format||null,works:e.works,ownershipStatus:'confirmed'});}}
+    if(ids.size!==manifest.count||editions.length!==manifest.confirmed)return reply({error:'Shelf count mismatch'},503);
+    return reply({date:manifest.date,snapshot:manifest.snapshot,editions});
+   }
    if(!params.has('part'))return reply(manifest);
    const p=Number(params.get('part'));
    if(!partValid(p)||p>=manifest.parts||params.get('snapshot')!==manifest.snapshot)return reply({error:'Snapshot changed; reload'},409);
