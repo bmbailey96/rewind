@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="media.css">
 <link rel="stylesheet" href="/media-nav.css">
 <link rel="stylesheet" href="physical-shelf.css">
+<link rel="stylesheet" href="/scout/scout.css">
 </head>
 <body>
 <script src="startup.js"></script>
@@ -36,6 +37,7 @@
     <button class="tab-btn" data-tab="upcoming">CALENDAR</button>
     <button class="tab-btn" data-tab="tv" hidden>TV</button>
     <button class="tab-btn" data-tab="import">SETTINGS</button>
+    <button class="tab-btn rewind-destination" data-tab="scout">Scout</button>
   </nav>
 </header>
 
@@ -223,6 +225,22 @@
     <details class="maintenance-controls"><summary>Watchlist maintenance</summary><p id="dismissed-count"></p><button id="restore-dismissed" class="secondary" hidden>RESTORE PASSED-OVER FILMS</button><p>Remove watchlist films released more than a year ago. Nothing is cleared automatically.</p><button id="prune-btn" class="secondary">CLEAR OLDER FILMS</button></details>
   </section>
 
+  <section id="tab-scout" class="tab-panel">
+    <div class="panel-head"><h2>Scout</h2><button id="scout-refresh" type="button" class="secondary">Refresh</button></div>
+    <p id="scout-status" role="status" class="scout-note">Open Scout to load your private activity.</p>
+    <div id="scout-connection" hidden><p>Use your existing Rewind connection to view private Scout activity.</p><button id="scout-connect" type="button">Open Settings</button></div>
+    <div id="scout-content" hidden>
+      <div id="scout-stats" class="scout-stats"></div>
+      <p id="scout-coverage" class="scout-note"></p>
+      <input id="scout-search" type="search" placeholder="Search findings, sources and decisions" aria-label="Search all Scout activity">
+      <section class="scout-section"><h3>Findings and follow-ups</h3><div id="scout-leads"></div><button id="scout-more-leads" class="secondary" hidden>Show more findings</button></section>
+      <section class="scout-section" id="scout-deadline-section"><h3>Deadlines</h3><div id="scout-deadlines"></div><button id="scout-more-deadlines" class="secondary" hidden>Show more deadlines</button></section>
+      <section class="scout-section"><h3>Activity</h3><div id="scout-runs"></div><button id="scout-more-runs" class="secondary" hidden>Show older runs</button></section>
+      <details class="scout-maintenance"><summary>Import an earlier run log</summary><p class="scout-note">Optional fallback. This does not publish or replace cloud data.</p><input id="scout-import" type="file" accept=".json,.jsonl,text/plain,application/json"></details>
+      <p class="scout-note">Counts reflect reported observations, not exhaustive market coverage. Exact ChatGPT allowance and tokens are shown only if reported.</p>
+    </div>
+    <details id="scout-offline-import" hidden><summary>Open a saved run log</summary><input id="scout-offline-file" type="file" accept=".json,.jsonl,text/plain,application/json"></details>
+  </section>
 </main>
 
 <dialog id="watched-dialog"><p id="return-stamp" class="return-stamp"></p><h2>Seen it.</h2><p id="watched-film-name"></p><p>Want to leave a rating on Letterboxd?</p><div class="card-actions"><a id="watched-letterboxd" class="watch-link" target="_blank" rel="noopener">OPEN LETTERBOXD</a><button id="watched-undo" class="secondary">UNDO WATCHED</button><button id="watched-close" class="secondary">DONE</button></div><p class="offer-note">Rewind records this locally. You choose whether to log or rate it on Letterboxd.</p></dialog>
@@ -253,6 +271,7 @@
 <script src="physical-shelf.js"></script>
 <script src="static-experience.js"></script>
 <script src="flow.js"></script>
+<script src="/scout/scout.js"></script>
 <script src="movie-news.js"></script>
 
 <script src="calendar-export-model.js"></script>
