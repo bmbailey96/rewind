@@ -486,9 +486,10 @@ $('feedback-weak').disabled=!currentPick?.fit?.connection;renderAsides();}
   panel.append(node('h3','Your connection','settings-section-title'));
   const connection=appendGroup(panel,'Sync Across Devices','Rewind account & sync');
   if(connection)connection.open=true;
+  try{$('gh-setup').open=!localStorage.getItem('rewind-gh-token');}catch{$('gh-setup').open=true;}
   panel.append(node('h3','Automatic sources','settings-section-title'));
   const sources=node('div',null,'import-block');
-  sources.append(node('p','Letterboxd diary syncs automatically. Your private Libib snapshot and Scout Room use the same Rewind connection. No second login or upload.','import-note'));
+  sources.append(node('p','Letterboxd diary syncs automatically. Your private Libib snapshot and Scout Room use the same Rewind connection. No second login or upload in Rewind.','import-note'));
   const sourceStatus=node('p',null,'offer-note');sources.append(sourceStatus);
   const scout=node('a','Open Scout Room');scout.href='/scout/';sources.append(scout);
   const updateSources=()=>{sourceStatus.textContent=$('edition-status')?.textContent||'Physical shelf: waiting for connection.';};
