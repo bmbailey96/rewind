@@ -84,7 +84,7 @@ const wait=()=>new Promise(r=>setTimeout(r,100));
  assert.equal(w.document.querySelector('[data-find-mode=oracle]').getAttribute('aria-pressed'),'true');
  w.document.querySelector('[data-tab=watchlist]').click();
  await w.eval('renderWatchlist()');
- assert.ok([...w.document.querySelectorAll('#tab-import>.settings-group>summary')].some(s=>s.textContent==='Taste & physical shelf'));assert.ok(w.document.getElementById('gh-connect-btn').closest('details.settings-group'));
+ const manual=[...w.document.querySelectorAll('#tab-import>.settings-group')].find(g=>g.querySelector('summary').textContent==='Manual imports, exports & advanced');assert.ok(manual);assert.equal(manual.open,false);assert.ok([...manual.querySelectorAll('.settings-group>summary')].some(s=>s.textContent==='Taste & physical shelf'));assert.ok(w.document.getElementById('gh-connect-btn').closest('details.settings-group'));assert.ok(w.document.getElementById('gh-sync-now-btn').closest('details.settings-group').open);w.document.getElementById('discover-import-watchlist').click();assert.equal(manual.open,true);assert.equal(w.document.getElementById('import-watchlist').closest('details').open,true);w.document.querySelector('[data-tab=watchlist]').click();
 
  assert.match(w.document.getElementById('watch-now-grid').textContent,/Included Movie/);assert.match(w.document.getElementById('paid-grid').textContent,/Coyote/);assert.match(w.document.getElementById('waiting-grid').textContent,/The Cycle/);
  const decorated=w.document.querySelector('#paid-grid .rental-card[data-movie-id="1204680"]');
