@@ -16,6 +16,11 @@ assert.equal(M.rank(rows,s).length,2);assert.equal(M.rank(rows,s,{premium:true})
 assert.equal(M.reconcile([free,{...free,id:null}],{},null,null,new Set()).length,1);
 assert.deepEqual(M.curatedExtras([{title:'Shelf film',extras:[{title:'Generic',type:'commentary',verification:'published edition',recommendation_reason:'generic',curated:false},{title:'Confirmed documentary',type:'documentary',verification:'published edition',recommendation_reason:'substantive production history',curated:true},{title:'Unverified',type:'documentary',verification:'conditional',recommendation_reason:'interesting',curated:true}]}],[]).map(x=>x.v.title),['Confirmed documentary']);
 assert.equal(M.shelfMerge(null,{editions:[{id:'a',ownershipStatus:'archive-only'},{id:'b',ownershipStatus:'confirmed'}]}).length,1);
+const groups=M.offerGroups([{provider:'Tubi',kind:'free',adSupported:true},{provider:'Apple TV Store',kind:'rent',price:null},{provider:'Apple TV Store',kind:'buy',price:null},{provider:'Apple TV Store',kind:'rent',price:3.99,format:'HD'},{provider:'Apple TV Store',kind:'rent',price:5.99,format:'HD'},{provider:'Kanopy',kind:'free'}]);
+assert.equal(groups.now.length,1);assert.equal(groups.rent.length,1);assert.equal(groups.rent[0].price,3.99);assert.equal(groups.other.length,2);assert.equal(groups.other[0].labels.length,2);
+const candidate=(price,checked_at,key='edition-one')=>({key,title:'Exact edition',url:'https://example.com/listing',price,checked_at});
+const priceRuns=[{candidates:[candidate('$20','2027-01-01T00:00:00Z'),candidate('$15','2027-01-02T00:00:00Z'),candidate('$200 delivered','2027-01-02T00:00:00Z'),candidate('$15','2027-01-02T00:00:00Z'),candidate('$4','2027-01-02T00:00:00Z','different-edition')]}];
+assert.deepEqual(M.scoutPriceHistory(priceRuns).find(p=>p.points.length===2).points.map(p=>p.price),[20,15]);assert.equal(M.scoutPriceHistory(priceRuns).length,2);
 const root=__dirname+'/../',read=p=>fs.readFileSync(root+p,'utf8');
 (async()=>{const dom=new JSDOM(read('next/index.html'),{url:'https://bekind-rewind.netlify.app/next/',runScripts:'outside-only'}),w=dom.window;
  w.scrollTo=()=>{};w.localStorage.setItem('rewind-watchlist-v1',JSON.stringify([free,rent,pricey,stale,unknown,tv,future,separate]));w.localStorage.setItem('rewind-services-v1','["HBO Max"]');
