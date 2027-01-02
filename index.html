@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="tv.css">
 <link rel="stylesheet" href="media.css">
 <link rel="stylesheet" href="/media-nav.css">
+<link rel="stylesheet" href="physical-shelf.css">
 </head>
 <body>
 <script src="startup.js"></script>
@@ -54,7 +55,7 @@
       <h2>Watchlist</h2>
       <span class="count-stamp" id="watchlist-count">0 titles</span>
     </div>
-    <p style="margin:0 0 8px;text-align:right"><a href="/scout/" class="text-action" style="font-size:.8rem">Scout Room ↗</a></p>
+    
     <section id="storage-recovery" class="storage-recovery" role="alert" hidden><p id="storage-status" class="storage-status" hidden></p><div class="storage-actions"><button id="storage-backup" type="button" class="secondary" hidden>Download backup</button><button id="storage-retry" type="button" class="secondary" hidden>Retry save</button></div></section>
     <div class="counter-welcome"><div><p class="welcome-kicker">WHAT TO WATCH</p><p>You picked the films. We’ll check the counter.</p></div><button id="choose-tonight">HELP ME CHOOSE</button></div>
     <div class="media-type-filters" role="group" aria-label="Collection type"><button type="button" data-media-filter="all" aria-pressed="true">Movies + TV</button><button type="button" data-media-filter="movie" aria-pressed="false">Movies</button><button type="button" data-media-filter="tv" aria-pressed="false">TV shows</button></div>
@@ -100,7 +101,7 @@
     <div class="hub-mode-buttons" aria-label="Find a film"><button data-find-mode="shelf" aria-pressed="true">BROWSE</button><button data-find-mode="oracle" aria-pressed="false">ORACLE</button><button data-find-mode="roulette" aria-pressed="false">MY WATCHLIST</button><button data-find-mode="news" aria-pressed="false">NEWS</button><button data-find-mode="physical" aria-pressed="false">MY SHELF</button></div>
     <div id="discovery-stages" class="discovery-stages" aria-label="Browse release stage"><button data-discovery-stage="recent" aria-pressed="true">New releases</button><button data-discovery-stage="coming" aria-pressed="false">Coming soon</button><button data-discovery-stage="circuit" aria-pressed="false">Beyond the multiplex</button></div>
     <div id="discovery-guide" class="discovery-guide"><h3 id="discovery-stage-title">New releases</h3><p id="discovery-stage-note">Recent US theatrical releases. Viewing options are checked separately.</p></div>
-    <section id="hub-picker" hidden><h3 id="picker-heading"></h3><p id="picker-intro"></p><details id="picker-priorities" class="inline-options"><summary>Pick preferences</summary><label>Selection<select id="picker-order"><option value="smart">Pins & new arrivals first</option><option value="shuffle">Pure shuffle</option></select></label></details><div class="picker-controls"><label>Watch from<select id="picker-cost"><option value="any">Any film · check viewing separately</option><option value="budget">Verified within my budget</option><option value="included">Verified included / free</option><option value="physical" hidden>My physical shelf</option></select></label></div><label id="set-aside-duration-label" class="aside-duration" hidden>Set aside for<select id="set-aside-duration"><option value="visit">This visit</option><option value="week">One week</option><option value="price">Until a cheaper rental</option><option value="forever">Indefinitely</option></select></label><div class="picker-actions"><button id="pick-film">PICK A FILM</button><button id="pick-again" class="secondary" hidden>PICK ANOTHER</button><div id="picker-more" class="pick-secondary" hidden><button id="banish-pick" class="secondary" hidden>SET ASIDE THIS VISIT</button><button id="undo-banish" class="secondary" hidden>UNDO SET ASIDE</button></div></div><details id="picker-feedback" class="picker-feedback" hidden><summary>Wrong pick?</summary><button id="feedback-seen" class="secondary">ALREADY SEEN</button><button id="feedback-familiar" class="secondary">TOO FAMILIAR</button><button id="feedback-tonight" class="secondary">WRONG TONIGHT</button><button id="feedback-weak" class="secondary">WEAK CONNECTION</button></details><details class="aside-management"><summary>Set-aside films & corrections</summary><div id="set-aside-records"></div></details><p id="picker-status" role="status"></p><div id="picker-results" class="card-row wrap"></div></section>
+    <section id="hub-picker" hidden><h3 id="picker-heading"></h3><p id="picker-intro"></p><details id="picker-priorities" class="inline-options"><summary>Pick preferences</summary><label>Selection<select id="picker-order"><option value="smart">Pins & new arrivals first</option><option value="shuffle">Pure shuffle</option></select></label></details><div class="picker-controls"><label>Watch from<select id="picker-cost"><option value="any">Any film · check viewing separately</option><option value="budget" selected>Verified within my budget</option><option value="included">Verified included / free</option><option value="physical" hidden>My physical shelf</option></select></label></div><label id="set-aside-duration-label" class="aside-duration" hidden>Set aside for<select id="set-aside-duration"><option value="visit">This visit</option><option value="week">One week</option><option value="price">Until a cheaper rental</option><option value="forever">Indefinitely</option></select></label><div class="picker-actions"><button id="pick-film">PICK A FILM</button><button id="pick-again" class="secondary" hidden>PICK ANOTHER</button><div id="picker-more" class="pick-secondary" hidden><button id="banish-pick" class="secondary" hidden>SET ASIDE THIS VISIT</button><button id="undo-banish" class="secondary" hidden>UNDO SET ASIDE</button></div></div><details id="picker-feedback" class="picker-feedback" hidden><summary>Wrong pick?</summary><button id="feedback-seen" class="secondary">ALREADY SEEN</button><button id="feedback-familiar" class="secondary">TOO FAMILIAR</button><button id="feedback-tonight" class="secondary">WRONG TONIGHT</button><button id="feedback-weak" class="secondary">WEAK CONNECTION</button></details><details class="aside-management"><summary>Set-aside films & corrections</summary><div id="set-aside-records"></div></details><p id="picker-status" role="status"></p><div id="picker-results" class="card-row wrap"></div></section>
     <section id="movie-news-panel" hidden aria-labelledby="movie-news-heading">
       <div class="movie-news-heading"><div><h3 id="movie-news-heading">The clippings</h3></div><button id="movie-news-refresh" class="text-action">Refresh</button></div>
       <p class="movie-news-intro">Film and TV announcements, casting, filming, limited series, and rumors wearing a name tag. Track them before there’s a release date.</p>
@@ -112,19 +113,30 @@
     <section id="physical-shelf" hidden>
       <h3>Your physical shelf</h3>
       <div id="edition-shelf">
-        <button id="edition-sync" class="secondary" type="button">REFRESH SHELF</button>
-        <details><summary>Manual edition archive import</summary><label class="edition-file">Import edition archive <input id="edition-import" type="file" accept=".json,application/json"></label><p class="offer-note">Local imports are retained separately from the private Libib snapshot.</p></details>
         <p id="edition-status" class="offer-note" role="status"></p>
+        <details id="edition-manage" class="edition-import-drawer"><summary>Manage shelf</summary>
+          <button id="edition-sync" class="secondary" type="button">REFRESH SHELF</button>
+          <label class="edition-file">Manual edition archive import <input id="edition-import" type="file" accept=".json,application/json"></label>
+          <p class="offer-note">Local imports are retained separately from the private Libib snapshot.</p>
+          <label class="bookcase-archive-toggle"><input id="edition-archived" type="checkbox"> Include archived editions</label>
+        </details>
         <section id="edition-content" hidden>
           <div class="shelf-tools">
             <label>Find a release or extra <input type="search" id="edition-search"></label>
             <label>Format <select id="edition-format"></select></label>
+          </div>
+          <div class="bookcase-actions">
+            <button id="edition-shuffle" class="secondary" type="button">SHUFFLE</button>
             <button id="edition-extra-pick" class="secondary" type="button">PICK AN EXTRA</button>
           </div>
           <div id="edition-pick-result" aria-live="polite"></div>
           <p id="edition-count" role="status" class="offer-note"></p>
-          <div id="edition-grid" class="edition-grid"></div>
+          <div id="edition-grid" class="edition-grid" data-bookcase-view="front"></div>
           <button id="edition-more" class="btn-more" type="button" hidden>MORE EDITIONS</button>
+          <dialog id="edition-dialog" class="bookcase-dialog" aria-label="Edition details">
+            <div class="bookcase-dialog-head"><button type="button" id="edition-close" class="secondary">PUT BACK</button></div>
+            <div id="edition-dialog-body"></div>
+          </dialog>
         </section>
       </div>
       <details id="edition-legacy" open><summary>Owned films from CSV</summary>
@@ -250,4 +262,5 @@
 <script src="letterboxd-diary.js"></script>
 </body>
 </html>
+
 
