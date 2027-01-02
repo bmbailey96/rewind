@@ -25,8 +25,14 @@ export async function handlerFor(req,{store,writeSecretHash,fetcher=fetch,produc
  try{
    const existing=await store.get('snapshot',{type:'json',consistency:'strong'});
    if(existing&&Date.parse(existing.updated_at)>Date.parse(body.updated_at))return reply({error:'Stale snapshot'},409);
-   await store.setJSON('snapshot',body);
-   return reply({ok:true,updated_at:body.updated_at,runs:body.runs.length,leads:body.leads.length});
+   // Preserve verified historical runs even if a later publisher sends an incomplete window.
+   // Leads and deadlines remain the current canonical projection; do not resurrect closed leads.
+   const byRun=new Map((existing?.runs||[]).map(r=>[r.run_key,r]));
+   for(const run of body.runs)byRun.set(run.run_key,run);
+   const runs=[...byRun.values()].sort((a,b)=>(Date.parse(b.finished_at||b.started_at)||0)-(Date.parse(a.finished_at||a.started_at)||0)).slice(0,500);
+   const snapshot={...body,runs};
+   await store.setJSON('snapshot',snapshot);
+   return reply({ok:true,updated_at:body.updated_at,runs:body.runs.length,retained_runs:runs.length,leads:body.leads.length});
  }catch{return reply({error:'Scout storage unavailable'},503);}
 }
 export default async (req,context)=>{
