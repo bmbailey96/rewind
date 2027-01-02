@@ -66,9 +66,9 @@ function curatedExtras(editions,taste){const eligible=new Set(['making_of','docu
 function tasteContent(movie){
  const keywords=hub.features(movie).keywords,overview=String(movie.overview||movie.detailsSnapshot?.overview||''),text=[...keywords,overview].join(' ');
  const profiles=[
-  ['artifact',/found footage|mockumentary|analog horror|archival footage|archive footage|home movies?|video diary|film within a film|faux documentary|pseudo.documentary/i,6,'A story built from recordings or documentary fragments fits your interest in found-document fiction and artifacts.'],
+  ['artifact',/found footage|mockumentary|analog horror|archival footage|archive footage|home movies?|video diary|film within a film|faux documentary|pseudo.documentary|fiction.documentary hybrid|docufiction|reconstructs events/i,6,'A story built from recordings or documentary fragments fits your interest in found-document fiction and artifacts.'],
   ['handmade',/stop.motion|claymation|puppet animation|practical effects|miniatures|handmade|puppetry/i,6,'The handmade craft or physical effects are a particular draw given your interest in how films are constructed.'],
-  ['form',/surrealism|surreal|experimental film|experimental cinema|avant.garde|dreamlike|nonlinear narrative|absurdism|absurdist|metafiction/i,5,'Its unusual form or dream logic is a closer match to your taste for risk-taking cinema than a genre label.'],
+  ['form',/surrealism|surreal|experimental film|experimental cinema|avant.garde|dreamlike|nonlinear narrative|absurdism|absurdist|metafiction|mundane absurdities|satirical|doppelganger|surrealist/i,5,'Its unusual form or dream logic is a closer match to your taste for risk-taking cinema than a genre label.'],
   ['horror',/folk horror|cosmic horror|body horror|psychological horror|ritual horror|satanic panic|creature feature|possession|occult|haunting|ritual sacrifice/i,4.5,'Its specific horror premise fits the strange, atmospheric or handmade side of your horror collection.'],
   ['process',/making of|film director|filmmak|film restoration|behind the scenes|film production|independent filmmaking|cinematographer|special effects/i,4,'The filmmaking process itself is part of the subject, which fits your interest in film craft and film history.'],
   ['emotion',/grief|bereavement|estrangement|existential|loneliness|alienation|obsession|obsessive|identity crisis|loss of a loved one/i,2.8,'The emotional subject has potential for the intense, uneasy character work you gravitate toward.']
@@ -85,7 +85,17 @@ function rank(rows,state,{premium=false,future=false,monitoring=false}={}){
   return {...r,reason,score,fitKind:theme?.key|| (specific?'connection':'tentative'),strongFit:!!(theme||specific||m.interest||m.pinned||m.editorialReason)};
  }).sort((a,b)=>b.score-a.score||dailyTie(a.m,state.today)-dailyTie(b.m,state.today));
 }
-function diversePicks(rows,limit=3,{eraDiversity=false,currentYear=new Date().getFullYear()}={}){const first=[],used=new Set();for(const r of rows){if(first.length>=limit)break;if(r.score<(rows[0]?.score||0)-4||!r.strongFit&&rows[0]?.strongFit)continue;if(!used.has(r.fitKind)){first.push(r);used.add(r.fitKind);}}for(const r of rows)if(first.length<limit&&!first.includes(r))first.push(r);if(eraDiversity&&first.length>=3&&first.every(r=>Number(year(r.m))>=currentYear-4)){const earlier=rows.find(r=>r.strongFit&&Number(year(r.m))>0&&Number(year(r.m))<currentYear-4&&r.score>=first[0].score-6&&!first.includes(r));if(earlier&&!first[2].m.interest&&!first[2].change)first[2]=earlier;}return [...first,...rows.filter(r=>!first.includes(r))];}
+function diversePicks(rows,limit=3,{eraDiversity=false,discoveryDiversity=false,currentYear=new Date().getFullYear()}={}){const first=[],used=new Set();for(const r of rows){if(first.length>=limit)break;if(r.score<(rows[0]?.score||0)-4||!r.strongFit&&rows[0]?.strongFit)continue;if(!used.has(r.fitKind)){first.push(r);used.add(r.fitKind);}}for(const r of rows)if(first.length<limit&&!first.includes(r))first.push(r);if(eraDiversity&&first.length>=3&&first.every(r=>Number(year(r.m))>=currentYear-4)){const earlier=rows.find(r=>r.strongFit&&Number(year(r.m))>0&&Number(year(r.m))<currentYear-4&&r.score>=first[0].score-6&&!first.includes(r));if(earlier&&!first[2].m.interest&&!first[2].change)first[2]=earlier;}
+ // A strong unsaved discovery earns a slot even when a high-scoring anticipation
+ // would otherwise make the slate entirely familiar. Never promote a weak title merely to fill a slot.
+ const discovered=r=>r.origin==='discovery'&&!r.m.interest&&!r.m.pinned;
+ if(discoveryDiversity&&first.length>=3&&!first.some(discovered)){
+  const reference=rows.find(r=>!r.m.interest&&!r.m.pinned)?.score??0;
+  const candidate=rows.find(r=>discovered(r)&&r.strongFit&&r.score>=Math.max(4,reference-6)&&!first.includes(r));
+  const index=first.findLastIndex((r,i)=>i>0&&!r.m.interest&&!r.m.pinned&&!r.change);
+  if(candidate&&index>=0)first[index]=candidate;
+ }
+ return [...first,...rows.filter(r=>!first.includes(r))];}
 function offerGroups(offers){
  const groups={now:[],rent:[],buy:[],other:[]},seen=new Map();
  for(const o of arr(offers)){if(!o?.provider||!o.kind)continue;const priced=Number.isFinite(o.price),owned=o.kind==='physical',library=libraryAccess(o),group=owned||!library&&(o.kind==='free'||o.kind==='subscription'&&o.included)?'now':o.kind==='rent'&&priced?'rent':o.kind==='buy'&&priced?'buy':'other';
