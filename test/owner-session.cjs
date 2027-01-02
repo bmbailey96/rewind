@@ -32,5 +32,8 @@ const assert=require('node:assert/strict');
  const post=new Request(get.url,{method:'POST',body:'{}'});
  assert.equal((await scout(post,{store,verifyOwner:async()=>true})).status,401);
  assert.equal((await shelf(post,{store,verifyOwner:async()=>true})).status,401);
+ const {handlerFor:personal}=await import('../netlify/functions/personal-feed.mjs');
+ assert.equal((await personal(get,{verifyOwner:async()=>false,fetcher:async()=>{throw Error('unexpected')}})).status,401);
+ const result=await personal(get,{verifyOwner:async()=>true,seed:[],fetcher:async url=>url.includes('watch_later.csv')?new Response('video_id,saved_at,ever_watched\nabcdefghijk,2026-07-27T15:00:00Z,no\n12345678901,2026-07-27T14:00:00Z,yes'):new Response(JSON.stringify({title:'Verified saved fixture',author_name:'Fixture'}))});assert.equal(result.status,200);const personalData=await result.json();assert.equal(personalData.youtube.videos.length,1);assert.equal(personalData.youtube.savedTotal,2);assert.ok(personalData.watched.some(x=>x.title==='Incantation'));assert.equal(result.headers.get('cache-control'),'private, no-store');
  console.log('Identity owner verification: unconfirmed, wrong account, missing config, unauthorized GET and publisher write rejected');
 })().catch(e=>{console.error(e);process.exitCode=1});
