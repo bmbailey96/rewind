@@ -12,7 +12,7 @@ const future={id:6,title:'Future film',release_date:'2027-02-01'};
 const separate=film(7,'Channel film',[{kind:'subscription',provider:'HBO Max Channel',included:true}]);
 const rows=[free,rent,pricey,stale,unknown,tv,future,separate].map(m=>M.classify(m,s));
 assert.deepEqual(rows.map(r=>r.group),['free','rent','wait','check','wait','wait','coming','wait']);
-assert.equal(M.rank(rows,s).length,2);assert.equal(rows[4].label,'Rental price unknown');
+assert.equal(M.rank(rows,s).length,2);assert.equal(M.classify(film(8,'Library film',[{kind:'free',provider:'Kanopy'}]),s).group,'wait');assert.equal(rows[4].label,'Rental price unknown');
 assert.equal(M.reconcile([free,{...free,id:null}],{},null,null,new Set()).length,1);
 assert.equal(M.shelfMerge(null,{editions:[{id:'a',ownershipStatus:'archive-only'},{id:'b',ownershipStatus:'confirmed'}]}).length,1);
 const root=__dirname+'/../',read=p=>fs.readFileSync(root+p,'utf8');
