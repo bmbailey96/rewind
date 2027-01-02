@@ -25,7 +25,7 @@ export async function handlerFor(req,{store,fetcher=fetch,production=true,hash=H
    if(params.get('summary')==='1'){
     if(!Number.isInteger(manifest.parts)||manifest.parts<1||manifest.parts>32)return reply({error:'Invalid shelf snapshot'},503);
     const editions=[],ids=new Set();
-    for(let n=0;n<manifest.parts;n++){const part=await get(store,key(manifest.snapshot,n));if(!part||part.snapshot!==manifest.snapshot||part.part!==n||!Array.isArray(part.editions))return reply({error:'Incomplete shelf snapshot'},503);for(const e of part.editions){if(!rowValid(e)||ids.has(e.id))return reply({error:'Invalid shelf snapshot'},503);ids.add(e.id);if(e.ownershipStatus==='confirmed')editions.push({id:e.id,title:e.title,format:e.format||null,works:e.works,extras:e.extras.map(x=>({supplement_id:x.supplement_id,title:x.title,type:x.type,runtime_minutes:x.runtime_minutes,verification:x.verification,recommendation_reason:x.recommendation_reason,source_url:x.source_url,curated:x.curated===true})),ownershipStatus:'confirmed'});}}
+    for(let n=0;n<manifest.parts;n++){const part=await get(store,key(manifest.snapshot,n));if(!part||part.snapshot!==manifest.snapshot||part.part!==n||!Array.isArray(part.editions))return reply({error:'Incomplete shelf snapshot'},503);for(const e of part.editions){if(!rowValid(e)||ids.has(e.id))return reply({error:'Invalid shelf snapshot'},503);ids.add(e.id);if(e.ownershipStatus==='confirmed')editions.push({id:e.id,title:e.title,format:e.format||null,works:e.works,extras:e.extras.map(x=>({supplement_id:x.supplement_id,title:x.title,type:x.type,runtime_minutes:x.runtime_minutes,verification:x.verification,recommendation_reason:x.recommendation_reason,source_url:x.source_url,curated:x.curated===true})),ownershipStatus:'confirmed',part:n,coverAvailable:/^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(e.cover?.image||'')});}}
     if(ids.size!==manifest.count||editions.length!==manifest.confirmed)return reply({error:'Shelf count mismatch'},503);
     return reply({date:manifest.date,snapshot:manifest.snapshot,editions});
    }
@@ -33,7 +33,9 @@ export async function handlerFor(req,{store,fetcher=fetch,production=true,hash=H
    const p=Number(params.get('part'));
    if(!partValid(p)||p>=manifest.parts||params.get('snapshot')!==manifest.snapshot)return reply({error:'Snapshot changed; reload'},409);
    const body=await get(store,key(manifest.snapshot,p));
-   return body?reply(body):reply({error:'Part unavailable'},503);
+   if(!body)return reply({error:'Part unavailable'},503);
+   if(params.has('edition')){const eid=params.get('edition');if(!eid||eid.length>250||body.snapshot!==manifest.snapshot||body.part!==p||!Array.isArray(body.editions))return reply({error:'Invalid edition request'},400);const edition=body.editions.find(e=>e.id===eid&&e.ownershipStatus==='confirmed');return edition?reply({edition}):reply({error:'Edition unavailable'},404);}
+   return reply(body);
   }
   if(!production||!timingSafeEqual(Buffer.from(createHash('sha256').update(token).digest('hex')),Buffer.from(hash)))return reply({error:'Not authorized'},403);
   let body;try{const raw=await req.text();if(Buffer.byteLength(raw)>2500000)return reply({error:'Part too large'},413);body=JSON.parse(raw);}catch{return reply({error:'Invalid JSON'},400);}
