@@ -27,8 +27,17 @@ async function useIdentity(){
 }
 function identityPasswordForm(callback){
  const invite=callback.type==='invite',form=el('form',null,'connect-form'),label=el('label','Choose a password'),input=el('input',null,'search'),status=el('p','','muted connect-status'),submit=el('button',invite?'Create account':'Save password','action wide');label.htmlFor='identity-new-password';input.id='identity-new-password';input.type='password';input.autocomplete='new-password';input.minLength=12;input.required=true;submit.type='submit';status.setAttribute('role','status');form.append(label,input,submit,status);
- open([el('h2',invite?'Welcome to Rewind':'Reset your password'),el('p','Choose a password of at least 12 characters.','muted'),form]);
- form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;status.textContent='Saving…';try{if(invite)await identity.acceptInvite(callback.token,input.value);else await identity.updateUser({password:input.value});input.value='';await useIdentity();closeDialog();show();}catch{status.textContent='Could not finish sign-in. Check the password or request a fresh invitation.';}finally{submit.disabled=false;}};
+ const signIn=button('Already accepted? Sign in',()=>{closeDialog();openIdentity();},'secondary wide');
+ open([el('h2',invite?'Welcome to Rewind':'Reset your password'),el('p','Choose a password of at least 12 characters.','muted'),form,signIn]);
+ form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;status.textContent='Saving…';let saved=false;
+  try{if(invite){const user=await identity.acceptInvite(callback.token,input.value);saved=true;
+    // acceptInvite persists a user but does not set the Identity session cookies.
+    // Complete a normal login before requesting private data.
+    if(!user?.email)throw Error('No account email returned');await identity.login(user.email,input.value);
+   }else{await identity.updateUser({password:input.value});saved=true;}
+   input.value='';await useIdentity();closeDialog();show();
+  }catch{if(saved){input.value='';input.disabled=true;submit.hidden=true;status.textContent='Your password was saved. Sign in with it to finish connecting your private data.';signIn.textContent='Sign in with your new password';}else{status.textContent='The invitation could not be accepted. If you have already created your password, sign in instead.';submit.disabled=false;}}
+ };
 }
 async function openIdentity(){
  const form=el('form',null,'connect-form'),emailLabel=el('label','Email'),email=el('input',null,'search'),passLabel=el('label','Password'),pass=el('input',null,'search'),status=el('p','','muted connect-status'),submit=el('button','Sign in','action wide');
@@ -39,7 +48,7 @@ async function openIdentity(){
   if(settings.providers?.google)form.append(button('Continue with Google',()=>identity.oauthLogin('google'),'secondary wide'));
   form.append(button('Forgot password?',async()=>{if(!email.checkValidity()){email.reportValidity();return;}try{await identity.requestPasswordRecovery(email.value);status.textContent='If the account exists, check your email for a reset link.';}catch{status.textContent='Could not send recovery email right now.';}},'secondary'));
  }catch{status.textContent='Email sign-in is not enabled on Rewind yet. Your private collection remains protected.';if(raw(tokenKey))form.append(button('Use existing connection',()=>{closeDialog();openConnection();},'secondary'));return;}
- form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;status.textContent='Signing in…';try{await identity.login(email.value,pass.value);pass.value='';if(!dialog.open||!body.contains(form)){await identity.logout().catch(()=>{});return;}await useIdentity();closeDialog();show();}catch{status.textContent='Could not sign in to your private Rewind account. Check your invitation and password.';}finally{submit.disabled=false;}};
+ form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;status.textContent='Signing in…';try{await identity.login(email.value,pass.value);}catch{status.textContent='Email or password was not accepted. If needed, use Forgot password.';submit.disabled=false;return;}pass.value='';if(!dialog.open||!body.contains(form)){await identity.logout().catch(()=>{});return;}try{await useIdentity();closeDialog();show();}catch{status.textContent='Your login worked, but Rewind could not verify access to your private data. Try the connection again.';if(!form.querySelector('.retry-identity')){form.append(button('Retry connection',async()=>{try{await useIdentity();closeDialog();show();}catch{status.textContent='Still unable to verify private access. Your password was accepted.';}},'secondary wide retry-identity'));}}finally{submit.disabled=false;}};
 }
 async function initIdentity(){if(!identity||identityInit)return;identityInit=true;try{const callback=await identity.handleAuthCallback();if(callback?.type==='invite'&&callback.token||callback?.type==='recovery'){identityPasswordForm(callback);return;}if(await identity.getUser())await useIdentity();}catch{if(dialog.open)return;}}
 function openConnection(){
