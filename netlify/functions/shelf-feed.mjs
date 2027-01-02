@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs';
-import { isOwnerSession } from '../lib/owner-session.mjs';
+import { verifyRequestOwner } from '../lib/owner-session.mjs';
 import { timingSafeEqual, createHash } from 'node:crypto';
 const HASH='f80df2cfb9aa008990d5c6c999ddfa18544173c615ba8104eccb273b79c28af4';
 const headers={'content-type':'application/json; charset=utf-8','cache-control':'private, no-store, max-age=0','x-content-type-options':'nosniff','vary':'Authorization, Cookie'};
@@ -51,4 +51,4 @@ export async function handlerFor(req,{store,fetcher=fetch,production=true,hash=H
   return reply({ok:true,count:ids.size,confirmed,parts:body.parts});
  }catch{return reply({error:'Shelf storage unavailable'},503);}
 }
-export default async(req,context)=>handlerFor(req,{store:getStore({name:'rewind-shelf-private-v1',consistency:'strong'}),production:context?.deploy?.context==='production',verifyOwner:isOwnerSession});
+export default async(req,context)=>handlerFor(req,{store:getStore({name:'rewind-shelf-private-v1',consistency:'strong'}),production:context?.deploy?.context==='production',verifyOwner:()=>verifyRequestOwner(req,context)});
