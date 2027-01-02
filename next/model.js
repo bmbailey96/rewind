@@ -31,16 +31,20 @@ function classify(m,{budget,now,today,taste,receipts,services,seen}){
  else if(s.checkedAt)label='Needs fresh check';
  return {m,group,label,offer,offers,fresh,checkedAt:s.checkedAt||null,quoteCheckedAt:s.quoteCheckedAt||null,change,date,rewatch:isSeen(m,seen),tv,releaseDate,opening};
 }
+function dailyTie(m,date){let h=2166136261;for(const c of String(date||'')+'|'+String(m.id??m.title)){h=Math.imul(h^c.charCodeAt(0),16777619);}return h>>>0;}
+function curatedExtras(editions,taste){const eligible=new Set(['making_of','documentary','commentary','featurette','short_film','archival','interview','alternate_cut','in_universe','video_essay','mockumentary','companion_film','companion_series','bonus_feature','tv_episode','behind_the_scenes','deleted_scenes']);
+ const score=e=>Math.max(0,...arr(taste).filter(t=>[e.title,...arr(e.works)].some(n=>norm(n)===norm(t.title))).map(t=>Number(t.rating||0)+(t.rewatches||0)*0.2));
+ return arr(editions).flatMap(e=>arr(e.extras).filter(v=>v.curated===true&&eligible.has(v.type)&&v.title&&v.recommendation_reason&&v.verification&&!/conditional|provisional|presence unconfirmed|availability not physically confirmed|exact pressing\/menu unconfirmed|individual SteelBook pressing unverified/i.test(v.verification)).map(v=>({e,v,score:score(e)+(['making_of','documentary','short_film','mockumentary','in_universe','archival','companion_film'].includes(v.type)?2:0)}))).sort((a,b)=>b.score-a.score||a.v.title.localeCompare(b.v.title));}
 function rank(rows,state,{premium=false}={}){
  const seeds=hub.evidence(state.taste).filter(m=>!isTV(m)).map(m=>({...m,meta:m.meta||m.detailsSnapshot||m})),features=new Map(seeds.map(s=>[s,hub.features(s)]));
  const notForMe=new Set(arr(state.feedback).filter(x=>x.kind==='notforme').map(x=>x.id));
  return rows.filter(r=>(['free','rent'].includes(r.group)||premium&&r.group==='wait'&&r.offer?.kind==='rent'&&Number.isFinite(r.offer.price))&&!r.tv&&!notForMe.has(r.m.id)&&(!r.m.catalogDiscovery||!r.rewatch)).map(r=>{
   const genreNames={27:'Horror',9648:'Mystery',99:'Documentary',18:'Drama',878:'Science Fiction',14:'Fantasy',53:'Thriller',35:'Comedy',16:'Animation'};const m={...r.m,meta:r.m.meta||r.m.detailsSnapshot||{...r.m,genres:arr(r.m.genre_ids).map(id=>genreNames[id]).filter(Boolean)}},a=hub.affinity(m,seeds,state.feedback,features);
   const specific=a.connection&&(a.connection.creators?.length||a.connection.directors?.length||a.connection.writers?.length||a.connection.keywords?.length);
-  const theme=r.m.catalogDiscovery&&/found footage|mockumentary|surreal|experimental|underground|folk horror|archive|obsess|unreliable/i.test(r.m.overview||'');const reason=r.change?.text|| (specific?a.reasons[0]+(a.reasons[1]?'. '+a.reasons[1]:''):r.m.pinned?'You pinned this film.':r.rewatch?'A film you already know.':r.m.catalogDiscovery?(theme?'An unusual premise that fits your interests.':a.reasons[0]||'Discovered in the current US streaming catalog.'): 'On your watchlist, with a verified viewing option.');
-  return {...r,reason,score:(r.change?5:0)+(m.pinned?4:0)+Math.min(14,a.score)+(r.group==='free'?1:0)+(theme?3:0)+(r.m.catalogDiscovery?Math.min(1.5,(r.m.vote_average||0)/6):0)-(r.rewatch?8:0)};
- }).sort((a,b)=>b.score-a.score||a.m.title.localeCompare(b.m.title));
+  const theme=/found footage|mockumentary|surreal|experimental|underground|folk horror|archive|obsess|unreliable/i.test(r.m.overview||'');const reason=r.change?.text|| (specific?a.reasons[0]+(a.reasons[1]?'. '+a.reasons[1]:''):r.m.pinned?'You pinned this film.':r.rewatch?'A film you already know.':theme?'Premise overlaps with your interests in unusual and experimental film.':a.reasons[0]?a.reasons[0]+' (genre connection only)':r.m.catalogDiscovery?'Available in the current catalog; taste connection not established.':'Saved film; no stronger taste connection established.');
+  return {...r,reason,score:(r.change?5:0)+(m.pinned?4:0)+Math.min(14,a.score)+(r.group==='free'?1:0)+(theme?3:0)+Math.min(1.5,(r.m.vote_average||0)/6)-(r.rewatch?8:0)};
+ }).sort((a,b)=>b.score-a.score||dailyTie(a.m,state.today)-dailyTie(b.m,state.today));
 }
 function shelfMerge(local,remote){const a=arr(local?.editions),b=arr(remote?.editions);if(!b.length)return a.filter(e=>e.ownershipStatus!=='archive-only');const by=new Map(a.map(e=>[e.id,e]));return b.filter(e=>e.ownershipStatus==='confirmed').map(e=>{const l=by.get(e.id);if(!l)return e;const extras=new Map([...arr(e.extras),...arr(l.extras)].map(x=>[x.supplement_id,x]));return {...e,...l,title:e.title,ownershipStatus:e.ownershipStatus,works:[...new Set([...arr(e.works),...arr(l.works)])],extras:[...extras.values()],cover:l.cover?.image?l.cover:e.cover};});}
-return {arr,norm,year,key,money,isTV,isSeen,safeURL,libraryAccess,reconcile,classify,rank,shelfMerge};
+return {arr,norm,year,key,money,isTV,isSeen,safeURL,libraryAccess,reconcile,classify,rank,shelfMerge,curatedExtras};
 });
