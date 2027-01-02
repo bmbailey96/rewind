@@ -117,11 +117,11 @@ function showNow(){heading('What can I watch?','');
  if(!arr(state.services).length&&privateReady())main.append(button('Choose my streaming services',editServices,'secondary wide'));
  let featureUsed=false;
  for(const [kind,label,test] of buckets().slice(0,3)){
-  const ranked=M.diversePicks(state.ranked.filter(test),3,{eraDiversity:kind!=='premium',discoveryDiversity:true,currentYear:Number(state.today.slice(0,4))}),featured=!featureUsed&&ranked.length>0;
+  const ranked=M.tonightPicks(state.ranked.filter(test),{eraDiversity:kind!=='premium',discoveryDiversity:true,currentYear:Number(state.today.slice(0,4))}),featured=!featureUsed&&ranked.length>0;
   if(featured)featureUsed=true;
-  const box=el('div',null,'tier-content'),render=offset=>{box.replaceChildren(curatedList([...ranked.slice(offset),...ranked.slice(0,offset)],3,featured));if(!ranked.length)box.append(el('p','No confirmed offers in this price range.','tier-empty'));};
+  const box=el('div',null,'tier-content'),render=offset=>{box.replaceChildren(curatedList(ranked.slice(offset,offset+3),3,featured));if(!ranked.length)box.append(el('p',state.ranked.some(test)?'No strong matches in this price range yet. Checking more titles.':'No confirmed offers in this price range.','tier-empty'));};
   render(0);const sec=section(label,box);sec.classList.add('price-tier','tier-'+kind);
-  if(ranked.length>3){let offset=0;const rotate=button('Another three ↻',()=>{offset=(offset+3)%ranked.length;render(offset);},'textlink tier-rotate');sec.querySelector('.section-title').append(rotate);}
+  if(ranked.length>3){let offset=0;const rotate=button('More picks ›',()=>{offset=offset+3<ranked.length?offset+3:0;render(offset);rotate.textContent=offset+3>=ranked.length?'Back to top picks':'More picks ›';},'textlink tier-rotate');sec.querySelector('.section-title').append(rotate);}
  }
 
  if(shelfCandidates.length||shelf.length){const sec=section('From your physical shelf',shelfPicks());sec.querySelector('.section-title').append(button('Another selection ↻',()=>{shelfPickIndex+=3;sec.querySelector('.shelf-picks').replaceWith(shelfPicks());},'textlink tier-rotate'));}else if(privateReady())loadShelfCandidates();
