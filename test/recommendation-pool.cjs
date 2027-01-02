@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),Taste=require('../taste-model');
+const rows=Array.from({length:300},(_,i)=>({id:i,title:'Film '+i,oracleSource:i<290?'watchlist':'discovery'}));
+const chosen=Taste.shortlist(rows,32,m=>m.id,undefined,()=>0);
+assert.equal(chosen.length,32);assert.ok(chosen.some(m=>m.id===299));assert.ok(chosen.some(m=>m.id===289));assert.ok(chosen.some(m=>m.oracleSource==='discovery'));assert.equal(new Set(chosen.map(m=>m.id)).size,32);
+const tv={id:'tv:band-of-brothers',mediaType:'tv'};
+assert.equal(Taste.mediaEligible(tv,'all'),false);assert.equal(Taste.mediaEligible(tv,'tv'),true);assert.equal(Taste.mediaEligible(rows[0],'tv'),false);
+const m={archiveEdition:{works:['Favorite Film']},archiveExtra:{title:'Making of'}};
+assert.equal(Taste.archiveConnection(m,[{id:1,title:'Favorite Film',rating:5,rewatches:3}]).score,5);
+assert.equal(Taste.archiveConnection(m,[{id:1,title:'Favorite Film',rating:5},{id:2,title:'Favorite Film',rating:4}]),null);
+assert.equal(Taste.archiveConnection(m,[{id:1,title:'Favorite Film'}]),null);
+console.log('Recommendation pool: broad local ranking, source diversity, unique archive affinity, explicit TV intent passed');
